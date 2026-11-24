@@ -19,18 +19,18 @@ window.AURORA = {
      poster:  مسار صورة البوستر    مثال: "assets/img/sessions/session-2.jpg"
      --------------------------------------------------------------- */
   nextSession: {
-    status: "soon",
+    status: "open",
     title:       { ar: "", en: "" },
     topic:       { ar: "", en: "" },
-    date: "",
+    date: "2026-11-27",
     time: "",
     // وقت بدء الجلسة بتوقيت بغداد: يظهر عداد تنازلي، وعند الوصول يُغلق التسجيل تلقائياً
-    startsAt: "",   // مثال: "2026-12-05T16:00:00+03:00"
+    startsAt: "2026-11-27T16:00:00+03:00",
     location:    { ar: "", en: "" },
     description: { ar: "", en: "" },
     // رسالة قصيرة تظهر في بطاقة الجلسة ويقولها البوت عند السؤال عن موعد الجلسة
-    announcement: { ar: "", en: "" },
-    registrationLink: "https://docs.google.com/forms/d/e/1FAIpQLScIcWets8NzW5H1UqBI-tXek4wf1j7qGBGFVyKbU8lcGKhNwg/viewform",
+    announcement: { ar: "سارع بالتسجيل للجلسة القادمة بتاريخ ⁦11/27⁩ يوم جمعة", en: "Register now for our next session on Friday, 11/27!" },
+    registrationLink: "https://docs.google.com/forms/d/e/1FAIpQLScIcWets8NzW5H1UqBI-tXek4wf1j7qGBGFVyKbU8lcGKhNwg/viewform?usp=header",
     poster: ""
   },
 

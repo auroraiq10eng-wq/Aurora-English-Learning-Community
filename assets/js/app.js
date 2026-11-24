@@ -227,7 +227,7 @@
   }
   function countdownHtml() {
     var st = startTime();
-    if (st === null || started() || !sessionOpen()) return "";
+    if (st === null || started() || !sessionOpen() || st - Date.now() > 864e5) return ""; /* show only in the last 24 hours */
     return '<div class="countdown"><span>' + t("s.countdown") + '</span><strong id="cdTime" dir="ltr">' + fmtLeft(st - Date.now()) + "</strong></div>";
   }
   function sessionHasDetails() { return !!(L(S.title) || S.date); }
@@ -653,7 +653,9 @@
   setInterval(function () {
     var st = startTime(); if (st === null) return;
     if (!wasStarted && Date.now() >= st) { wasStarted = true; renderSession(); renderHero(); return; }
-    var el = $("cdTime"); if (el) el.textContent = fmtLeft(st - Date.now());
+    var el = $("cdTime");
+    if (el) el.textContent = fmtLeft(st - Date.now());
+    else if (sessionOpen() && st - Date.now() <= 864e5) renderSession(); /* countdown appears when the last day begins */
   }, 1000);
 
   var urlLang = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
