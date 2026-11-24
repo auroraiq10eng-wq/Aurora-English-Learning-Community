@@ -63,6 +63,10 @@
     "s.liveTitle": { ar: "انطلقت جلسة اليوم!", en: "Today's session has started!" },
     "s.liveText": { ar: "انسد التقديم على الجلسة لأن جلسة اليوم بدت. شكراً لكل اللي سجّلوا، ونشوفكم بالجلسة الجاية!", en: "Registration is closed because today's session has started. Thanks to everyone who signed up, and see you at the next one!" },
     "s.countdown": { ar: "تبدأ الجلسة بعد", en: "Session starts in" },
+    "cd.d": { ar: "أيام", en: "Days" },
+    "cd.h": { ar: "ساعات", en: "Hours" },
+    "cd.m": { ar: "دقائق", en: "Minutes" },
+    "cd.s": { ar: "ثواني", en: "Seconds" },
     "ask.live": { ar: "انطلقت جلسة اليوم! انسد التقديم عليها، وراح نعلن عن الجلسة الجاية بحسابات أورورا الرسمية.", en: "Today's session has started! Registration is closed, and we'll announce the next session on Aurora's official accounts." },
     "ask.regClosed": { ar: "انسد التقديم على جلسة اليوم لأن الجلسة بدت. تابعونا حتى تعرفون موعد الجلسة الجاية.", en: "Registration for today's session is closed because it has started. Follow us to hear about the next one." },
     "s.date": { ar: "التاريخ", en: "Date" },
@@ -225,10 +229,17 @@
     function p(n) { return (n < 10 ? "0" : "") + n; }
     return (h ? h + ":" + p(m) : p(m)) + ":" + p(sec);
   }
+  function cdParts(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000));
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return { d: p(Math.floor(s / 86400)), h: p(Math.floor((s % 86400) / 3600)), m: p(Math.floor((s % 3600) / 60)), s: p(s % 60) };
+  }
   function countdownHtml() {
     var st = startTime();
-    if (st === null || started() || !sessionOpen() || st - Date.now() > 864e5) return ""; /* show only in the last 24 hours */
-    return '<div class="countdown"><span>' + t("s.countdown") + '</span><strong id="cdTime" dir="ltr">' + fmtLeft(st - Date.now()) + "</strong></div>";
+    if (st === null || started() || !sessionOpen()) return "";
+    var c = cdParts(st - Date.now());
+    var unit = function (k) { return '<div class="cd-unit"><strong id="cd_' + k + '">' + c[k] + "</strong><span>" + t("cd." + k) + "</span></div>"; };
+    return '<div class="countdown" role="timer"><p class="cd-label">' + t("s.countdown") + '</p><div class="cd-units">' + unit("d") + unit("h") + unit("m") + unit("s") + "</div></div>";
   }
   function sessionHasDetails() { return !!(L(S.title) || S.date); }
 
@@ -653,9 +664,10 @@
   setInterval(function () {
     var st = startTime(); if (st === null) return;
     if (!wasStarted && Date.now() >= st) { wasStarted = true; renderSession(); renderHero(); return; }
-    var el = $("cdTime");
-    if (el) el.textContent = fmtLeft(st - Date.now());
-    else if (sessionOpen() && st - Date.now() <= 864e5) renderSession(); /* countdown appears when the last day begins */
+    if ($("cd_s")) {
+      var c = cdParts(st - Date.now());
+      ["d", "h", "m", "s"].forEach(function (k) { var el = $("cd_" + k); if (el && el.textContent !== c[k]) el.textContent = c[k]; });
+    }
   }, 1000);
 
   var urlLang = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
