@@ -64,6 +64,11 @@
     "s.maintTitle": { ar: "التسجيل تحت الصيانة", en: "Registration is under maintenance" },
     "s.maintText": { ar: "سدّينا رابط التسجيل مؤقتاً للصيانة، وراح يرجع قريباً. تابعونا على إنستغرام حتى تعرفون أول ما يرجع.", en: "We've paused the registration link for maintenance. It will be back soon, so follow us on Instagram to know when it reopens." },
     "s.maintBtn": { ar: "التسجيل تحت الصيانة", en: "Registration under maintenance" },
+    "status.opening": { ar: "قريباً", en: "Opening soon" },
+    "s.openingTitle": { ar: "بعد شوية راح ينفتح التسجيل", en: "Registration opens shortly" },
+    "s.openingText": { ar: "تابعونا على إنستغرام حتى تعرفون أول ما ينفتح التسجيل.", en: "Follow us on Instagram to know the moment registration opens." },
+    "s.openingBtn": { ar: "التسجيل ينفتح قريباً", en: "Registration opens soon" },
+    "ask.opening": { ar: "بعد شوية راح ينفتح التسجيل على جلستنا الجاية. تابعونا على حسابات أورورا الرسمية حتى تعرفون أول ما ينفتح.", en: "Registration for our next session opens shortly. Follow Aurora's official accounts to know the moment it opens." },
     "ask.maint": { ar: "التسجيل متوقف مؤقتاً بسبب الصيانة، وراح يرجع قريباً. تابعونا على حسابات أورورا الرسمية حتى تعرفون أول ما يرجع.", en: "Registration is paused for maintenance and will be back soon. Follow Aurora's official accounts to know when it reopens." },
     "s.liveTitle": { ar: "انطلقت جلسة اليوم!", en: "Today's session has started!" },
     "s.liveText": { ar: "انسد التقديم على الجلسة لأن جلسة اليوم بدت. شكراً لكل اللي سجّلوا، ونشوفكم بالجلسة الجاية!", en: "Registration is closed because today's session has started. Thanks to everyone who signed up, and see you at the next one!" },
@@ -228,9 +233,14 @@
   var links = D.links || {};
   function startTime() { var d = S.startsAt ? Date.parse(S.startsAt) : NaN; return isNaN(d) ? null : d; }
   function started() { var st = startTime(); return st !== null && Date.now() >= st; }
-  function inMaint() { return S.status === "maintenance" && !started(); }
+  /* Registration paused: "maintenance" or "opening" (opens shortly) */
+  function inMaint() { return (S.status === "maintenance" || S.status === "opening") && !started(); }
+  function pk() { return S.status === "opening" ? "opening" : "maint"; }
   function maintBtn() {
-    return '<span class="btn btn-disabled" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>' + t("s.maintBtn") + "</span>";
+    var icon = S.status === "opening"
+      ? '<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>'
+      : '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>';
+    return '<span class="btn btn-disabled" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon + "</svg>" + t("s." + pk() + "Btn") + "</span>";
   }
   function sessionOpen() { return S.status === "open" && !!safeUrl(S.registrationLink) && !started(); }
   function fmtLeft(ms) {
@@ -276,7 +286,7 @@
 
   /* ---------- Render: next session ---------- */
   function renderSession() {
-    var status = ["open", "soon", "full", "closed", "maintenance"].indexOf(S.status) > -1 ? S.status : "soon";
+    var status = ["open", "soon", "full", "closed", "maintenance", "opening"].indexOf(S.status) > -1 ? S.status : "soon";
     var poster = safeUrl(S.poster)
       ? '<img src="' + esc(S.poster) + '" alt="' + esc(L(S.title)) + '" loading="lazy">'
       : '<img class="placeholder" src="assets/img/aurora-mark.png" alt="" width="120" height="120">';
@@ -307,12 +317,12 @@
       if (L(S.location)) facts += "<div><dt>" + t("s.place") + "</dt><dd>" + esc(L(S.location)) + "</dd></div>";
       var action = "";
       if (sessionOpen()) action = regBtn(t("s.register"), "btn-green");
-      else if (inMaint()) action = '<p class="session-note">' + t("s.maintText") + "</p>" + '<div class="session-acts">' + maintBtn() + btn(links.instagram, t("s.follow"), "btn-ghost") + "</div>";
+      else if (inMaint()) action = '<p class="session-note">' + t("s." + pk() + "Text") + "</p>" + '<div class="session-acts">' + maintBtn() + btn(links.instagram, t("s.follow"), "btn-ghost") + "</div>";
       else if (status === "full" || status === "closed") action = '<p class="session-note">' + t("s.closedText") + "</p>" + btn(links.instagram, t("s.follow"), "btn-ghost");
       else action = btn(links.instagram, t("s.follow"), "btn-ghost");
       body =
         '<span class="status" data-s="' + status + '">' + t("status." + status) + "</span>" +
-        '<h3 class="session-title">' + esc(L(S.title) || t(sessionOpen() ? "s.openTitle" : inMaint() ? "s.maintTitle" : "s.soonTitle")) + "</h3>" +
+        '<h3 class="session-title">' + esc(L(S.title) || t(sessionOpen() ? "s.openTitle" : inMaint() ? "s." + pk() + "Title" : "s.soonTitle")) + "</h3>" +
         (L(S.topic) ? '<p class="session-topic">' + esc(L(S.topic)) + "</p>" : "") +
         (L(S.announcement) && !inMaint() ? '<p class="session-announce">' + esc(L(S.announcement)) + "</p>" : "") +
         countdownHtml() +
@@ -461,13 +471,13 @@
     switch (item.id) {
       case "register":
         if (started()) { text = t("ask.regClosed"); acts = btn(links.instagram, t("s.follow"), "btn-ghost"); break; }
-        if (inMaint()) { text = t("ask.maint"); acts = btn(links.instagram, t("s.follow"), "btn-ghost"); break; }
+        if (inMaint()) { text = t(S.status === "opening" ? "ask.opening" : "ask.maint"); acts = btn(links.instagram, t("s.follow"), "btn-ghost"); break; }
         if (sessionOpen()) { extra = t("ask.regOpen"); acts = regBtn(t("s.register"), "btn-green"); }
         else acts = btn(links.instagram, t("s.follow"), "btn-ghost");
         break;
       case "when":
         if (started()) { text = t("ask.live"); acts = btn(links.instagram, t("s.follow"), "btn-ghost"); break; }
-        if (inMaint()) { text = t("ask.when") + sessionLine(); extra = t("ask.maint"); acts = btn("#sessions", t("ask.see"), "btn-ghost"); break; }
+        if (inMaint()) { text = t("ask.when") + sessionLine(); extra = t(S.status === "opening" ? "ask.opening" : "ask.maint"); acts = btn("#sessions", t("ask.see"), "btn-ghost"); break; }
         if (L(S.announcement)) { text = L(S.announcement); acts = btn("#sessions", t("ask.see"), "btn-ghost"); }
         else if (sessionHasDetails()) { text = t("ask.when") + sessionLine(); acts = btn("#sessions", t("ask.see"), "btn-ghost"); }
         else acts = btn(links.instagram, t("s.follow"), "btn-ghost");
