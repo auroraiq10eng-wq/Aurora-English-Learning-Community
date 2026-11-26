@@ -224,6 +224,8 @@ html[lang="en"] .hero-title {
 .btn-green { background: var(--green); color: var(--midnight); }
 .btn-green:hover { filter: brightness(1.08); }
 .btn svg { width: 18px; height: 18px; flex: none; }
+.btn-disabled { background: rgba(245,241,255,.06); color: var(--faint); border: 1px dashed rgba(217,204,255,.35); cursor: not-allowed; }
+.btn-disabled:active { transform: none; }
 
 /* ---------- Sections ---------- */
 .section { padding-block: clamp(48px, 9vw, 104px); }
