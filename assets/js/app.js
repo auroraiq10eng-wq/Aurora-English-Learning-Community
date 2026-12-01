@@ -279,7 +279,7 @@
   /* ---------- Render: hero buttons ---------- */
   function renderHero() {
     var first = sessionOpen()
-      ? regBtn(t("hero.register"), "btn-primary")
+      ? btn("#sessions", t("hero.register"), "btn-primary") /* scroll to the session card, not the form */
       : inMaint() ? maintBtn() : btn("#sessions", t("hero.next"), "btn-primary");
     $("heroActions").innerHTML = first + btn("#ask", t("hero.ask"), "btn-ghost");
   }
