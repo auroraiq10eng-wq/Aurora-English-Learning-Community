@@ -19,7 +19,7 @@ window.AURORA = {
      poster:  مسار صورة البوستر    مثال: "assets/img/sessions/session-2.jpg"
      --------------------------------------------------------------- */
   nextSession: {
-    status: "open",   // "opening" = التسجيل ينفتح بعد شوية · "maintenance" = صيانة · "open" = مفتوح
+    status: "opening",   // "opening" = التسجيل ينفتح بعد شوية · "maintenance" = صيانة · "open" = مفتوح
     title:       { ar: "", en: "" },
     topic:       { ar: "", en: "" },
     date: "2026-12-04",
