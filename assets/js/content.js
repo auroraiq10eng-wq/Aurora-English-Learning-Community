@@ -19,7 +19,7 @@ window.AURORA = {
      poster:  مسار صورة البوستر    مثال: "assets/img/sessions/session-2.jpg"
      --------------------------------------------------------------- */
   nextSession: {
-    status: "opening",   // "opening" = التسجيل ينفتح بعد شوية · "maintenance" = صيانة · "open" = مفتوح
+    status: "open",   // "opening" = التسجيل ينفتح بعد شوية · "maintenance" = صيانة · "open" = مفتوح
     title:       { ar: "", en: "" },
     topic:       { ar: "", en: "" },
     date: "2026-12-04",
@@ -29,7 +29,7 @@ window.AURORA = {
     location:    { ar: "", en: "" },
     description: { ar: "", en: "" },
     // رسالة قصيرة تظهر في بطاقة الجلسة ويقولها البوت عند السؤال عن موعد الجلسة
-    announcement: { ar: "سارع بالتسجيل للجلسة القادمة بتاريخ ⁦12/4⁩ يوم جمعة", en: "Register now for our next session on Friday, 12/4!" },
+    announcement: { ar: "سارع بالتسجيل للجلسة القادمة يوم الجمعة بتاريخ ⁦4/Dec⁩", en: "Register now for our next session on Friday, 4/Dec!" },
     registrationLink: "https://docs.google.com/forms/d/e/1FAIpQLScIcWets8NzW5H1UqBI-tXek4wf1j7qGBGFVyKbU8lcGKhNwg/viewform?usp=header",
     poster: ""
   },
