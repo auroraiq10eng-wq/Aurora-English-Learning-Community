@@ -19,20 +19,21 @@ window.AURORA = {
      poster:  مسار صورة البوستر    مثال: "assets/img/sessions/session-2.jpg"
      --------------------------------------------------------------- */
   nextSession: {
-    status: "soon",   // "opening" = التسجيل ينفتح بعد شوية · "maintenance" = صيانة · "open" = مفتوح
-    title:       { ar: "ترقبوا… فعالية أورورا الكبيرة جاية!", en: "Stay tuned: Aurora's big event is coming!" },
-    topic:       { ar: "", en: "" },
-    date: "",
-    time: "",
+    status: "open",   // "opening" = التسجيل ينفتح بعد شوية · "maintenance" = صيانة · "open" = مفتوح
+    title:       { ar: "مسابقة أورورا للخطابة بالإنكليزي", en: "Aurora English Public Speaking Competition" },
+    topic:       { ar: "للأعمار من 12 لـ 18 سنة · 3 دقايق لكل متسابق", en: "Ages 12 to 18 · 3 minutes per speaker" },
+    date: "2026-12-19",
+    time: "10:00",
     // وقت بدء الجلسة بتوقيت بغداد: يظهر عداد تنازلي، وعند الوصول يُغلق التسجيل تلقائياً
-    startsAt: "",
+    startsAt: "2026-12-19T10:00:00+03:00",
     location:    { ar: "", en: "" },
-    description: { ar: "اكو فعالية ومسابقة من أورورا جاية قريباً، وراح نعلن عن كل تفاصيلها على صفحتنا بالإنستا. تابعونا حتى تكونون أول ناس يعرفون!", en: "A special Aurora event and competition is on the way. We'll announce every detail soon on our Instagram, so follow us to be the first to know!" },
-    // رسالة قصيرة تظهر في بطاقة الجلسة ويقولها البوت عند السؤال عن موعد الجلسة
-    announcement: { ar: "", en: "" },
-    registrationLink: "https://docs.google.com/forms/d/e/1FAIpQLScIcWets8NzW5H1UqBI-tXek4wf1j7qGBGFVyKbU8lcGKhNwg/viewform?usp=header",
+    description: { ar: "سجّل كمتسابق (الرسوم 10,000 دينار)، أو احجز مقعدك كجمهور مجاناً. آخر يوم لتسجيل المتسابقين الخميس \u206617/Dec\u2069.", en: "Join as a speaker (fee 10,000 IQD) or book a free audience seat. Speaker registration closes Thursday 17 Dec." },
+    // رسالة قصيرة تظهر في بطاقة الجلسة
+    announcement: { ar: "شمنتظر؟ أخذ فرصتك وتألّق كدام العالم!", en: "What are you waiting for? Take your chance and shine in front of the world!" },
+    registrationLink: "./competition.html",
     poster: ""
   },
+
 
   /* ---------------------------------------------------------------
      2) الجلسات السابقة  —  Previous sessions  (الأحدث أولاً)
@@ -317,7 +318,7 @@ window.AURORA = {
       id: "when",
       q: { ar: "إمتى الجلسة الجاية؟", en: "When is the next Aurora session?" },
       a: {
-        ar: "ترقبوا! اكو فعالية ومسابقة كبيرة من أورورا جاية قريباً، وراح نعلن عن موعدها وكل تفاصيلها على صفحتنا بالإنستا.",
+        ar: "فعاليتنا الجاية هي مسابقة أورورا للخطابة بالإنكليزي.",
         en: "Stay tuned! A big Aurora event and competition is coming soon, and we'll announce the date and every detail on our Instagram."
       },
       keywords: ["امتى", "إمتى", "متى", "موعد", "وقت", "تاريخ", "الجاية", "القادمة", "الجايه", "فعالية", "فعاليه", "مسابقة", "مسابقه", "حدث", "when", "next session", "event", "competition", "date", "time", "schedule"]
@@ -326,7 +327,7 @@ window.AURORA = {
       id: "topic",
       q: { ar: "عن شنو الجلسة الجاية؟", en: "What is the next session about?" },
       a: {
-        ar: "خليها مفاجأة 😉 فعاليتنا الجاية راح نعلن عن موضوعها وتفاصيلها قريباً على صفحتنا بالإنستا، فتابعونا.",
+        ar: "فعاليتنا الجاية هي مسابقة أورورا للخطابة بالإنكليزي.",
         en: "It's a surprise 😉 We'll announce the theme and details of our next event soon on our Instagram, so stay tuned."
       },
       keywords: ["موضوع", "عن شنو", "عن ماذا", "فكرة الجلسة", "topic", "about what", "theme", "subject"]
