@@ -117,3 +117,10 @@
 /* seasonal theme on this page */
 .c-mic { position: relative; }
 .theme-christmas .c-mic .xmas-hat { width: 56%; top: -10%; right: 0; }
+
+/* bigger Aurora logo in the competition page's top bar */
+.comp-page .brand img { height: 44px; }
+@media (min-width: 960px) { .comp-page .brand img { height: 50px; } }
+@media (max-width: 420px) { .comp-page .brand img { height: 40px; } }
+@media (max-width: 380px) { .comp-page .brand img { height: 36px; } }
+@media (max-width: 340px) { .comp-page .brand img { height: 31px; } }
