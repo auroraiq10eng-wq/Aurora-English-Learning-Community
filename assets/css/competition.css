@@ -113,3 +113,7 @@
   .c-steps li { font-size: 0; gap: 0; }
   .c-steps li span { font-size: .85rem; }
 }
+
+/* seasonal theme on this page */
+.c-mic { position: relative; }
+.theme-christmas .c-mic .xmas-hat { width: 56%; top: -10%; right: 0; }
