@@ -243,6 +243,87 @@ window.AURORA = {
      --------------------------------------------------------------- */
   faq: [
     {
+      id: "when",
+      q: { ar: "إمتى المسابقة؟", en: "When is the competition?" },
+      a: {
+        ar: "مسابقة أورورا للخطابة بالإنكليزي يوم السبت \u206619/Dec\u2069 الساعة 10 الصبح. وآخر يوم لتسجيل المتسابقين الخميس \u206617/Dec\u2069.",
+        en: "The Aurora English Public Speaking Competition is on Saturday 19 December at 10 am. Speaker registration closes on Thursday 17 December."
+      },
+      keywords: ["امتى", "إمتى", "متى", "موعد", "وقت", "تاريخ", "يوم", "الجاية", "القادمة", "الجايه", "مسابقة", "مسابقه", "المسابقة", "فعالية", "when", "date", "time", "competition", "schedule"]
+    },
+    {
+      id: "topic",
+      q: { ar: "شنو هي المسابقة؟", en: "What is the competition?" },
+      a: {
+        ar: "مسابقة خطابة بالإنكليزي: كل متسابق يطلع ويلقي خطاب بالإنكليزي قدام الجمهور ولجنة التحكيم، ومدته 3 دقايق كحد أقصى.",
+        en: "An English public speaking competition: each speaker gives a speech in English in front of the audience and the judges, up to 3 minutes long."
+      },
+      keywords: ["شنو المسابقة", "شنو هي المسابقة", "خطابة", "خطاب", "الخطابة", "موضوع", "عن شنو", "فكرة", "speech", "speaking", "public speaking", "topic", "about"]
+    },
+    {
+      id: "rules",
+      q: { ar: "شنو شروط المشاركة؟", en: "What are the rules?" },
+      a: {
+        ar: "الأعمار من 12 لـ 18 سنة، والمشاركة للجنسين. ممنوع استخدام الذكاء الاصطناعي بكتابة الخطاب، وأقصى مدة للخطاب 3 دقايق لكل متسابق.",
+        en: "Ages 12 to 18, open to everyone. No AI in writing the speech, and each speech is 3 minutes at most."
+      },
+      keywords: ["شروط", "الشروط", "شرط", "عمر", "العمر", "اعمار", "الأعمار", "كم عمر", "ذكاء اصطناعي", "مدة", "دقايق", "دقائق", "بنات", "ولد", "rules", "age", "conditions", "ai", "minutes"]
+    },
+    {
+      id: "register",
+      q: { ar: "شلون أسجل بالمسابقة؟", en: "How do I register?" },
+      a: {
+        ar: "التسجيل من صفحة المسابقة بالموقع. المتسابق يسجل بثلاث خطوات: يكتب معلوماته، ويدفع الرسوم، ويرفع صورة الوصل. والجمهور يحجز مقعده بخطوة وحدة.",
+        en: "Register on the competition page. Speakers sign up in three steps: details, payment, and a photo of the receipt. Audience members book a seat in one step."
+      },
+      keywords: ["اسجل", "أسجل", "تسجيل", "التسجيل", "سجل", "اشارك", "أشارك", "مشاركة", "اشترك", "register", "registration", "sign up", "signup", "join"]
+    },
+    {
+      id: "free",
+      q: { ar: "شكد رسوم الاشتراك؟", en: "How much is the fee?" },
+      a: {
+        ar: "رسوم المتسابق 10,000 دينار عراقي. أما الحضور كجمهور فمجاني.",
+        en: "The speaker fee is 10,000 IQD. Coming as audience is free."
+      },
+      keywords: ["مجاني", "مجانية", "ببلاش", "فلوس", "رسوم", "الرسوم", "سعر", "شكد", "كم السعر", "اشتراك", "الاشتراك", "free", "fee", "fees", "cost", "price"]
+    },
+    {
+      id: "pay",
+      q: { ar: "شلون أدفع الرسوم؟", en: "How do I pay?" },
+      a: {
+        ar: "تكدر تحوّل بسوبر كي على الرقم اللي بصفحة المسابقة وتصوّر التحويل، أو تدفع نقداً بمكتبة كنانة – حي المهندسين وتصوّر الاستمارة. وبعدها ترفع الصورة وانت تسجل.",
+        en: "Transfer through SuperQi to the number on the competition page and screenshot it, or pay cash at Kinana Library, Al-Muhandisin, and photograph the form. Then upload the photo when you register."
+      },
+      keywords: ["ادفع", "أدفع", "دفع", "الدفع", "سوبر كي", "سوبركي", "كي كارد", "ماستر", "تحويل", "حوالة", "وصل", "الوصل", "نقدا", "نقداً", "كاش", "مكتبة", "كنانة", "pay", "payment", "superqi", "transfer", "receipt", "cash"]
+    },
+    {
+      id: "audience",
+      q: { ar: "أكدر أحضر كجمهور؟", en: "Can I come to watch?" },
+      a: {
+        ar: "أكيد! حضور الجمهور مجاني، بس احجز مقعدك من صفحة المسابقة حتى نعرف العدد، وتوصلك تذكرتك على الواتساب قبل المسابقة.",
+        en: "Of course! Attending is free. Just book your seat on the competition page so we know the numbers, and your ticket will reach you on WhatsApp before the event."
+      },
+      keywords: ["احضر", "أحضر", "حضور", "جمهور", "الجمهور", "اتفرج", "أتفرج", "مقعد", "تذكرة", "تذكره", "اجي", "audience", "attend", "watch", "seat", "ticket"]
+    },
+    {
+      id: "winners",
+      q: { ar: "شلون يختارون الفائزين؟", en: "How are winners chosen?" },
+      a: {
+        ar: "الفائزين يتحددون بتصويت الجمهور ولجنة التحكيم سوا، لأن رأي الجمهور يهمنا هم.",
+        en: "Winners are chosen by an audience vote together with the judges, because the audience's opinion matters too."
+      },
+      keywords: ["فائز", "الفائزين", "يفوز", "الفوز", "تحكيم", "لجنة", "حكام", "تصويت", "جوائز", "جائزة", "winner", "winners", "judges", "vote", "prize"]
+    },
+    {
+      id: "where",
+      q: { ar: "وين مكان المسابقة؟", en: "Where is the competition?" },
+      a: {
+        ar: "مكان المسابقة راح نعلنه قريباً على صفحتنا بالإنستا وبصفحة المسابقة.",
+        en: "We'll announce the venue soon on our Instagram and on the competition page."
+      },
+      keywords: ["وين", "أين", "اين", "مكان", "المكان", "عنوان", "القاعة", "الموصل", "where", "location", "venue", "place", "mosul"]
+    },
+    {
       id: "what",
       q: { ar: "شنو هي أورورا؟", en: "What is Aurora?" },
       a: {
@@ -286,51 +367,6 @@ window.AURORA = {
         en: "Our sessions include interactive activities, speaking challenges, teamwork, creative tasks, and opportunities to communicate in English."
       },
       keywords: ["يصير", "يحدث", "بالجلسة", "داخل الجلسة", "انشطة", "أنشطة", "فعاليات", "happens", "during", "activities", "inside"]
-    },
-    {
-      id: "register",
-      q: { ar: "شلون أسجل؟", en: "How can I register?" },
-      a: {
-        ar: "تعلن أورورا عن التسجيل من خلال حساباتها الرسمية والموقع، وتُنشر تفاصيل التسجيل مع كل جلسة جديدة.",
-        en: "Registration details will be announced through Aurora's official Instagram account and website."
-      },
-      keywords: ["اسجل", "أسجل", "تسجيل", "التسجيل", "سجل", "حجز", "احجز", "register", "registration", "sign up", "signup", "book"]
-    },
-    {
-      id: "free",
-      q: { ar: "جلسات أورورا مجانية؟", en: "Are Aurora sessions free?" },
-      a: {
-        ar: "بعض فعاليات أورورا ممكن تكون مجانية، وبعضها ممكن تكون برسوم. تفاصيل كل جلسة راح تنعلن قبل التسجيل.",
-        en: "Some Aurora activities and events may be free, while others may have registration fees. The cost of each session will be clearly announced before registration."
-      },
-      keywords: ["مجاني", "مجانية", "ببلاش", "فلوس", "رسوم", "سعر", "شكد", "كم السعر", "اشتراك", "free", "fee", "fees", "cost", "price", "pay"]
-    },
-    {
-      id: "where",
-      q: { ar: "وين تقام جلسات أورورا؟", en: "Where does Aurora hold its sessions?" },
-      a: {
-        ar: "تقام جلسات أورورا بالمواقع اللي يتم الإعلان عنها، وتُنشر تفاصيل المكان مع كل إعلان رسمي.",
-        en: "Aurora sessions take place at announced venues in Mosul and other locations when available."
-      },
-      keywords: ["وين", "أين", "اين", "مكان", "المكان", "موقع الجلسة", "عنوان", "الموصل", "where", "location", "venue", "place", "mosul"]
-    },
-    {
-      id: "when",
-      q: { ar: "إمتى الجلسة الجاية؟", en: "When is the next Aurora session?" },
-      a: {
-        ar: "فعاليتنا الجاية هي مسابقة أورورا للخطابة بالإنكليزي.",
-        en: "Stay tuned! A big Aurora event and competition is coming soon, and we'll announce the date and every detail on our Instagram."
-      },
-      keywords: ["امتى", "إمتى", "متى", "موعد", "وقت", "تاريخ", "الجاية", "القادمة", "الجايه", "فعالية", "فعاليه", "مسابقة", "مسابقه", "حدث", "when", "next session", "event", "competition", "date", "time", "schedule"]
-    },
-    {
-      id: "topic",
-      q: { ar: "عن شنو الجلسة الجاية؟", en: "What is the next session about?" },
-      a: {
-        ar: "فعاليتنا الجاية هي مسابقة أورورا للخطابة بالإنكليزي.",
-        en: "It's a surprise 😉 We'll announce the theme and details of our next event soon on our Instagram, so stay tuned."
-      },
-      keywords: ["موضوع", "عن شنو", "عن ماذا", "فكرة الجلسة", "topic", "about what", "theme", "subject"]
     },
     {
       id: "team",

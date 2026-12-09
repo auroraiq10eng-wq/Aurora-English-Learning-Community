@@ -18,7 +18,7 @@
     "nav.home": { ar: "الرئيسية", en: "Home" },
     "nav.about": { ar: "من نحن", en: "About" },
     "nav.goals": { ar: "أهدافنا", en: "Our goals" },
-    "nav.sessions": { ar: "الفعالية", en: "Event" },
+    "nav.sessions": { ar: "المسابقة", en: "Competition" },
     "nav.previous": { ar: "جلسات سابقة", en: "Previous sessions" },
     "nav.activities": { ar: "أنشطة وتحديات", en: "Activities" },
     "nav.team": { ar: "الفريق", en: "Team" },
@@ -42,14 +42,14 @@
 
     "hero.name": { ar: "مجتمع أورورا لتعلّم اللغة الإنكليزية", en: "Aurora English Learning Community" },
     "hero.register": { ar: "سجّل بالمسابقة", en: "Join the competition" },
-    "hero.next": { ar: "الفعالية الجاية", en: "Upcoming event" },
+    "hero.next": { ar: "المسابقة", en: "The competition" },
     "hero.ask": { ar: "اسأل أورورا", en: "Ask Aurora" },
 
     "sec.about": { ar: "من نحن؟", en: "About Aurora" },
     "sec.mission": { ar: "رسالتنا", en: "Our mission" },
     "sec.vision": { ar: "رؤيتنا", en: "Our vision" },
     "sec.goals": { ar: "أهدافنا", en: "Our goals" },
-    "sec.sessions": { ar: "الفعالية الجاية", en: "Upcoming event" },
+    "sec.sessions": { ar: "المسابقة", en: "The competition" },
     "sec.previous": { ar: "جلسات سابقة", en: "Previous sessions" },
     "sec.activities": { ar: "أنشطة وتحديات", en: "Activities & challenges" },
     "sec.team": { ar: "فريق أورورا", en: "Our team" },
@@ -60,7 +60,7 @@
     "status.soon": { ar: "قريباً", en: "Coming soon" },
     "status.full": { ar: "اكتمل العدد", en: "Fully booked" },
     "status.closed": { ar: "التسجيل مغلق", en: "Registration closed" },
-    "status.live": { ar: "بدأت الجلسة", en: "Session started" },
+    "status.live": { ar: "بدأت المسابقة", en: "Competition started" },
     "status.maintenance": { ar: "صيانة", en: "Maintenance" },
     "s.maintTitle": { ar: "التسجيل تحت الصيانة", en: "Registration is under maintenance" },
     "s.maintText": { ar: "سدّينا رابط التسجيل مؤقتاً للصيانة، وراح يرجع قريباً. تابعونا على إنستغرام حتى تعرفون أول ما يرجع.", en: "We've paused the registration link for maintenance. It will be back soon, so follow us on Instagram to know when it reopens." },
@@ -71,15 +71,15 @@
     "s.openingBtn": { ar: "التسجيل راح ينفتح قريباً", en: "Registration opens soon" },
     "ask.opening": { ar: "انتظرونا، التسجيل على جلستنا الجاية راح ينفتح قريباً! تابعونا على حسابات أورورا حتى تعرفون أول ما ينفتح.", en: "Registration for our next session opens shortly. Follow Aurora's official accounts to know the moment it opens." },
     "ask.maint": { ar: "التسجيل متوقف مؤقتاً بسبب الصيانة، وراح يرجع قريباً. تابعونا على حسابات أورورا الرسمية حتى تعرفون أول ما يرجع.", en: "Registration is paused for maintenance and will be back soon. Follow Aurora's official accounts to know when it reopens." },
-    "s.liveTitle": { ar: "انطلقت فعالية اليوم!", en: "Today's event has started!" },
-    "s.liveText": { ar: "انسد التسجيل لأن فعالية اليوم بدت. شكراً لكل اللي سجّلوا، ونشوفكم بالفعالية الجاية!", en: "Registration is closed because today's event has started. Thanks to everyone who signed up, and see you at the next one!" },
-    "s.countdown": { ar: "باقي على الفعالية", en: "Event starts in" },
+    "s.liveTitle": { ar: "انطلقت المسابقة!", en: "The competition has started!" },
+    "s.liveText": { ar: "انسد التسجيل لأن المسابقة بدت. شكراً لكل اللي سجّلوا، ونشوفكم بفعالياتنا الجاية!", en: "Registration is closed because the competition has started. Thanks to everyone who signed up!" },
+    "s.countdown": { ar: "باقي على المسابقة", en: "Competition starts in" },
     "cd.d": { ar: "يوم", en: "Days" },
     "cd.h": { ar: "ساعة", en: "Hours" },
     "cd.m": { ar: "دقيقة", en: "Minutes" },
     "cd.s": { ar: "ثانية", en: "Seconds" },
-    "ask.live": { ar: "انطلقت فعالية اليوم! انسد التسجيل عليها، وراح نعلن عن الفعالية الجاية بحسابات أورورا الرسمية.", en: "Today's event has started! Registration is closed, and we'll announce the next one on Aurora's official accounts." },
-    "ask.regClosed": { ar: "انسد التقديم على جلسة اليوم لأن الجلسة بدت. تابعونا حتى تعرفون موعد الجلسة الجاية.", en: "Registration for today's session is closed because it has started. Follow us to hear about the next one." },
+    "ask.live": { ar: "انطلقت المسابقة! انسد التسجيل عليها، وتابعونا حتى تعرفون شنو الجاي من أورورا.", en: "The competition has started! Registration is closed. Follow us to see what Aurora does next." },
+    "ask.regClosed": { ar: "انسد التسجيل لأن المسابقة بدت. تابعونا حتى تعرفون شنو الجاي من أورورا.", en: "Registration is closed because the competition has started. Follow us to hear what comes next." },
     "s.date": { ar: "التاريخ", en: "Date" },
     "s.time": { ar: "الوقت", en: "Time" },
     "s.place": { ar: "المكان", en: "Place" },
@@ -107,11 +107,11 @@
     "ask.send": { ar: "إرسال", en: "Send" },
     "ask.hello": { ar: "أهلاً بيك في أورورا! 👋 اختر سؤالاً من الأسئلة بالأسفل، أو اكتب سؤالك.", en: "Welcome to Aurora! 👋 Pick a question below, or type your own." },
     "ask.miss": { ar: "ما عندي جواب جاهز لهذا السؤال. تكدر تراسلنا مباشرة وراح نرد عليك، أو جرّب واحد من هذه الأسئلة:", en: "I don't have an answer ready for that one. Message us directly and we'll reply, or try one of these:" },
-    "ask.when": { ar: "فعاليتنا الجاية: ", en: "Our next event: " },
+    "ask.when": { ar: "موعد المسابقة: ", en: "Competition date: " },
     "ask.topicIs": { ar: "مسابقة أورورا للخطابة بالإنكليزي، ", en: "Aurora English Public Speaking Competition, " },
-    "ask.regOpen": { ar: "التسجيل مفتوح هسه للفعالية الجاية.", en: "Registration for the next event is open now." },
-    "ask.where": { ar: "مكان الجلسة القادمة: ", en: "Next session venue: " },
-    "ask.see": { ar: "تفاصيل الجلسة", en: "Session details" },
+    "ask.regOpen": { ar: "التسجيل بالمسابقة مفتوح هسه.", en: "Registration for the competition is open now." },
+    "ask.where": { ar: "مكان المسابقة: ", en: "Competition venue: " },
+    "ask.see": { ar: "تفاصيل المسابقة", en: "Competition details" },
 
     "join.teamMsg": { ar: "راسلنا على إنستغرام", en: "Message us on Instagram" },
 
@@ -457,6 +457,8 @@
     return s;
   }
 
+  /* where "details" points: the event's own page when it has one, otherwise the card */
+  function detailsHref() { var u = safeUrl(S.registrationLink); return /^\.\//.test(u) ? u : "#sessions"; }
   function sessionLine() {
     var bits = [];
     if (L(S.title)) bits.push(L(S.title));
@@ -479,14 +481,18 @@
       case "when":
         if (started()) { text = t("ask.live"); acts = btn(links.instagram, t("s.follow"), "btn-ghost"); break; }
         if (inMaint()) { text = t("ask.when") + sessionLine(); extra = t(S.status === "opening" ? "ask.opening" : "ask.maint"); acts = btn("#sessions", t("ask.see"), "btn-ghost"); break; }
-        if (sessionHasDetails()) { text = t("ask.when") + sessionLine(); acts = btn("#sessions", t("ask.see"), "btn-ghost"); }
+        if (S.date) { text = t("ask.when") + sessionLine(); acts = btn(detailsHref(), t("ask.see"), "btn-ghost"); }
+        else if (sessionHasDetails()) acts = btn(detailsHref(), t("ask.see"), "btn-ghost");
         else if (L(S.announcement)) { text = L(S.announcement); acts = btn("#sessions", t("ask.see"), "btn-ghost"); }
         else acts = btn(links.instagram, t("s.follow"), "btn-ghost");
         if (sessionOpen()) acts = regBtn(t("s.register"), "btn-green") + acts;
         break;
       case "topic":
         if (L(S.topic)) text = t("ask.topicIs") + L(S.topic);
-        acts = sessionHasDetails() ? btn("#sessions", t("ask.see"), "btn-ghost") : btn(links.instagram, t("s.follow"), "btn-ghost");
+        acts = sessionHasDetails() ? btn(detailsHref(), t("ask.see"), "btn-ghost") : btn(links.instagram, t("s.follow"), "btn-ghost");
+        break;
+      case "rules": case "free": case "pay": case "audience": case "winners":
+        acts = sessionOpen() ? regBtn(t("s.register"), "btn-green") : btn(detailsHref(), t("ask.see"), "btn-ghost");
         break;
       case "where":
         if (L(S.location)) extra = t("ask.where") + L(S.location);
