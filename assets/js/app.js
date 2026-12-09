@@ -15,7 +15,6 @@
     "ui.fsEnter": { ar: "ملء الشاشة", en: "Full screen" },
     "ui.fsExit":  { ar: "الخروج من ملء الشاشة", en: "Exit full screen" },
     "ui.close": { ar: "إغلاق", en: "Close" },
-    "season.xmas": { ar: "🎄 ميلاد مجيد وسنة جديدة حلوة عليكم، من كل عائلة أورورا ✨", en: "🎄 Merry Christmas and a happy new year from the whole Aurora family ✨" },
     "nav.home": { ar: "الرئيسية", en: "Home" },
     "nav.about": { ar: "من نحن", en: "About" },
     "nav.goals": { ar: "أهدافنا", en: "Our goals" },
@@ -695,7 +694,7 @@
   }, 1000);
 
   /* ==========================================================
-     Seasonal theme (Christmas): snow, hat on the mark, greeting strip
+     Seasonal theme (winter): snow and a hat on the mark — visuals only, no greeting text
      On for everyone via content.js season.theme, or preview with ?theme=christmas
      ========================================================== */
   (function () {
@@ -703,12 +702,6 @@
     var theme = q ? (q === "none" ? "" : q) : ((D.season && D.season.theme) || "");
     if (theme !== "christmas") return;
     document.documentElement.classList.add("theme-christmas");
-
-    var strip = $("seasonStrip");
-    if (strip && store("aurora-season-closed") !== "christmas-2026") {
-      strip.hidden = false;
-      $("seasonClose").addEventListener("click", function () { strip.hidden = true; store("aurora-season-closed", "christmas-2026"); });
-    }
 
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var cv = document.createElement("canvas");
