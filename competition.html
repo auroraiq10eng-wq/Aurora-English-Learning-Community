@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>مسابقة الخطابة | أورورا</title>
+  <meta name="description" content="مسابقة أورورا للخطابة بالإنكليزي: سجّل كمتسابق، أو احجز مقعدك كجمهور.">
+  <meta name="theme-color" content="#171321">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="مسابقة أورورا للخطابة بالإنكليزي">
+  <meta property="og:description" content="سجّل كمتسابق، أو احجز مقعدك كجمهور.">
+  <meta property="og:image" content="https://auroraiq10eng-wq.github.io/Aurora-English-Learning-Community/assets/img/og-image.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261209-7">
+  <link rel="stylesheet" href="assets/css/competition.css?v=20261209-7">
+</head>
+<body class="comp-page">
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="./" aria-label="Aurora">
+        <picture>
+          <source srcset="assets/img/aurora-logo.webp" type="image/webp">
+          <img src="assets/img/aurora-logo.png" alt="Aurora" width="640" height="196">
+        </picture>
+      </a>
+      <div class="bar-actions">
+        <a class="lang" href="./">الموقع الرئيسي</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="c-hero">
+      <div class="wrap">
+        <div class="c-mic" aria-hidden="true">
+          <img src="assets/img/aurora-mark.png" alt="" width="120" height="120">
+        </div>
+        <h1 class="c-title" id="cName"></h1>
+        <p class="c-intro" id="cIntro"></p>
+        <dl class="c-facts" id="cFacts"></dl>
+        <div class="c-choose">
+          <a class="c-pick" href="#join" id="pickJoin">
+            <span class="c-pick-k">متسابق</span>
+            <span class="c-pick-t">سجّل بالمسابقة</span>
+            <span class="c-pick-s" id="pickJoinSub"></span>
+          </a>
+          <a class="c-pick c-pick-green" href="#seat" id="pickSeat">
+            <span class="c-pick-k">جمهور</span>
+            <span class="c-pick-t">احجز مقعدك</span>
+            <span class="c-pick-s">الحضور مجاني</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Details -->
+    <section class="section c-details">
+      <div class="wrap c-grid">
+        <div class="c-card">
+          <h2 class="c-h">شروط المشاركة</h2>
+          <ul class="c-rules" id="cRules"></ul>
+        </div>
+        <div class="c-card">
+          <h2 class="c-h">شلون نختار الفائزين</h2>
+          <p id="cJudging"></p>
+          <h2 class="c-h c-h-gap">رسوم الاشتراك</h2>
+          <p class="c-fee" id="cFee"></p>
+          <p class="c-muted">الحضور كجمهور مجاني.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Participant registration -->
+    <section class="section c-form-sec" id="join">
+      <div class="wrap">
+        <h2 class="h2">تسجيل المتسابقين</h2>
+        <div class="c-panel" id="joinBox">
+          <ol class="c-steps" aria-label="خطوات التسجيل">
+            <li data-step="1" aria-current="step"><span>1</span>معلوماتك</li>
+            <li data-step="2"><span>2</span>الدفع</li>
+            <li data-step="3"><span>3</span>الوصل</li>
+          </ol>
+
+          <form id="joinForm" novalidate>
+            <!-- Step 1 -->
+            <fieldset class="c-step" data-step="1">
+              <legend class="sr">معلوماتك</legend>
+              <div class="c-field">
+                <label for="pName">الاسم الثلاثي</label>
+                <input id="pName" name="name" type="text" autocomplete="name" maxlength="80" required>
+              </div>
+              <div class="c-row">
+                <div class="c-field">
+                  <label for="pAge">العمر</label>
+                  <select id="pAge" name="age" required>
+                    <option value="">اختار</option>
+                    <option>12</option><option>13</option><option>14</option><option>15</option>
+                    <option>16</option><option>17</option><option>18</option>
+                  </select>
+                </div>
+                <div class="c-field">
+                  <label for="pSchool">المدرسة أو المرحلة <small>(اختياري)</small></label>
+                  <input id="pSchool" name="school" type="text" maxlength="80">
+                </div>
+              </div>
+              <div class="c-row">
+                <div class="c-field">
+                  <label for="pPhone">رقم الواتساب مالتك</label>
+                  <input id="pPhone" name="phone" type="tel" inputmode="tel" dir="ltr" placeholder="07xx xxx xxxx" autocomplete="tel" required>
+                </div>
+                <div class="c-field">
+                  <label for="pGuardian">رقم ولي الأمر</label>
+                  <input id="pGuardian" name="guardian" type="tel" inputmode="tel" dir="ltr" placeholder="07xx xxx xxxx" required>
+                </div>
+              </div>
+              <p class="c-err" data-err="1" role="alert"></p>
+              <div class="c-acts">
+                <button class="btn btn-primary" type="button" data-next="2">التالي</button>
+              </div>
+            </fieldset>
+
+            <!-- Step 2 -->
+            <fieldset class="c-step" data-step="2" hidden>
+              <legend class="c-legend">شلون راح تدفع <b id="feeInline"></b>؟</legend>
+              <div class="c-methods">
+                <label class="c-method">
+                  <input type="radio" name="method" value="online">
+                  <span><b>إلكتروني</b><small>تحويل بسوبر كي</small></span>
+                </label>
+                <label class="c-method">
+                  <input type="radio" name="method" value="cash">
+                  <span><b>نقداً</b><small id="cashShort"></small></span>
+                </label>
+              </div>
+
+              <div class="c-pay" data-pay="online" hidden>
+                <p>حوّل <b class="js-fee"></b> على هذا الرقم بسوبر كي:</p>
+                <div class="c-paynum">
+                  <span class="c-num" id="payNum" dir="ltr"></span>
+                  <button type="button" class="btn btn-ghost c-cpbtn" id="copyNum">نسخ الرقم</button>
+                </div>
+                <p class="c-muted" id="payHolder"></p>
+                <p>بعد ما تحوّل، <b>خذ سكرين شوت للتحويل</b> وكمّل للخطوة الجاية.</p>
+              </div>
+              <div class="c-pay" data-pay="cash" hidden>
+                <p>ادفع <b class="js-fee"></b> نقداً بـ <b id="cashPlace"></b>.</p>
+                <p class="c-muted" id="cashHours"></p>
+                <p>بعد ما تدفع، <b>صوّر الاستمارة</b> اللي تاخذها من المكتبة وكمّل للخطوة الجاية.</p>
+              </div>
+
+              <p class="c-err" data-err="2" role="alert"></p>
+              <div class="c-acts">
+                <button class="btn btn-primary" type="button" data-next="3">دفعت، كمّل</button>
+                <button class="btn btn-ghost" type="button" data-back="1">رجوع</button>
+              </div>
+            </fieldset>
+
+            <!-- Step 3 -->
+            <fieldset class="c-step" data-step="3" hidden>
+              <legend class="c-legend" id="proofLegend">ارفع صورة الوصل</legend>
+              <label class="c-drop" id="drop">
+                <input type="file" id="proof" accept="image/*">
+                <img id="proofPrev" alt="" hidden>
+                <span class="c-drop-t" id="dropText">اضغط هنا واختار الصورة</span>
+              </label>
+              <label class="c-check"><input type="checkbox" id="cGuardian"> <span>ولي أمري يعرف وموافق على مشاركتي بالمسابقة</span></label>
+              <label class="c-check"><input type="checkbox" id="cRulesOk"> <span>قرأت الشروط، وخطابي من كتابتي بدون ذكاء اصطناعي</span></label>
+              <div class="c-hp" aria-hidden="true"><label>Website <input type="text" id="pWebsite" tabindex="-1" autocomplete="off"></label></div>
+              <p class="c-err" data-err="3" role="alert"></p>
+              <div class="c-acts">
+                <button class="btn btn-green" type="submit" id="joinSend" disabled>أرسل التسجيل</button>
+                <button class="btn btn-ghost" type="button" data-back="2">رجوع</button>
+              </div>
+              <p class="c-muted c-small">صورتك تتصغّر وتنمسح منها معلومات الموقع (GPS) قبل ما تنرفع، وما يشوفها غير فريق أورورا.</p>
+            </fieldset>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audience -->
+    <section class="section c-form-sec" id="seat">
+      <div class="wrap">
+        <h2 class="h2">حجز مقعد للجمهور</h2>
+        <div class="c-panel" id="seatBox">
+          <form id="seatForm" novalidate>
+            <p class="c-muted">الحضور مجاني، بس نحتاج نعرف العدد. كل شخص يحجز لنفسه.</p>
+            <div class="c-field">
+              <label for="aName">الاسم</label>
+              <input id="aName" type="text" autocomplete="name" maxlength="80" required>
+            </div>
+            <div class="c-row">
+              <div class="c-field">
+                <label for="aPhone">رقم الواتساب</label>
+                <input id="aPhone" type="tel" inputmode="tel" dir="ltr" placeholder="07xx xxx xxxx" autocomplete="tel" required>
+              </div>
+              <div class="c-field">
+                <label for="aAge">العمر <small>(اختياري)</small></label>
+                <input id="aAge" type="text" inputmode="numeric" maxlength="3" dir="ltr">
+              </div>
+            </div>
+            <div class="c-hp" aria-hidden="true"><label>Website <input type="text" id="aWebsite" tabindex="-1" autocomplete="off"></label></div>
+            <p class="c-err" id="seatErr" role="alert"></p>
+            <div class="c-acts">
+              <button class="btn btn-green" type="submit" id="seatSend">احجز مقعدي</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <img src="assets/img/aurora-logo.webp" alt="Aurora" width="200" height="61">
+      <p class="foot-tag" lang="en" dir="ltr">Learn. Connect. Grow.</p>
+      <p class="foot-copy">© <span id="year"></span> Aurora</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/content.js?v=20261209-7"></script>
+  <script src="assets/js/competition.js?v=20261209-7"></script>
+</body>
+</html>
