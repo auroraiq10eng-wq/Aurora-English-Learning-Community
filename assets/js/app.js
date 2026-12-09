@@ -17,7 +17,7 @@
     "nav.home": { ar: "الرئيسية", en: "Home" },
     "nav.about": { ar: "من نحن", en: "About" },
     "nav.goals": { ar: "أهدافنا", en: "Our goals" },
-    "nav.sessions": { ar: "الجلسات", en: "Sessions" },
+    "nav.sessions": { ar: "الفعالية", en: "Event" },
     "nav.previous": { ar: "جلسات سابقة", en: "Previous sessions" },
     "nav.activities": { ar: "أنشطة وتحديات", en: "Activities" },
     "nav.team": { ar: "الفريق", en: "Team" },
@@ -41,14 +41,14 @@
 
     "hero.name": { ar: "مجتمع أورورا لتعلّم اللغة الإنكليزية", en: "Aurora English Learning Community" },
     "hero.register": { ar: "سجّل بالجلسة الجاية", en: "Register for the next session" },
-    "hero.next": { ar: "الجلسة الجاية", en: "Next session" },
+    "hero.next": { ar: "الفعالية الجاية", en: "Upcoming event" },
     "hero.ask": { ar: "اسأل أورورا", en: "Ask Aurora" },
 
     "sec.about": { ar: "من نحن؟", en: "About Aurora" },
     "sec.mission": { ar: "رسالتنا", en: "Our mission" },
     "sec.vision": { ar: "رؤيتنا", en: "Our vision" },
     "sec.goals": { ar: "أهدافنا", en: "Our goals" },
-    "sec.sessions": { ar: "الجلسة الجاية", en: "Upcoming session" },
+    "sec.sessions": { ar: "الفعالية الجاية", en: "Upcoming event" },
     "sec.previous": { ar: "جلسات سابقة", en: "Previous sessions" },
     "sec.activities": { ar: "أنشطة وتحديات", en: "Activities & challenges" },
     "sec.team": { ar: "فريق أورورا", en: "Our team" },
@@ -56,7 +56,7 @@
     "sec.contact": { ar: "تواصل معنا", en: "Contact us" },
 
     "status.open": { ar: "التسجيل مفتوح", en: "Registration open" },
-    "status.soon": { ar: "راح ننزّل الموعد قريباً", en: "Announcing soon" },
+    "status.soon": { ar: "قريباً", en: "Coming soon" },
     "status.full": { ar: "اكتمل العدد", en: "Fully booked" },
     "status.closed": { ar: "التسجيل مغلق", en: "Registration closed" },
     "status.live": { ar: "بدأت الجلسة", en: "Session started" },
@@ -260,7 +260,7 @@
     var unit = function (k) { return '<div class="cd-unit"><strong id="cd_' + k + '">' + c[k] + "</strong><span>" + t("cd." + k) + "</span></div>"; };
     return '<div class="countdown" role="timer"><p class="cd-label">' + t("s.countdown") + '</p><div class="cd-units">' + unit("d") + unit("h") + unit("m") + unit("s") + "</div></div>";
   }
-  function sessionHasDetails() { return !!(L(S.title) || S.date); }
+  function sessionHasDetails() { return !!(S.date || (L(S.title) && S.status !== "soon")); } /* a "soon" teaser with no date shows as a teaser */
 
   /* ---------- Render: static copy ---------- */
   function renderCopy() {
@@ -307,8 +307,8 @@
     } else if (!sessionHasDetails()) {
       body =
         '<span class="status" data-s="soon">' + t("status.soon") + "</span>" +
-        '<h3 class="session-title">' + t("s.soonTitle") + "</h3>" +
-        '<p class="session-note">' + t("s.soonText") + "</p>" +
+        '<h3 class="session-title">' + esc(L(S.title) || t("s.soonTitle")) + "</h3>" +
+        '<p class="session-note">' + esc(L(S.description) || t("s.soonText")) + "</p>" +
         btn(links.instagram, t("s.follow"), "btn-ghost");
     } else {
       var facts = "";

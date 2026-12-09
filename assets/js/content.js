@@ -19,17 +19,17 @@ window.AURORA = {
      poster:  مسار صورة البوستر    مثال: "assets/img/sessions/session-2.jpg"
      --------------------------------------------------------------- */
   nextSession: {
-    status: "opening",   // "opening" = التسجيل ينفتح بعد شوية · "maintenance" = صيانة · "open" = مفتوح
-    title:       { ar: "", en: "" },
+    status: "soon",   // "opening" = التسجيل ينفتح بعد شوية · "maintenance" = صيانة · "open" = مفتوح
+    title:       { ar: "ترقبوا… فعالية أورورا الكبيرة جاية!", en: "Stay tuned: Aurora's big event is coming!" },
     topic:       { ar: "", en: "" },
-    date: "2026-12-04",
+    date: "",
     time: "",
     // وقت بدء الجلسة بتوقيت بغداد: يظهر عداد تنازلي، وعند الوصول يُغلق التسجيل تلقائياً
-    startsAt: "2026-12-04T16:00:00+03:00",
+    startsAt: "",
     location:    { ar: "", en: "" },
-    description: { ar: "", en: "" },
+    description: { ar: "اكو فعالية ومسابقة من أورورا جاية قريباً، وراح نعلن عن كل تفاصيلها على صفحتنا بالإنستا. تابعونا حتى تكونون أول ناس يعرفون!", en: "A special Aurora event and competition is on the way. We'll announce every detail soon on our Instagram, so follow us to be the first to know!" },
     // رسالة قصيرة تظهر في بطاقة الجلسة ويقولها البوت عند السؤال عن موعد الجلسة
-    announcement: { ar: "سارع بالتسجيل للجلسة القادمة يوم الجمعة بتاريخ ⁦4/Dec⁩", en: "Register now for our next session on Friday, 4/Dec!" },
+    announcement: { ar: "", en: "" },
     registrationLink: "https://docs.google.com/forms/d/e/1FAIpQLScIcWets8NzW5H1UqBI-tXek4wf1j7qGBGFVyKbU8lcGKhNwg/viewform?usp=header",
     poster: ""
   },
@@ -279,17 +279,17 @@ window.AURORA = {
       id: "when",
       q: { ar: "إمتى الجلسة الجاية؟", en: "When is the next Aurora session?" },
       a: {
-        ar: "انتظرونا بجلسات جاية قريباً! راح نعلن موعد الجلسة الجاية وتفاصيلها عبر حسابات أورورا الرسمية.",
-        en: "Stay tuned, new sessions are coming soon! We'll announce the next date and details on Aurora's official accounts."
+        ar: "ترقبوا! اكو فعالية ومسابقة كبيرة من أورورا جاية قريباً، وراح نعلن عن موعدها وكل تفاصيلها على صفحتنا بالإنستا.",
+        en: "Stay tuned! A big Aurora event and competition is coming soon, and we'll announce the date and every detail on our Instagram."
       },
-      keywords: ["امتى", "إمتى", "متى", "موعد", "وقت", "تاريخ", "الجاية", "القادمة", "الجايه", "when", "next session", "date", "time", "schedule"]
+      keywords: ["امتى", "إمتى", "متى", "موعد", "وقت", "تاريخ", "الجاية", "القادمة", "الجايه", "فعالية", "فعاليه", "مسابقة", "مسابقه", "حدث", "when", "next session", "event", "competition", "date", "time", "schedule"]
     },
     {
       id: "topic",
       q: { ar: "عن شنو الجلسة الجاية؟", en: "What is the next session about?" },
       a: {
-        ar: "موضوع الجلسة القادمة راح ينعلن قريباً. راح تتضمن الجلسة أنشطة وتحديات ومشاركة جماعية مرتبطة بالموضوع.",
-        en: "The topic of our next session will be announced soon. Participants will take part in interactive activities, speaking challenges, and teamwork designed around the session's theme."
+        ar: "خليها مفاجأة 😉 فعاليتنا الجاية راح نعلن عن موضوعها وتفاصيلها قريباً على صفحتنا بالإنستا، فتابعونا.",
+        en: "It's a surprise 😉 We'll announce the theme and details of our next event soon on our Instagram, so stay tuned."
       },
       keywords: ["موضوع", "عن شنو", "عن ماذا", "فكرة الجلسة", "topic", "about what", "theme", "subject"]
     },
