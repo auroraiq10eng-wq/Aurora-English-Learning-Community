@@ -1,40 +1,165 @@
-/* Aurora – competition page: participant + audience registration */
+/* Aurora – competition page: participant + audience registration (Arabic / English) */
 (function () {
   "use strict";
   var A = window.AURORA || {}, C = A.competition || {}, links = A.links || {};
   var $ = function (id) { return document.getElementById(id); };
   var qs = function (s, r) { return (r || document).querySelector(s); };
   var qsa = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var SOON = "يُعلن قريباً";
   var DEMO = !/^https:\/\/script\.google\.com\//.test(C.endpoint || "");
+  var lang = "ar";
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function text(id, v) { var el = $(id); if (el) el.textContent = v || ""; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  /* a content value may be plain text or { ar, en } */
+  function L(v) { return v && typeof v === "object" ? (v[lang] || v.ar || "") : (v || ""); }
+
+  /* ---------- page words ---------- */
+  var T = {
+    "doc.title":   { ar: "مسابقة الخطابة | أورورا", en: "Public Speaking Competition | Aurora" },
+    "nav.home":    { ar: "الموقع الرئيسي", en: "Main site" },
+    "nav.homeShort": { ar: "الرئيسية", en: "Home" },
+    "pick.joinK":  { ar: "متسابق", en: "Speaker" },
+    "pick.joinT":  { ar: "سجّل بالمسابقة", en: "Join the competition" },
+    "pick.seatK":  { ar: "جمهور", en: "Audience" },
+    "pick.seatT":  { ar: "احجز مقعدك", en: "Book your seat" },
+    "pick.free":   { ar: "الحضور مجاني", en: "Free entry" },
+    "pick.fee":    { ar: "الرسوم {fee}", en: "Fee: {fee}" },
+    "pick.closed": { ar: "التسجيل مسدود", en: "Registration closed" },
+    "pick.full":   { ar: "اكتمل العدد", en: "Fully booked" },
+    "pick.ended":  { ar: "انتهى التسجيل", en: "Registration ended" },
+    "fact.date":   { ar: "الموعد", en: "When" },
+    "fact.place":  { ar: "المكان", en: "Where" },
+    "fact.deadline": { ar: "آخر يوم للتسجيل", en: "Register by" },
+    "soon":        { ar: "يُعلن قريباً", en: "To be announced" },
+    "h.rules":     { ar: "شروط المشاركة", en: "Who can take part" },
+    "h.judging":   { ar: "شلون نختار الفائزين", en: "How we pick the winners" },
+    "h.fee":       { ar: "رسوم الاشتراك", en: "Entry fee" },
+    "fee.per":     { ar: "{fee} للمتسابق الواحد", en: "{fee} per speaker" },
+    "fee.audience": { ar: "الحضور كجمهور مجاني.", en: "Coming as audience is free." },
+    "h.join":      { ar: "تسجيل المتسابقين", en: "Speaker registration" },
+    "steps.label": { ar: "خطوات التسجيل", en: "Registration steps" },
+    "step.1":      { ar: "معلوماتك", en: "Your details" },
+    "step.2":      { ar: "الدفع", en: "Payment" },
+    "step.3":      { ar: "الوصل", en: "Receipt" },
+    "f.fullName":  { ar: "الاسم الثلاثي", en: "Full name (three names)" },
+    "f.age":       { ar: "العمر", en: "Age" },
+    "f.choose":    { ar: "اختار", en: "Choose" },
+    "f.school":    { ar: "المدرسة أو المرحلة", en: "School or grade" },
+    "f.optional":  { ar: "(اختياري)", en: "(optional)" },
+    "f.myPhone":   { ar: "رقم الواتساب مالتك", en: "Your WhatsApp number" },
+    "f.guardian":  { ar: "رقم ولي الأمر", en: "Parent or guardian's number" },
+    "f.name":      { ar: "الاسم", en: "Name" },
+    "f.phone":     { ar: "رقم الواتساب", en: "WhatsApp number" },
+    "b.next":      { ar: "التالي", en: "Next" },
+    "b.back":      { ar: "رجوع", en: "Back" },
+    "b.paid":      { ar: "دفعت، كمّل", en: "I've paid, continue" },
+    "b.copy":      { ar: "نسخ الرقم", en: "Copy number" },
+    "b.copied":    { ar: "انتسخ ✓", en: "Copied ✓" },
+    "b.send":      { ar: "أرسل التسجيل", en: "Send registration" },
+    "b.sending":   { ar: "جاري الإرسال…", en: "Sending…" },
+    "b.seat":      { ar: "احجز مقعدي", en: "Book my seat" },
+    "b.booking":   { ar: "جاري الحجز…", en: "Booking…" },
+    "b.insta":     { ar: "تابعنا على إنستغرام", en: "Follow us on Instagram" },
+    "pay.how":     { ar: "شلون راح تدفع {fee}؟", en: "How will you pay {fee}?" },
+    "pay.online":  { ar: "إلكتروني", en: "Online" },
+    "pay.onlineSub": { ar: "تحويل بسوبر كي", en: "Transfer with SuperQi" },
+    "pay.cash":    { ar: "نقداً", en: "Cash" },
+    "pay.cashSub": { ar: "{place}", en: "{place}" },
+    "pay.sendTo":  { ar: "حوّل {fee} على هذا الرقم بسوبر كي:", en: "Transfer {fee} to this number with SuperQi:" },
+    "pay.holder":  { ar: "باسم: {holder} (تأكد يطلعلك نفس الاسم قبل ما تحوّل)", en: "Name on the account: {holder} (make sure you see the same name before you transfer)" },
+    "pay.afterOnline": { ar: "بعد ما تحوّل، <b>خذ سكرين شوت للتحويل</b> وكمّل للخطوة الجاية.", en: "After you transfer, <b>take a screenshot of the transfer</b> and go on to the next step." },
+    "pay.cashAt":  { ar: "ادفع {fee} نقداً بـ {place}.", en: "Pay {fee} in cash at {place}." },
+    "pay.hours":   { ar: "الأوقات: {hours}", en: "Opening hours: {hours}" },
+    "pay.afterCash": { ar: "بعد ما تدفع، <b>صوّر الاستمارة</b> اللي تاخذها من المكتبة وكمّل للخطوة الجاية.", en: "After you pay, <b>take a photo of the form</b> the library gives you and go on to the next step." },
+    "proof.any":   { ar: "ارفع صورة الوصل", en: "Upload a photo of the receipt" },
+    "proof.cash":  { ar: "ارفع صورة استمارة مكتبة كنانة", en: "Upload a photo of the Kenana Library form" },
+    "proof.online": { ar: "ارفع سكرين شوت التحويل", en: "Upload the transfer screenshot" },
+    "proof.privacy": { ar: "صورتك تتصغّر وتنمسح منها معلومات الموقع (GPS) قبل ما تنرفع، وما يشوفها غير فريق أورورا.", en: "Your photo is made smaller and its location data (GPS) is removed before upload. Only the Aurora team can see it." },
+    "drop.pick":   { ar: "اضغط هنا واختار الصورة", en: "Tap here and choose the photo" },
+    "drop.wait":   { ar: "لحظة، نجهّز الصورة…", en: "One moment, preparing the photo…" },
+    "drop.ok":     { ar: "✓ تمام. تريد تغيرها؟ اضغط مرة ثانية", en: "✓ Done. Want to change it? Tap again" },
+    "ok.guardian": { ar: "ولي أمري يعرف وموافق على مشاركتي بالمسابقة", en: "My parent or guardian knows and agrees to my taking part" },
+    "ok.rules":    { ar: "قرأت الشروط، وخطابي من كتابتي بدون ذكاء اصطناعي", en: "I've read the rules, and I wrote my speech myself without AI" },
+    "h.seat":      { ar: "حجز مقعد للجمهور", en: "Book an audience seat" },
+    "seat.note":   { ar: "الحضور مجاني، بس نحتاج نعرف العدد. كل شخص يحجز لنفسه.", en: "Entry is free, but we need to know the numbers. Everyone books for themselves." },
+    "e.name3":     { ar: "اكتب اسمك الثلاثي.", en: "Write your full name (three names)." },
+    "e.age":       { ar: "اختار عمرك.", en: "Choose your age." },
+    "e.phone":     { ar: "اكتب رقم واتساب عراقي صحيح، مثل 07701234567.", en: "Enter a valid Iraqi WhatsApp number, like 07701234567." },
+    "e.guardian":  { ar: "اكتب رقم ولي الأمر صحيح، مثل 07701234567.", en: "Enter a valid parent or guardian number, like 07701234567." },
+    "e.method":    { ar: "اختار طريقة الدفع.", en: "Choose how you will pay." },
+    "e.notImage":  { ar: "اختار صورة، مو ملف ثاني.", en: "Choose a photo, not another kind of file." },
+    "e.badImage":  { ar: "ما گدرنا نفتح الصورة. جرب سكرين شوت أو صورة ثانية.", en: "We couldn't open that photo. Try a screenshot or another photo." },
+    "e.name":      { ar: "اكتب اسمك.", en: "Write your name." },
+    "e.duplicate": { ar: "هذا الرقم مسجّل قبل. إذا تريد تعدّل شي، راسلنا على الواتساب.", en: "This number is already registered. If you want to change something, message us on WhatsApp." },
+    "e.full":      { ar: "اكتمل العدد، شكراً لاهتمامك! تابعنا على الإنستا للفعاليات الجاية.", en: "We're fully booked, thanks for your interest! Follow us on Instagram for upcoming events." },
+    "e.closed":    { ar: "التسجيل مسدود هسه.", en: "Registration is closed right now." },
+    "e.invalid":   { ar: "اكو معلومة ناقصة أو غلط، تأكد منها وجرب مرة ثانية.", en: "Something is missing or wrong. Check your details and try again." },
+    "e.no_image":  { ar: "لازم ترفع صورة الوصل.", en: "You need to upload a photo of the receipt." },
+    "e.too_big":   { ar: "الصورة كبيرة، جرب صورة ثانية.", en: "The photo is too big. Try another one." },
+    "e.net":       { ar: "ما گدرنا نوصل، تأكد من النت وجرب مرة ثانية.", en: "We couldn't connect. Check your internet and try again." },
+    "x.joinClosed": { ar: "تسجيل المتسابقين مسدود هسه.", en: "Speaker registration is closed right now." },
+    "x.joinEnded": { ar: "انتهى تسجيل المتسابقين. نشوفكم بالمسابقة!", en: "Speaker registration has ended. See you at the competition!" },
+    "x.seatClosed": { ar: "حجز مقاعد الجمهور مسدود هسه.", en: "Audience booking is closed right now." },
+    "x.seatFull":  { ar: "اكتملت مقاعد الجمهور، شكراً لاهتمامك!", en: "All audience seats are taken, thanks for your interest!" },
+    "d.code":      { ar: "رقم طلبك:", en: "Your request number:" },
+    "d.keep":      { ar: "صوّر هالشاشة واحتفظ برقم طلبك.", en: "Take a screenshot of this screen and keep your request number." },
+    "d.joinTitle": { ar: "استلمنا طلبك والوصل!", en: "We got your registration and receipt!" },
+    "d.join1":     { ar: "راح نراجع الدفع ونأكدلك تسجيلك على الواتساب.", en: "We'll check the payment and confirm your registration on WhatsApp." },
+    "d.join2":     { ar: "بعد التأكيد توصلك تذكرتك (QR) حتى تدخل بيها يوم المسابقة.", en: "After that you'll get your ticket (QR code) to get in on competition day." },
+    "d.seatTitle": { ar: "تم حجز مقعدك!", en: "Your seat is booked!" },
+    "d.seat1":     { ar: "تذكرتك (QR) توصلك على الواتساب قبل المسابقة، وتدخل بيها من الباب.", en: "Your ticket (QR code) will reach you on WhatsApp before the competition. Show it at the door." },
+    "demo":        { ar: "نسخة تجريبية: التسجيل هنا ما ينحفظ.", en: "Demo version: registrations here are not saved." }
+  };
+  function vars() {
+    var pay = C.pay || {}, on = pay.online || {}, cash = pay.cash || {};
+    return { fee: L(C.fee), place: L(cash.place), hours: L(cash.hours), holder: L(on.holder) };
+  }
+  function t(k) { var e = T[k], v = vars(); return (e ? e[lang] : k).replace(/\{(\w+)\}/g, function (m, n) { return v[n] || ""; }); }
+  function th(k) { var e = T[k], v = vars(); return (e ? e[lang] : esc(k)).replace(/\{(\w+)\}/g, function (m, n) { return "<b>" + esc(v[n] || "") + "</b>"; }); }
+  /* tx: give an element a word key, so it follows the language switch */
+  function tx(el, k) { if (typeof el === "string") el = $(el); if (!el) return; if (k) { el.setAttribute("data-t", k); el.textContent = t(k); } else { el.removeAttribute("data-t"); el.textContent = ""; } }
 
   /* ---------- page text ---------- */
-  text("cName", C.name);
-  text("cIntro", C.intro);
-  text("cJudging", C.judging);
-  text("cFee", (C.fee || "") + " للمتسابق الواحد");
-  text("feeInline", C.fee);
-  qsa(".js-fee").forEach(function (el) { el.textContent = C.fee || ""; });
-  text("pickJoinSub", C.fee ? "الرسوم " + C.fee : "");
+  function renderPage() {
+    document.title = t("doc.title");
+    qsa("[data-t]").forEach(function (el) { el.textContent = t(el.getAttribute("data-t")); });
+    qsa("[data-h]").forEach(function (el) { el.innerHTML = th(el.getAttribute("data-h")); });
+    qsa("[data-ta]").forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-ta"))); });
+    text("cName", L(C.name));
+    text("cIntro", L(C.intro));
+    text("cJudging", L(C.judging));
+    text("cFee", t("fee.per"));
+    $("cRules").innerHTML = (C.rules || []).map(function (r) { return "<li>" + esc(L(r)) + "</li>"; }).join("");
+    $("cFacts").innerHTML = [["fact.date", [L(C.date), L(C.time)].filter(Boolean).join(" · ")], ["fact.place", L(C.place)], ["fact.deadline", L(C.deadline)]]
+      .map(function (f) { return "<div><dt>" + esc(t(f[0])) + "</dt><dd" + (f[1] ? "" : ' class="soon"') + ">" + esc(f[1] || t("soon")) + "</dd></div>"; }).join("");
+    var v = vars();
+    text("payHolder", v.holder ? t("pay.holder") : "");
+    text("cashHours", v.hours ? t("pay.hours") : "");
+  }
+  var pickSub = $("pickJoinSub");
+  if (L(C.fee)) tx(pickSub, "pick.fee");
   text("year", new Date().getFullYear());
-  $("cRules").innerHTML = (C.rules || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("");
-  $("cFacts").innerHTML = [["الموعد", [C.date, C.time].filter(Boolean).join(" · ")], ["المكان", C.place], ["آخر يوم للتسجيل", C.deadline]]
-    .map(function (f) { return "<div><dt>" + f[0] + "</dt><dd" + (f[1] ? "" : ' class="soon"') + ">" + esc(f[1] || SOON) + "</dd></div>"; }).join("");
+  text("payNum", ((C.pay || {}).online || {}).number);
 
-  var pay = C.pay || {}, on = pay.online || {}, cash = pay.cash || {};
-  text("payNum", on.number);
-  text("payHolder", on.holder ? "باسم: " + on.holder + " (تأكد يطلعلك نفس الاسم قبل ما تحوّل)" : "");
-  text("cashPlace", cash.place);
-  text("cashShort", cash.place);
-  text("cashHours", cash.hours ? "الأوقات: " + cash.hours : "");
+  /* ---------- language switch ---------- */
+  var langBtn = $("langBtn");
+  function setLang(next) {
+    lang = next === "en" ? "en" : "ar";
+    var root = document.documentElement;
+    root.lang = lang; root.dir = lang === "ar" ? "rtl" : "ltr";
+    langBtn.textContent = lang === "ar" ? "English" : "العربية";
+    langBtn.setAttribute("lang", lang === "ar" ? "en" : "ar");
+    langBtn.setAttribute("aria-label", lang === "ar" ? "Switch to English" : "التبديل إلى العربية");
+    renderPage();
+    store("aurora-lang", lang);   /* same choice as the main site */
+  }
+  langBtn.addEventListener("click", function () { setLang(lang === "ar" ? "en" : "ar"); });
 
   /* ---------- copy number ---------- */
   $("copyNum").addEventListener("click", function () {
-    var b = this, n = on.number || "";
-    function done() { b.textContent = "انتسخ ✓"; setTimeout(function () { b.textContent = "نسخ الرقم"; }, 1800); }
+    var b = this, n = ((C.pay || {}).online || {}).number || "";
+    function done() { tx(b, "b.copied"); setTimeout(function () { tx(b, "b.copy"); }, 1800); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(n).then(done, select);
     else select();
     function select() { var r = document.createRange(); r.selectNodeContents($("payNum")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
@@ -47,46 +172,42 @@
     if (v.length === 10 && v[0] === "7") v = "0" + v;
     return /^07\d{9}$/.test(v) ? v : "";
   }
-  var ERR = {
-    duplicate: "هذا الرقم مسجّل قبل. إذا تريد تعدّل شي، راسلنا على الواتساب.",
-    full: "اكتمل العدد، شكراً لاهتمامك! تابعنا على الإنستا للفعاليات الجاية.",
-    closed: "التسجيل مسدود هسه.",
-    invalid: "اكو معلومة ناقصة أو غلط، تأكد منها وجرب مرة ثانية.",
-    no_image: "لازم ترفع صورة الوصل.",
-    too_big: "الصورة كبيرة، جرب صورة ثانية.",
-    net: "ما گدرنا نوصل، تأكد من النت وجرب مرة ثانية."
-  };
+  function errKey(r) { var k = "e." + ((r && r.error) || "net"); return T[k] ? k : "e.net"; }
   function send(data) {
     if (DEMO) return new Promise(function (ok) { setTimeout(function () { ok({ ok: true, code: (data.type === "audience" ? "A" : "P") + "-DEMO", demo: true }); }, 900); });
     return fetch(C.endpoint, { method: "POST", body: JSON.stringify(data) })
       .then(function (r) { return r.json(); })
       .catch(function () { return { ok: false, error: "net" }; });
   }
-  function doneBox(box, title, code, lines) {
+  function span(k) { return '<span data-t="' + k + '">' + esc(t(k)) + "</span>"; }
+  function doneBox(box, titleKey, code, lineKeys) {
     box.innerHTML =
       '<div class="c-done" role="status" tabindex="-1">' +
         '<div class="c-tick" aria-hidden="true">✓</div>' +
-        "<h3>" + esc(title) + "</h3>" +
-        '<p class="c-code">رقم طلبك: <b dir="ltr">' + esc(code) + "</b></p>" +
-        lines.map(function (l) { return "<p>" + esc(l) + "</p>"; }).join("") +
-        '<p class="c-muted c-small">صوّر هالشاشة واحتفظ برقم طلبك.</p>' +
+        '<h3 data-t="' + titleKey + '">' + esc(t(titleKey)) + "</h3>" +
+        '<p class="c-code">' + span("d.code") + ' <b dir="ltr">' + esc(code) + "</b></p>" +
+        lineKeys.map(function (k) { return '<p data-t="' + k + '">' + esc(t(k)) + "</p>"; }).join("") +
+        '<p class="c-muted c-small" data-t="d.keep">' + esc(t("d.keep")) + "</p>" +
       "</div>";
     var d = qs(".c-done", box); d.focus(); d.scrollIntoView({ behavior: "smooth", block: "center" });
   }
-  function closedBox(box, msg) {
-    box.innerHTML = '<div class="c-closed"><p>' + esc(msg) + "</p>" +
-      (links.instagram ? '<a class="btn btn-ghost" href="' + esc(links.instagram) + '" target="_blank" rel="noopener">تابعنا على إنستغرام</a>' : "") + "</div>";
+  function closedBox(box, k) {
+    box.innerHTML = '<div class="c-closed"><p data-t="' + k + '">' + esc(t(k)) + "</p>" +
+      (links.instagram ? '<a class="btn btn-ghost" href="' + esc(links.instagram) + '" target="_blank" rel="noopener" data-t="b.insta">' + esc(t("b.insta")) + "</a>" : "") + "</div>";
   }
+
+  var urlLang = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
+  setLang(urlLang || store("aurora-lang") || "ar");
 
   /* ---------- open / closed ---------- */
   function applyStatus(s) {
-    if (s.p === "closed") { closedBox($("joinBox"), "تسجيل المتسابقين مسدود هسه."); $("pickJoin").classList.add("is-off"); text("pickJoinSub", "التسجيل مسدود"); }
-    if (s.p === "full") { closedBox($("joinBox"), ERR.full); $("pickJoin").classList.add("is-off"); text("pickJoinSub", "اكتمل العدد"); }
-    if (s.a === "closed") { closedBox($("seatBox"), "حجز مقاعد الجمهور مسدود هسه."); $("pickSeat").classList.add("is-off"); }
-    if (s.a === "full") { closedBox($("seatBox"), "اكتملت مقاعد الجمهور، شكراً لاهتمامك!"); $("pickSeat").classList.add("is-off"); }
+    if (s.p === "closed") { closedBox($("joinBox"), "x.joinClosed"); $("pickJoin").classList.add("is-off"); tx(pickSub, "pick.closed"); }
+    if (s.p === "full") { closedBox($("joinBox"), "e.full"); $("pickJoin").classList.add("is-off"); tx(pickSub, "pick.full"); }
+    if (s.a === "closed") { closedBox($("seatBox"), "x.seatClosed"); $("pickSeat").classList.add("is-off"); }
+    if (s.a === "full") { closedBox($("seatBox"), "x.seatFull"); $("pickSeat").classList.add("is-off"); }
   }
   var ended = C.closesAt && Date.now() >= Date.parse(C.closesAt);
-  if (ended) { closedBox($("joinBox"), "انتهى تسجيل المتسابقين. نشوفكم بالمسابقة!"); $("pickJoin").classList.add("is-off"); text("pickJoinSub", "انتهى التسجيل"); }
+  if (ended) { closedBox($("joinBox"), "x.joinEnded"); $("pickJoin").classList.add("is-off"); tx(pickSub, "pick.ended"); }
   applyStatus({ p: C.participantsOpen === false ? "closed" : "", a: C.audienceOpen === false ? "closed" : "" });
   if (!DEMO) {
     fetch(C.endpoint).then(function (r) { return r.json(); }).then(function (s) {
@@ -100,7 +221,7 @@
   if (DEMO) {
     var note = document.createElement("p");
     note.className = "c-demo";
-    note.textContent = "نسخة تجريبية: التسجيل هنا ما ينحفظ.";
+    tx(note, "demo");
     document.body.insertBefore(note, document.body.firstChild.nextSibling);
   }
 
@@ -108,7 +229,7 @@
   var form = $("joinForm");
   if (form) {
     var step = 1, image = "";
-    var err = function (n, m) { var el = qs('[data-err="' + n + '"]', form); if (el) el.textContent = m || ""; };
+    var err = function (n, k) { tx(qs('[data-err="' + n + '"]', form), k); };
     var show = function (n) {
       step = n;
       qsa(".c-step", form).forEach(function (f) { f.hidden = +f.getAttribute("data-step") !== n; });
@@ -124,10 +245,10 @@
     var method = function () { var r = qs('input[name="method"]:checked', form); return r ? r.value : ""; };
 
     function check1() {
-      if (!$("pName").value.trim() || $("pName").value.trim().split(/\s+/).length < 3) return "اكتب اسمك الثلاثي.";
-      if (!$("pAge").value) return "اختار عمرك.";
-      if (!phone($("pPhone").value)) return "اكتب رقم واتساب عراقي صحيح، مثل 07701234567.";
-      if (!phone($("pGuardian").value)) return "اكتب رقم ولي الأمر صحيح، مثل 07701234567.";
+      if (!$("pName").value.trim() || $("pName").value.trim().split(/\s+/).length < 3) return "e.name3";
+      if (!$("pAge").value) return "e.age";
+      if (!phone($("pPhone").value)) return "e.phone";
+      if (!phone($("pGuardian").value)) return "e.guardian";
       return "";
     }
     qsa("[data-next]", form).forEach(function (b) {
@@ -135,9 +256,9 @@
         var to = +b.getAttribute("data-next");
         if (to === 2) { var e1 = check1(); err(1, e1); if (e1) return; }
         if (to === 3) {
-          if (!method()) { err(2, "اختار طريقة الدفع."); return; }
+          if (!method()) { err(2, "e.method"); return; }
           err(2, "");
-          text("proofLegend", method() === "cash" ? "ارفع صورة استمارة مكتبة كنانة" : "ارفع سكرين شوت التحويل");
+          tx("proofLegend", method() === "cash" ? "proof.cash" : "proof.online");
         }
         show(to);
       });
@@ -159,8 +280,8 @@
       var f = this.files && this.files[0];
       image = ""; ready(); err(3, "");
       if (!f) return;
-      if (!/^image\//.test(f.type)) { err(3, "اختار صورة، مو ملف ثاني."); return; }
-      text("dropText", "لحظة، نجهّز الصورة…");
+      if (!/^image\//.test(f.type)) { err(3, "e.notImage"); return; }
+      tx("dropText", "drop.wait");
       var url = URL.createObjectURL(f), img = new Image();
       img.onload = function () {
         var max = 1600, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max / Math.max(w, h));
@@ -170,17 +291,17 @@
         URL.revokeObjectURL(url);
         $("proofPrev").src = image; $("proofPrev").hidden = false;
         $("drop").classList.add("has-img");
-        text("dropText", "✓ تمام. تريد تغيرها؟ اضغط مرة ثانية");
+        tx("dropText", "drop.ok");
         ready();
       };
-      img.onerror = function () { URL.revokeObjectURL(url); text("dropText", "اضغط هنا واختار الصورة"); err(3, "ما گدرنا نفتح الصورة. جرب سكرين شوت أو صورة ثانية."); };
+      img.onerror = function () { URL.revokeObjectURL(url); tx("dropText", "drop.pick"); err(3, "e.badImage"); };
       img.src = url;
     });
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (step !== 3 || $("joinSend").disabled) return;
-      var b = $("joinSend"); b.disabled = true; b.textContent = "جاري الإرسال…"; err(3, "");
+      var b = $("joinSend"); b.disabled = true; tx(b, "b.sending"); err(3, "");
       send({
         type: "participant",
         name: $("pName").value.trim(), age: $("pAge").value, school: $("pSchool").value.trim(),
@@ -188,13 +309,10 @@
         method: method(), image: image, consent: true, website: $("pWebsite").value
       }).then(function (r) {
         if (r && r.ok) {
-          doneBox($("joinBox"), "استلمنا طلبك والوصل!", r.code, [
-            "راح نراجع الدفع ونأكدلك تسجيلك على الواتساب.",
-            "بعد التأكيد توصلك تذكرتك (QR) حتى تدخل بيها يوم المسابقة."
-          ]);
+          doneBox($("joinBox"), "d.joinTitle", r.code, ["d.join1", "d.join2"]);
         } else {
-          b.disabled = false; b.textContent = "أرسل التسجيل";
-          err(3, ERR[(r && r.error) || "net"] || ERR.net);
+          b.disabled = false; tx(b, "b.send");
+          err(3, errKey(r));
         }
       });
     });
@@ -206,17 +324,17 @@
     sf.addEventListener("submit", function (e) {
       e.preventDefault();
       var name = $("aName").value.trim(), ph = phone($("aPhone").value), el = $("seatErr");
-      if (!name) { el.textContent = "اكتب اسمك."; return; }
-      if (!ph) { el.textContent = "اكتب رقم واتساب عراقي صحيح، مثل 07701234567."; return; }
-      el.textContent = "";
-      var b = $("seatSend"); b.disabled = true; b.textContent = "جاري الحجز…";
+      if (!name) { tx(el, "e.name"); return; }
+      if (!ph) { tx(el, "e.phone"); return; }
+      tx(el, "");
+      var b = $("seatSend"); b.disabled = true; tx(b, "b.booking");
       send({ type: "audience", name: name, phone: ph, age: $("aAge").value.replace(/\D/g, ""), website: $("aWebsite").value })
         .then(function (r) {
           if (r && r.ok) {
-            doneBox($("seatBox"), "تم حجز مقعدك!", r.code, ["تذكرتك (QR) توصلك على الواتساب قبل المسابقة، وتدخل بيها من الباب."]);
+            doneBox($("seatBox"), "d.seatTitle", r.code, ["d.seat1"]);
           } else {
-            b.disabled = false; b.textContent = "احجز مقعدي";
-            el.textContent = ERR[(r && r.error) || "net"] || ERR.net;
+            b.disabled = false; tx(b, "b.seat");
+            tx(el, errKey(r));
           }
         });
     });

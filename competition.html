@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=20261209-15">
-  <link rel="stylesheet" href="assets/css/competition.css?v=20261209-11">
+  <link rel="stylesheet" href="assets/css/competition.css?v=20261209-13">
 </head>
 <body class="comp-page">
   <div class="sky" aria-hidden="true"></div>
@@ -73,7 +73,8 @@
         <circle cx="100" cy="30" r="4" fill="#F5F1FF"/>
       </svg>
       <div class="bar-actions">
-        <a class="lang" href="./">الموقع الرئيسي</a>
+        <button class="lang" type="button" id="langBtn" lang="en">English</button>
+        <a class="lang" href="./"><span class="nav-full" data-t="nav.home">الموقع الرئيسي</span><span class="nav-short" data-t="nav.homeShort">الرئيسية</span></a>
       </div>
     </div>
     <div class="xmas-lights" aria-hidden="true"></div>
@@ -103,14 +104,14 @@
         <dl class="c-facts" id="cFacts"></dl>
         <div class="c-choose">
           <a class="c-pick" href="#join" id="pickJoin">
-            <span class="c-pick-k">متسابق</span>
-            <span class="c-pick-t">سجّل بالمسابقة</span>
+            <span class="c-pick-k" data-t="pick.joinK">متسابق</span>
+            <span class="c-pick-t" data-t="pick.joinT">سجّل بالمسابقة</span>
             <span class="c-pick-s" id="pickJoinSub"></span>
           </a>
           <a class="c-pick c-pick-green" href="#seat" id="pickSeat">
-            <span class="c-pick-k">جمهور</span>
-            <span class="c-pick-t">احجز مقعدك</span>
-            <span class="c-pick-s">الحضور مجاني</span>
+            <span class="c-pick-k" data-t="pick.seatK">جمهور</span>
+            <span class="c-pick-t" data-t="pick.seatT">احجز مقعدك</span>
+            <span class="c-pick-s" data-t="pick.free">الحضور مجاني</span>
           </a>
         </div>
       </div>
@@ -120,15 +121,15 @@
     <section class="section c-details">
       <div class="wrap c-grid">
         <div class="c-card">
-          <h2 class="c-h">شروط المشاركة</h2>
+          <h2 class="c-h" data-t="h.rules">شروط المشاركة</h2>
           <ul class="c-rules" id="cRules"></ul>
         </div>
         <div class="c-card">
-          <h2 class="c-h">شلون نختار الفائزين</h2>
+          <h2 class="c-h" data-t="h.judging">شلون نختار الفائزين</h2>
           <p id="cJudging"></p>
-          <h2 class="c-h c-h-gap">رسوم الاشتراك</h2>
+          <h2 class="c-h c-h-gap" data-t="h.fee">رسوم الاشتراك</h2>
           <p class="c-fee" id="cFee"></p>
-          <p class="c-muted">الحضور كجمهور مجاني.</p>
+          <p class="c-muted" data-t="fee.audience">الحضور كجمهور مجاني.</p>
         </div>
       </div>
     </section>
@@ -136,105 +137,105 @@
     <!-- Participant registration -->
     <section class="section c-form-sec" id="join">
       <div class="wrap">
-        <h2 class="h2">تسجيل المتسابقين</h2>
+        <h2 class="h2" data-t="h.join">تسجيل المتسابقين</h2>
         <div class="c-panel" id="joinBox">
-          <ol class="c-steps" aria-label="خطوات التسجيل">
-            <li data-step="1" aria-current="step"><span>1</span>معلوماتك</li>
-            <li data-step="2"><span>2</span>الدفع</li>
-            <li data-step="3"><span>3</span>الوصل</li>
+          <ol class="c-steps" aria-label="خطوات التسجيل" data-ta="steps.label">
+            <li data-step="1" aria-current="step"><span>1</span><b data-t="step.1">معلوماتك</b></li>
+            <li data-step="2"><span>2</span><b data-t="step.2">الدفع</b></li>
+            <li data-step="3"><span>3</span><b data-t="step.3">الوصل</b></li>
           </ol>
 
           <form id="joinForm" novalidate>
             <!-- Step 1 -->
             <fieldset class="c-step" data-step="1">
-              <legend class="sr">معلوماتك</legend>
+              <legend class="sr" data-t="step.1">معلوماتك</legend>
               <div class="c-field">
-                <label for="pName">الاسم الثلاثي</label>
+                <label for="pName" data-t="f.fullName">الاسم الثلاثي</label>
                 <input id="pName" name="name" type="text" autocomplete="name" maxlength="80" required>
               </div>
               <div class="c-row">
                 <div class="c-field">
-                  <label for="pAge">العمر</label>
+                  <label for="pAge" data-t="f.age">العمر</label>
                   <select id="pAge" name="age" required>
-                    <option value="">اختار</option>
+                    <option value="" data-t="f.choose">اختار</option>
                     <option>12</option><option>13</option><option>14</option><option>15</option>
                     <option>16</option><option>17</option><option>18</option>
                   </select>
                 </div>
                 <div class="c-field">
-                  <label for="pSchool">المدرسة أو المرحلة <small>(اختياري)</small></label>
+                  <label for="pSchool"><span data-t="f.school">المدرسة أو المرحلة</span> <small data-t="f.optional">(اختياري)</small></label>
                   <input id="pSchool" name="school" type="text" maxlength="80">
                 </div>
               </div>
               <div class="c-row">
                 <div class="c-field">
-                  <label for="pPhone">رقم الواتساب مالتك</label>
+                  <label for="pPhone" data-t="f.myPhone">رقم الواتساب مالتك</label>
                   <input id="pPhone" name="phone" type="tel" inputmode="tel" dir="ltr" placeholder="07xx xxx xxxx" autocomplete="tel" required>
                 </div>
                 <div class="c-field">
-                  <label for="pGuardian">رقم ولي الأمر</label>
+                  <label for="pGuardian" data-t="f.guardian">رقم ولي الأمر</label>
                   <input id="pGuardian" name="guardian" type="tel" inputmode="tel" dir="ltr" placeholder="07xx xxx xxxx" required>
                 </div>
               </div>
               <p class="c-err" data-err="1" role="alert"></p>
               <div class="c-acts">
-                <button class="btn btn-primary" type="button" data-next="2">التالي</button>
+                <button class="btn btn-primary" type="button" data-next="2" data-t="b.next">التالي</button>
               </div>
             </fieldset>
 
             <!-- Step 2 -->
             <fieldset class="c-step" data-step="2" hidden>
-              <legend class="c-legend">شلون راح تدفع <b id="feeInline"></b>؟</legend>
+              <legend class="c-legend" data-h="pay.how"></legend>
               <div class="c-methods">
                 <label class="c-method">
                   <input type="radio" name="method" value="online">
-                  <span><b>إلكتروني</b><small>تحويل بسوبر كي</small></span>
+                  <span><b data-t="pay.online">إلكتروني</b><small data-t="pay.onlineSub">تحويل بسوبر كي</small></span>
                 </label>
                 <label class="c-method">
                   <input type="radio" name="method" value="cash">
-                  <span><b>نقداً</b><small id="cashShort"></small></span>
+                  <span><b data-t="pay.cash">نقداً</b><small data-t="pay.cashSub"></small></span>
                 </label>
               </div>
 
               <div class="c-pay" data-pay="online" hidden>
-                <p>حوّل <b class="js-fee"></b> على هذا الرقم بسوبر كي:</p>
+                <p data-h="pay.sendTo"></p>
                 <div class="c-paynum">
                   <span class="c-num" id="payNum" dir="ltr"></span>
-                  <button type="button" class="btn btn-ghost c-cpbtn" id="copyNum">نسخ الرقم</button>
+                  <button type="button" class="btn btn-ghost c-cpbtn" id="copyNum" data-t="b.copy">نسخ الرقم</button>
                 </div>
                 <p class="c-muted" id="payHolder"></p>
-                <p>بعد ما تحوّل، <b>خذ سكرين شوت للتحويل</b> وكمّل للخطوة الجاية.</p>
+                <p data-h="pay.afterOnline"></p>
               </div>
               <div class="c-pay" data-pay="cash" hidden>
-                <p>ادفع <b class="js-fee"></b> نقداً بـ <b id="cashPlace"></b>.</p>
+                <p data-h="pay.cashAt"></p>
                 <p class="c-muted" id="cashHours"></p>
-                <p>بعد ما تدفع، <b>صوّر الاستمارة</b> اللي تاخذها من المكتبة وكمّل للخطوة الجاية.</p>
+                <p data-h="pay.afterCash"></p>
               </div>
 
               <p class="c-err" data-err="2" role="alert"></p>
               <div class="c-acts">
-                <button class="btn btn-primary" type="button" data-next="3">دفعت، كمّل</button>
-                <button class="btn btn-ghost" type="button" data-back="1">رجوع</button>
+                <button class="btn btn-primary" type="button" data-next="3" data-t="b.paid">دفعت، كمّل</button>
+                <button class="btn btn-ghost" type="button" data-back="1" data-t="b.back">رجوع</button>
               </div>
             </fieldset>
 
             <!-- Step 3 -->
             <fieldset class="c-step" data-step="3" hidden>
-              <legend class="c-legend" id="proofLegend">ارفع صورة الوصل</legend>
+              <legend class="c-legend" id="proofLegend" data-t="proof.any">ارفع صورة الوصل</legend>
               <label class="c-drop" id="drop">
                 <input type="file" id="proof" accept="image/*">
                 <img id="proofPrev" alt="" hidden>
-                <span class="c-drop-t" id="dropText">اضغط هنا واختار الصورة</span>
+                <span class="c-drop-t" id="dropText" data-t="drop.pick">اضغط هنا واختار الصورة</span>
               </label>
-              <label class="c-check"><input type="checkbox" id="cGuardian"> <span>ولي أمري يعرف وموافق على مشاركتي بالمسابقة</span></label>
-              <label class="c-check"><input type="checkbox" id="cRulesOk"> <span>قرأت الشروط، وخطابي من كتابتي بدون ذكاء اصطناعي</span></label>
+              <label class="c-check"><input type="checkbox" id="cGuardian"> <span data-t="ok.guardian">ولي أمري يعرف وموافق على مشاركتي بالمسابقة</span></label>
+              <label class="c-check"><input type="checkbox" id="cRulesOk"> <span data-t="ok.rules">قرأت الشروط، وخطابي من كتابتي بدون ذكاء اصطناعي</span></label>
               <div class="c-hp" aria-hidden="true"><label>Website <input type="text" id="pWebsite" tabindex="-1" autocomplete="off"></label></div>
               <p class="c-err" data-err="3" role="alert"></p>
               <div class="c-acts">
-                <button class="btn btn-green" type="submit" id="joinSend" disabled>أرسل التسجيل</button>
-                <button class="btn btn-ghost" type="button" data-back="2">رجوع</button>
+                <button class="btn btn-green" type="submit" id="joinSend" disabled data-t="b.send">أرسل التسجيل</button>
+                <button class="btn btn-ghost" type="button" data-back="2" data-t="b.back">رجوع</button>
               </div>
-              <p class="c-muted c-small">صورتك تتصغّر وتنمسح منها معلومات الموقع (GPS) قبل ما تنرفع، وما يشوفها غير فريق أورورا.</p>
+              <p class="c-muted c-small" data-t="proof.privacy">صورتك تتصغّر وتنمسح منها معلومات الموقع (GPS) قبل ما تنرفع، وما يشوفها غير فريق أورورا.</p>
             </fieldset>
           </form>
         </div>
@@ -244,28 +245,28 @@
     <!-- Audience -->
     <section class="section c-form-sec" id="seat">
       <div class="wrap">
-        <h2 class="h2">حجز مقعد للجمهور</h2>
+        <h2 class="h2" data-t="h.seat">حجز مقعد للجمهور</h2>
         <div class="c-panel" id="seatBox">
           <form id="seatForm" novalidate>
-            <p class="c-muted">الحضور مجاني، بس نحتاج نعرف العدد. كل شخص يحجز لنفسه.</p>
+            <p class="c-muted" data-t="seat.note">الحضور مجاني، بس نحتاج نعرف العدد. كل شخص يحجز لنفسه.</p>
             <div class="c-field">
-              <label for="aName">الاسم</label>
+              <label for="aName" data-t="f.name">الاسم</label>
               <input id="aName" type="text" autocomplete="name" maxlength="80" required>
             </div>
             <div class="c-row">
               <div class="c-field">
-                <label for="aPhone">رقم الواتساب</label>
+                <label for="aPhone" data-t="f.phone">رقم الواتساب</label>
                 <input id="aPhone" type="tel" inputmode="tel" dir="ltr" placeholder="07xx xxx xxxx" autocomplete="tel" required>
               </div>
               <div class="c-field">
-                <label for="aAge">العمر <small>(اختياري)</small></label>
+                <label for="aAge"><span data-t="f.age">العمر</span> <small data-t="f.optional">(اختياري)</small></label>
                 <input id="aAge" type="text" inputmode="numeric" maxlength="3" dir="ltr">
               </div>
             </div>
             <div class="c-hp" aria-hidden="true"><label>Website <input type="text" id="aWebsite" tabindex="-1" autocomplete="off"></label></div>
             <p class="c-err" id="seatErr" role="alert"></p>
             <div class="c-acts">
-              <button class="btn btn-green" type="submit" id="seatSend">احجز مقعدي</button>
+              <button class="btn btn-green" type="submit" id="seatSend" data-t="b.seat">احجز مقعدي</button>
             </div>
           </form>
         </div>
@@ -281,7 +282,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/content.js?v=20261209-11"></script>
-  <script src="assets/js/competition.js?v=20261209-11"></script>
+  <script src="assets/js/content.js?v=20261209-13"></script>
+  <script src="assets/js/competition.js?v=20261209-13"></script>
 </body>
 </html>

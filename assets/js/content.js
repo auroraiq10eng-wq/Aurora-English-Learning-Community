@@ -118,24 +118,27 @@ window.AURORA = {
     endpoint: "https://script.google.com/macros/s/AKfycbwkB_y0DxTat-KJ8ZBpnZvJ4S9Za59eruWFtW3ULrPurwMq8QhS4-OMc96kCkDPwg8E/exec",
     participantsOpen: true,
     audienceOpen: true,
-    name: "مسابقة أورورا للخطابة بالإنكليزي",
-    intro: "اطلع على المسرح، واحچي بالإنكليزي قدام الجمهور، وخلّي صوتك يوصل. سجّل كمتسابق، أو احجز مقعدك وتعال شجّع.",
-    date: "السبت \u206619/Dec\u2069",
-    time: "الساعة 10 الصبح",
-    place: "",         // مكان المسابقة
-    deadline: "الخميس \u206617/Dec\u2069",
+    // كل نص مكتوب بلغتين: ar = العربية   en = English
+    name:     { ar: "مسابقة أورورا للخطابة بالإنكليزي", en: "Aurora English Public Speaking Competition" },
+    intro:    { ar: "اطلع على المسرح، واحچي بالإنكليزي قدام الجمهور، وخلّي صوتك يوصل. سجّل كمتسابق، أو احجز مقعدك وتعال شجّع.",
+                en: "Step onto the stage, speak English in front of an audience, and let your voice be heard. Sign up as a speaker, or book a seat and come cheer." },
+    date:     { ar: "السبت \u206619/Dec\u2069", en: "Sat, 19 Dec" },
+    time:     { ar: "الساعة 10 الصبح", en: "10 AM" },
+    place:    { ar: "", en: "" },         // مكان المسابقة
+    deadline: { ar: "الخميس \u206617/Dec\u2069", en: "Thu, 17 Dec" },
     closesAt: "2026-12-18T00:00:00+03:00",   // تسجيل المتسابقين يتسد تلقائياً بهالوقت (نهاية يوم الخميس 17)
-    fee: "10,000 دينار عراقي",
+    fee:      { ar: "10,000 دينار عراقي", en: "10,000 IQD" },
     rules: [
-      "الأعمار من 12 إلى 18 سنة",
-      "المشاركة متاحة للجنسين",
-      "ممنوع استخدام الذكاء الاصطناعي بكتابة الخطاب",
-      "أقصى مدة للخطاب 3 دقائق لكل متسابق"
+      { ar: "الأعمار من 12 إلى 18 سنة", en: "Ages 12 to 18" },
+      { ar: "المشاركة متاحة للجنسين", en: "Open to both boys and girls" },
+      { ar: "ممنوع استخدام الذكاء الاصطناعي بكتابة الخطاب", en: "No AI allowed in writing the speech" },
+      { ar: "أقصى مدة للخطاب 3 دقائق لكل متسابق", en: "Each speech can be up to 3 minutes long" }
     ],
-    judging: "الفائزين يتحددون بتصويت الجمهور ولجنة التحكيم، لأن رأي الجمهور يهمنا هم.",
+    judging:  { ar: "الفائزين يتحددون بتصويت الجمهور ولجنة التحكيم، لأن رأي الجمهور يهمنا هم.",
+                en: "Winners are chosen by an audience vote together with the judging panel, because the audience's opinion matters to us too." },
     pay: {
       online: { number: "910186452827", holder: "" },
-      cash: { place: "مكتبة كنانة – حي المهندسين", hours: "" }
+      cash: { place: { ar: "مكتبة كنانة – حي المهندسين", en: "Kenana Library – Al-Muhandiseen" }, hours: { ar: "", en: "" } }
     }
   },
 

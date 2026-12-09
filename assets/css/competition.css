@@ -118,3 +118,7 @@
 .c-mic { position: relative; }
 .theme-christmas .c-mic .xmas-hat { width: 56%; top: -10%; right: 0; }
 
+.c-steps li b { font-weight: inherit; }
+.comp-page .bar-actions .lang { white-space: nowrap; }
+.nav-short { display: none; }
+@media (max-width: 400px) { .nav-full { display: none; } .nav-short { display: inline; } }
