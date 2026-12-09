@@ -25,7 +25,7 @@
   <meta name="apple-mobile-web-app-title" content="Aurora">
 
   <link rel="preload" href="assets/fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261209-4">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261209-5">
 </head>
 <body>
   <a class="skip" href="#main" data-t="ui.skip">تخطَّ إلى المحتوى</a>
@@ -73,12 +73,57 @@
       <a href="#feedback"   data-t="nav.feedback">ملاحظاتكم</a>
       <a href="#contact"    data-t="nav.contact">تواصل معنا</a>
     </nav>
+    <div class="xmas-lights" aria-hidden="true"></div>
   </header>
 
   <main id="main">
 
     <!-- 1. Home -->
     <section class="hero" id="home">
+      <svg class="xmas-tree" viewBox="0 0 200 270" aria-hidden="true">
+        <defs>
+          <linearGradient id="treeFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#A08CF2"/><stop offset=".55" stop-color="#6E8FD8"/><stop offset="1" stop-color="#3FA98A"/>
+          </linearGradient>
+          <radialGradient id="starGlow"><stop offset="0" stop-color="#D9CCFF" stop-opacity=".9"/><stop offset="1" stop-color="#D9CCFF" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- trunk + gifts -->
+        <rect x="88" y="214" width="24" height="26" rx="4" fill="#30283F"/>
+        <g>
+          <rect x="36" y="226" width="40" height="32" rx="5" fill="#B9A3F5"/><rect x="53" y="226" width="6" height="32" fill="#F5F1FF"/><rect x="36" y="238" width="40" height="6" fill="#F5F1FF"/>
+          <rect x="128" y="232" width="34" height="26" rx="5" fill="#72D6B0"/><rect x="142" y="232" width="6" height="26" fill="#F5F1FF"/><rect x="128" y="242" width="34" height="5" fill="#F5F1FF"/>
+          <rect x="94" y="238" width="30" height="20" rx="4" fill="#6B63E6"/><rect x="106" y="238" width="5" height="20" fill="#D9CCFF"/>
+        </g>
+        <!-- three tiers -->
+        <path d="M100 150 L172 220 Q100 232 28 220 Z" fill="url(#treeFill)"/>
+        <path d="M100 96 L156 166 Q100 178 44 166 Z" fill="url(#treeFill)"/>
+        <path d="M100 44 L138 110 Q100 120 62 110 Z" fill="url(#treeFill)"/>
+        <!-- garlands -->
+        <path d="M66 104 Q100 122 134 100" fill="none" stroke="#F5F1FF" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M52 158 Q102 180 150 152" fill="none" stroke="#F5F1FF" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M40 210 Q104 236 164 204" fill="none" stroke="#F5F1FF" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- ornaments: tiny Aurora rings -->
+        <g class="orn">
+          <circle cx="86" cy="86" r="7" fill="#F3D58A"/><circle cx="86" cy="86" r="2.6" fill="#F5F1FF"/>
+          <circle cx="118" cy="128" r="8" fill="#D9CCFF"/><circle cx="118" cy="128" r="3.4" fill="none" stroke="#6B63E6" stroke-width="2"/>
+          <circle cx="74" cy="140" r="7" fill="#72D6B0"/><circle cx="74" cy="140" r="2.6" fill="#F5F1FF"/>
+          <circle cx="130" cy="192" r="8" fill="#F3D58A"/><circle cx="130" cy="192" r="3.4" fill="none" stroke="#30283F" stroke-width="2"/>
+          <circle cx="70" cy="200" r="8" fill="#D9CCFF"/><circle cx="70" cy="200" r="3.4" fill="none" stroke="#6B63E6" stroke-width="2"/>
+          <circle cx="100" cy="168" r="6" fill="#B9A3F5"/><circle cx="100" cy="168" r="2.2" fill="#F5F1FF"/>
+        </g>
+        <!-- twinkling lights -->
+        <g class="tw">
+          <circle cx="104" cy="70" r="2.6" fill="#F5F1FF"/><circle cx="76" cy="116" r="2.6" fill="#F3D58A"/>
+          <circle cx="132" cy="108" r="2.6" fill="#72D6B0"/><circle cx="92" cy="146" r="2.6" fill="#F5F1FF"/>
+          <circle cx="58" cy="176" r="2.6" fill="#F3D58A"/><circle cx="146" cy="168" r="2.6" fill="#F5F1FF"/>
+          <circle cx="104" cy="206" r="2.6" fill="#72D6B0"/><circle cx="152" cy="214" r="2.6" fill="#F3D58A"/>
+        </g>
+        <!-- star: the Aurora mark -->
+        <circle cx="100" cy="30" r="26" fill="url(#starGlow)"/>
+        <circle cx="100" cy="30" r="15" fill="none" stroke="#D9CCFF" stroke-width="5"/>
+        <circle cx="100" cy="30" r="8.5" fill="none" stroke="#8C7EF0" stroke-width="3.5"/>
+        <circle cx="100" cy="30" r="4" fill="#F5F1FF"/>
+      </svg>
       <div class="ripple" aria-hidden="true">
         <span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span>
         <picture>
@@ -246,7 +291,7 @@
 
   <noscript><p class="noscript">يحتاج هذا الموقع إلى تفعيل JavaScript. This site needs JavaScript enabled.</p></noscript>
 
-  <script src="assets/js/content.js?v=20261209-4"></script>
-  <script src="assets/js/app.js?v=20261209-4"></script>
+  <script src="assets/js/content.js?v=20261209-5"></script>
+  <script src="assets/js/app.js?v=20261209-5"></script>
 </body>
 </html>

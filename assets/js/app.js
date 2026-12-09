@@ -703,6 +703,16 @@
     if (theme !== "christmas") return;
     document.documentElement.classList.add("theme-christmas");
 
+    /* string of lights under the top bar */
+    var lights = document.querySelector(".xmas-lights");
+    function hangLights() {
+      if (!lights) return;
+      var n = Math.max(8, Math.round(innerWidth / 46)), html = "";
+      for (var i = 0; i < n; i++) html += '<i style="--i:' + i + ';inset-inline-start:' + ((i + .5) * 100 / n).toFixed(2) + '%"></i>';
+      lights.innerHTML = html;
+    }
+    hangLights(); addEventListener("resize", hangLights);
+
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var cv = document.createElement("canvas");
     cv.className = "snow"; cv.setAttribute("aria-hidden", "true");
