@@ -114,7 +114,7 @@ window.AURORA = {
      participantsOpen / audienceOpen = فتح وسد كل تسجيل لوحده.
      ---------------------------------------------------------- */
   competition: {
-    endpoint: "",
+    endpoint: "https://script.google.com/macros/s/AKfycbwkB_y0DxTat-KJ8ZBpnZvJ4S9Za59eruWFtW3ULrPurwMq8QhS4-OMc96kCkDPwg8E/exec",
     participantsOpen: true,
     audienceOpen: true,
     name: "مسابقة أورورا للخطابة بالإنكليزي",
