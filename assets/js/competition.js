@@ -85,10 +85,12 @@
     if (s.a === "closed") { closedBox($("seatBox"), "حجز مقاعد الجمهور مسدود هسه."); $("pickSeat").classList.add("is-off"); }
     if (s.a === "full") { closedBox($("seatBox"), "اكتملت مقاعد الجمهور، شكراً لاهتمامك!"); $("pickSeat").classList.add("is-off"); }
   }
+  var ended = C.closesAt && Date.now() >= Date.parse(C.closesAt);
+  if (ended) { closedBox($("joinBox"), "انتهى تسجيل المتسابقين. نشوفكم بالمسابقة!"); $("pickJoin").classList.add("is-off"); text("pickJoinSub", "انتهى التسجيل"); }
   applyStatus({ p: C.participantsOpen === false ? "closed" : "", a: C.audienceOpen === false ? "closed" : "" });
   if (!DEMO) {
     fetch(C.endpoint).then(function (r) { return r.json(); }).then(function (s) {
-      if (!s || !s.ok) return;
+      if (!s || !s.ok || ended) return;
       applyStatus({
         p: !s.participants.open ? "closed" : s.participants.full ? "full" : "",
         a: !s.audience.open ? "closed" : s.audience.full ? "full" : ""
