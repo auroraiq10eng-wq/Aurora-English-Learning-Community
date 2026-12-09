@@ -25,7 +25,7 @@
   <meta name="apple-mobile-web-app-title" content="Aurora">
 
   <link rel="preload" href="assets/fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261209-5">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261209-6">
 </head>
 <body>
   <a class="skip" href="#main" data-t="ui.skip">تخطَّ إلى المحتوى</a>
@@ -39,47 +39,6 @@
           <img src="assets/img/aurora-logo.png" alt="Aurora" width="640" height="196">
         </picture>
       </a>
-      <nav class="nav" aria-label="Main">
-        <a href="#about"   data-t="nav.about">من نحن</a>
-        <a href="#sessions" data-t="nav.sessions">الجلسات</a>
-        <a href="#gallery" data-t="nav.gallery">لحظاتنا</a>
-        <a href="#ask"     data-t="nav.ask">اسأل أورورا</a>
-        <a href="#feedback" data-t="nav.feedback">ملاحظاتكم</a>
-        <a href="#contact"  data-t="nav.contact">تواصل معنا</a>
-      </nav>
-      <div class="bar-actions">
-        <button class="fs-btn" type="button" id="fsBtn" aria-pressed="false" hidden>
-          <svg class="i-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
-          <svg class="i-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
-          <span class="sr" id="fsLabel">ملء الشاشة</span>
-        </button>
-        <button class="lang" type="button" id="langBtn" lang="en">English</button>
-        <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">
-          <span class="menu-icon" aria-hidden="true"></span>
-          <span class="sr" data-t="ui.menu">القائمة</span>
-        </button>
-      </div>
-    </div>
-    <nav class="menu" id="menu" aria-label="Sections" hidden>
-      <a href="#home"       data-t="nav.home">الرئيسية</a>
-      <a href="#about"      data-t="nav.about">من نحن</a>
-      <a href="#goals"      data-t="nav.goals">أهدافنا</a>
-      <a href="#sessions"   data-t="nav.sessions">الجلسة القادمة</a>
-      <a href="#previous"   data-t="nav.previous">جلسات سابقة</a>
-      <a href="#activities" data-t="nav.activities">أنشطة وتحديات</a>
-      <a href="#team"       data-t="nav.team">الفريق</a>
-      <a href="#gallery"    data-t="nav.gallery">لحظاتنا</a>
-      <a href="#ask"        data-t="nav.ask">اسأل أورورا</a>
-      <a href="#feedback"   data-t="nav.feedback">ملاحظاتكم</a>
-      <a href="#contact"    data-t="nav.contact">تواصل معنا</a>
-    </nav>
-    <div class="xmas-lights" aria-hidden="true"></div>
-  </header>
-
-  <main id="main">
-
-    <!-- 1. Home -->
-    <section class="hero" id="home">
       <svg class="xmas-tree" viewBox="0 0 200 270" aria-hidden="true">
         <defs>
           <linearGradient id="treeFill" x1="0" y1="0" x2="0" y2="1">
@@ -124,6 +83,47 @@
         <circle cx="100" cy="30" r="8.5" fill="none" stroke="#8C7EF0" stroke-width="3.5"/>
         <circle cx="100" cy="30" r="4" fill="#F5F1FF"/>
       </svg>
+      <nav class="nav" aria-label="Main">
+        <a href="#about"   data-t="nav.about">من نحن</a>
+        <a href="#sessions" data-t="nav.sessions">الجلسات</a>
+        <a href="#gallery" data-t="nav.gallery">لحظاتنا</a>
+        <a href="#ask"     data-t="nav.ask">اسأل أورورا</a>
+        <a href="#feedback" data-t="nav.feedback">ملاحظاتكم</a>
+        <a href="#contact"  data-t="nav.contact">تواصل معنا</a>
+      </nav>
+      <div class="bar-actions">
+        <button class="fs-btn" type="button" id="fsBtn" aria-pressed="false" hidden>
+          <svg class="i-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          <svg class="i-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+          <span class="sr" id="fsLabel">ملء الشاشة</span>
+        </button>
+        <button class="lang" type="button" id="langBtn" lang="en">English</button>
+        <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">
+          <span class="menu-icon" aria-hidden="true"></span>
+          <span class="sr" data-t="ui.menu">القائمة</span>
+        </button>
+      </div>
+    </div>
+    <nav class="menu" id="menu" aria-label="Sections" hidden>
+      <a href="#home"       data-t="nav.home">الرئيسية</a>
+      <a href="#about"      data-t="nav.about">من نحن</a>
+      <a href="#goals"      data-t="nav.goals">أهدافنا</a>
+      <a href="#sessions"   data-t="nav.sessions">الجلسة القادمة</a>
+      <a href="#previous"   data-t="nav.previous">جلسات سابقة</a>
+      <a href="#activities" data-t="nav.activities">أنشطة وتحديات</a>
+      <a href="#team"       data-t="nav.team">الفريق</a>
+      <a href="#gallery"    data-t="nav.gallery">لحظاتنا</a>
+      <a href="#ask"        data-t="nav.ask">اسأل أورورا</a>
+      <a href="#feedback"   data-t="nav.feedback">ملاحظاتكم</a>
+      <a href="#contact"    data-t="nav.contact">تواصل معنا</a>
+    </nav>
+    <div class="xmas-lights" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. Home -->
+    <section class="hero" id="home">
       <div class="ripple" aria-hidden="true">
         <span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span>
         <picture>
@@ -291,7 +291,7 @@
 
   <noscript><p class="noscript">يحتاج هذا الموقع إلى تفعيل JavaScript. This site needs JavaScript enabled.</p></noscript>
 
-  <script src="assets/js/content.js?v=20261209-5"></script>
-  <script src="assets/js/app.js?v=20261209-5"></script>
+  <script src="assets/js/content.js?v=20261209-6"></script>
+  <script src="assets/js/app.js?v=20261209-6"></script>
 </body>
 </html>

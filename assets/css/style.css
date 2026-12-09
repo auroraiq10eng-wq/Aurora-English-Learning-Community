@@ -581,23 +581,28 @@ html[dir="rtl"] .ask-fab { padding: 10px 14px 10px 18px; }
   width: 32px; height: 32px; border-radius: 10px; border: 0; background: transparent; color: var(--lavender);
   font-size: 1.4rem; line-height: 1; cursor: pointer;
 }
-/* Christmas tree in Aurora colours (hero corner) */
+/* Christmas tree in Aurora colours, beside the logo in the top bar */
 .xmas-tree, .xmas-lights { display: none; }
-.hero { position: relative; }
 .theme-christmas .xmas-tree {
-  display: block; position: absolute; z-index: 0; pointer-events: none;
-  width: clamp(92px, 17vw, 190px); bottom: 14px; inset-inline-end: max(10px, 3vw);
-  filter: drop-shadow(0 10px 24px rgba(107,99,230,.35));
+  display: block; flex: none; height: 46px; width: auto; margin-inline-start: -12px; pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(107,99,230,.45));
 }
-.hero > *:not(.xmas-tree) { position: relative; z-index: 1; }
 .xmas-tree .tw circle { animation: twinkle 2.4s ease-in-out infinite; }
 .xmas-tree .tw circle:nth-child(2n) { animation-delay: .6s; }
 .xmas-tree .tw circle:nth-child(3n) { animation-delay: 1.2s; }
 .xmas-tree .tw circle:nth-child(4n) { animation-delay: 1.8s; }
 @keyframes twinkle { 50% { opacity: .25; } }
-@media (max-width: 560px) {
-  .theme-christmas .xmas-tree { width: 84px; bottom: 10px; opacity: .95; }
-  .theme-christmas .hero { padding-bottom: 136px; } /* room for the tree under the buttons */
+.brand { flex: none; } /* the logo never gets squeezed */
+@media (max-width: 420px) { .theme-christmas .xmas-tree { height: 38px; margin-inline-start: -14px; } }
+@media (max-width: 380px) {
+  .bar-inner { gap: 10px; }
+  .bar-actions { gap: 6px; }
+  .lang { padding: 6px 10px; }
+  .theme-christmas .xmas-tree { height: 34px; margin-inline-start: -6px; }
+}
+@media (max-width: 340px) {
+  .brand img { height: 28px; }
+  .theme-christmas .xmas-tree { height: 30px; margin-inline-start: -8px; }
 }
 
 /* string of lights under the top bar */
