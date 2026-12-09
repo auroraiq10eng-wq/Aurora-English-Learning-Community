@@ -14,6 +14,8 @@
     "ui.menu":  { ar: "القائمة", en: "Menu" },
     "ui.fsEnter": { ar: "ملء الشاشة", en: "Full screen" },
     "ui.fsExit":  { ar: "الخروج من ملء الشاشة", en: "Exit full screen" },
+    "ui.close": { ar: "إغلاق", en: "Close" },
+    "season.xmas": { ar: "🎄 ميلاد مجيد وسنة جديدة حلوة عليكم، من كل عائلة أورورا ✨", en: "🎄 Merry Christmas and a happy new year from the whole Aurora family ✨" },
     "nav.home": { ar: "الرئيسية", en: "Home" },
     "nav.about": { ar: "من نحن", en: "About" },
     "nav.goals": { ar: "أهدافنا", en: "Our goals" },
@@ -691,6 +693,58 @@
       ["d", "h", "m", "s"].forEach(function (k) { var el = $("cd_" + k); if (el && el.textContent !== c[k]) el.textContent = c[k]; });
     }
   }, 1000);
+
+  /* ==========================================================
+     Seasonal theme (Christmas): snow, hat on the mark, greeting strip
+     On for everyone via content.js season.theme, or preview with ?theme=christmas
+     ========================================================== */
+  (function () {
+    var q = (location.search.match(/[?&]theme=([a-z]+)/) || [])[1];
+    var theme = q ? (q === "none" ? "" : q) : ((D.season && D.season.theme) || "");
+    if (theme !== "christmas") return;
+    document.documentElement.classList.add("theme-christmas");
+
+    var strip = $("seasonStrip");
+    if (strip && store("aurora-season-closed") !== "christmas-2026") {
+      strip.hidden = false;
+      $("seasonClose").addEventListener("click", function () { strip.hidden = true; store("aurora-season-closed", "christmas-2026"); });
+    }
+
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var cv = document.createElement("canvas");
+    cv.className = "snow"; cv.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cv);
+    var ctx = cv.getContext("2d"), flakes = [], W = 0, H = 0, dpr = 1, raf = 0;
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(90, Math.max(28, W * H / 14000)));
+      while (flakes.length < n) flakes.push(flake(true));
+      flakes.length = n;
+    }
+    function flake(anywhere) {
+      return { x: Math.random() * W, y: anywhere ? Math.random() * H : -6, r: .8 + Math.random() * 2.2,
+               v: .25 + Math.random() * .8, a: Math.random() * 6.28, s: .004 + Math.random() * .01, o: .35 + Math.random() * .5 };
+    }
+    function tick() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.a += f.s; f.y += f.v; f.x += Math.sin(f.a) * .4;
+        if (f.y > H + 6 || f.x < -10 || f.x > W + 10) { flakes[i] = flake(false); continue; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+        ctx.fillStyle = "rgba(245,241,255," + f.o + ")"; ctx.fill();
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    size(); tick();
+    addEventListener("resize", size);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) cancelAnimationFrame(raf); else { cancelAnimationFrame(raf); tick(); }
+    });
+  })();
 
   var urlLang = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
   setLang(urlLang || store("aurora-lang") || "ar");
