@@ -41,7 +41,7 @@
     "fb.wait": { ar: "انتظر قليلاً قبل إرسال ملاحظة ثانية.", en: "Please wait a moment before sending another." },
 
     "hero.name": { ar: "مجتمع أورورا لتعلّم اللغة الإنكليزية", en: "Aurora English Learning Community" },
-    "hero.register": { ar: "سجّل بالفعالية الجاية", en: "Register for the next event" },
+    "hero.register": { ar: "سجّل بالمسابقة", en: "Join the competition" },
     "hero.next": { ar: "الفعالية الجاية", en: "Upcoming event" },
     "hero.ask": { ar: "اسأل أورورا", en: "Ask Aurora" },
 
