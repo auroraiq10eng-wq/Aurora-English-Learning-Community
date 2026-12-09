@@ -623,7 +623,8 @@ html[dir="rtl"] .ask-fab { padding: 10px 14px 10px 18px; }
 
 .snow { position: fixed; inset: 0; z-index: -1; pointer-events: none; } /* behind all content, in front of the sky */
 .theme-christmas .hero {
-  background: radial-gradient(130% 45% at 50% 100%, rgba(245,241,255,.09), transparent 70%);
+  /* soft winter glow that fades out before the section's edges, so there is no visible line */
+  background: radial-gradient(ellipse 80% 42% at 50% 58%, rgba(245,241,255,.07), rgba(245,241,255,.03) 55%, transparent 100%);
 }
 .theme-christmas .sky::after {
   background: radial-gradient(closest-side, rgba(114,214,176,.42), rgba(160,200,255,.14) 60%, transparent);
