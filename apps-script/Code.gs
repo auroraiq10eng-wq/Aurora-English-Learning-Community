@@ -1,5 +1,5 @@
 /**
- * أورورا – نظام تسجيل مسابقة الخطابة (النسخة 2.2: مجانية + التذاكر و QR)
+ * أورورا – نظام تسجيل مسابقة الخطابة (النسخة 2.3: مجانية + المدارس + التذاكر و QR)
  * يستلم التسجيلات من الموقع، ويحفظها بجدول، ويحفظ صور الوصولات بمجلد خاص بـ Drive،
  * ويطلع تذاكر QR، ويسجل الدخول يوم المسابقة.
  */
@@ -11,6 +11,8 @@ var SETTINGS = {
   maxAudience: 0,             // الحد الأقصى للجمهور (0 = بلا حد)
   requireReceipt: false,      // المسابقة مجانية: ما نطلب صورة وصل
   autoConfirm: true,          // المتسابق يتأكد تلقائياً وتطلعله تذكرته مباشرة
+  schoolsOpen: true,          // تسجيل المدارس مفتوح؟
+  maxStudentsPerTeacher: 3,   // أقصى عدد طلاب ويا كل أستاذ
   staffKey: "",               // اكتب هنا الرمز السري للتيم بين العلامتين (8 حروف أو أرقام أو أكثر)
   folderName: "Aurora – وصولات المسابقة",
   maxImageBytes: 4 * 1024 * 1024
@@ -20,14 +22,18 @@ var P_SHEET = "المتسابقين";
 var A_SHEET = "الجمهور";
 var P_HEAD = ["رقم الطلب", "وقت التسجيل", "الاسم", "العمر", "رقم الواتساب", "رقم ولي الأمر", "المدرسة / المرحلة", "طريقة الدفع", "رابط الوصل", "الحالة", "ملاحظات الفريق", "رمز التذكرة", "وقت الدخول"];
 var A_HEAD = ["رقم الطلب", "وقت التسجيل", "الاسم", "رقم الواتساب", "العمر", "الحالة", "رمز التذكرة", "وقت الدخول"];
+var S_SHEET = "طلاب المدارس";
+var S_HEAD = ["رقم الطلب", "وقت التسجيل", "رقم المجموعة", "الصفة", "المدرسة", "اسم الأستاذ", "رقم الأستاذ", "الاسم", "المرحلة", "العمر", "رقم الواتساب", "الحالة", "رمز التذكرة", "وقت الدخول"];
 var P = { code: 0, name: 2, phone: 4, status: 9, token: 11, inAt: 12 };
 var A = { code: 0, name: 2, phone: 3, status: 5, token: 6, inAt: 7 };
+var S = { code: 0, group: 2, role: 3, school: 4, teacher: 5, name: 7, grade: 8, phone: 10, status: 11, token: 12, inAt: 13 };
 var CONFIRMED = "مؤكد";
 
 function setup() {
   var ss = SpreadsheetApp.getActive();
   sheet_(ss, P_SHEET, P_HEAD);
   sheet_(ss, A_SHEET, A_HEAD);
+  sheet_(ss, S_SHEET, S_HEAD);
   folder_();
   var p = ss.getSheetByName(P_SHEET);
   var rule = SpreadsheetApp.newDataValidation()
@@ -73,6 +79,7 @@ function doPost(e) {
     if (d.website) return json_({ ok: true, code: "X" });
     if (d.type === "participant") return participant_(d);
     if (d.type === "audience") return audience_(d);
+    if (d.type === "school") return school_(d);
     return json_({ ok: false, error: "bad_request" });
   } catch (err) {
     return json_({ ok: false, error: "server", detail: String(err) });
@@ -121,12 +128,48 @@ function audience_(d) {
   return json_({ ok: true, code: code, t: tok });
 }
 
+
+/* ---------- تسجيل المدارس: أستاذ + طلابه ---------- */
+function school_(d) {
+  if (!SETTINGS.schoolsOpen) return json_({ ok: false, error: "closed" });
+  var sh = sheet_(SpreadsheetApp.getActive(), S_SHEET, S_HEAD);
+  var school = clean_(d.school, 100), teacher = clean_(d.teacher, 80), tphone = digits_(d.teacherPhone);
+  var list = Array.isArray(d.students) ? d.students : [];
+  if (!school || !teacher || tphone.length < 10 || !d.consent) return json_({ ok: false, error: "invalid" });
+  if (list.length < 1 || list.length > SETTINGS.maxStudentsPerTeacher) return json_({ ok: false, error: "count" });
+  var students = [];
+  for (var i = 0; i < list.length; i++) {
+    var st = list[i] || {}, nm = clean_(st.name, 80), gr = clean_(st.grade, 40), ag = parseInt(st.age, 10), ph = digits_(st.phone);
+    if (!nm || !gr || !(ag >= 12 && ag <= 18) || ph.length < 10) return json_({ ok: false, error: "invalid" });
+    students.push({ name: nm, grade: gr, age: ag, phone: ph });
+  }
+  var group = nextGroup_(sh), now = new Date(), people = [];
+  function add(role, name, grade, age, phone) {
+    var code = next_(sh, "S"), tok = token_();
+    sh.appendRow([code, now, group, role, school, teacher, "'" + tphone, name, grade, age, "'" + phone, CONFIRMED, tok, ""]);
+    people.push({ role: role, name: name, code: code, t: tok });
+  }
+  add("أستاذ", teacher, "", "", tphone);
+  students.forEach(function (st) { add("طالب", st.name, st.grade, st.age, st.phone); });
+  return json_({ ok: true, group: group, people: people });
+}
+function nextGroup_(sh) {
+  var n = sh.getLastRow() - 1, max = 0;
+  if (n > 0) sh.getRange(2, 3, n, 1).getValues().forEach(function (r) {
+    var m = String(r[0]).match(/(\d+)\s*$/);
+    if (m) max = Math.max(max, parseInt(m[1], 10));
+  });
+  return "G-" + pad_(max + 1);
+}
+
 function ticket_(t) {
   if (!/^[a-f0-9]{32}$/.test(t)) return { ok: false, error: "invalid" };
   var f = find_(function (row, M) { return String(row[M.token]) === t; });
   if (!f) return { ok: false, error: "invalid" };
   if (!isConfirmed_(f)) return { ok: false, error: f.type === "participant" && status_(f) !== "مرفوض" ? "pending" : "invalid" };
-  return { ok: true, type: f.type, name: String(f.row[f.M.name]), code: String(f.row[f.M.code]) };
+  var out = { ok: true, type: typeOf_(f), name: String(f.row[f.M.name]), code: String(f.row[f.M.code]) };
+  if (f.M === S) out.school = String(f.row[S.school]);
+  return out;
 }
 
 function staff_(d) {
@@ -152,7 +195,13 @@ function list_() {
                token: String(r[M.token]), inAt: time_(r[M.inAt]) };
     });
   }
-  return { ok: true, participants: rows(P_SHEET, P, "participant"), audience: rows(A_SHEET, A, "audience") };
+  var sv = sheet_(ss, S_SHEET, S_HEAD).getDataRange().getValues().slice(1).filter(function (r) { return r[S.code]; });
+  var schools = sv.map(function (r) {
+    return { type: r[S.role] === "أستاذ" ? "teacher" : "student", code: String(r[S.code]), name: String(r[S.name]), phone: digits_(r[S.phone]),
+             status: String(r[S.status]).trim(), confirmed: String(r[S.status]).trim() === CONFIRMED, token: String(r[S.token]), inAt: time_(r[S.inAt]),
+             group: String(r[S.group]), school: String(r[S.school]), teacher: String(r[S.teacher]), grade: String(r[S.grade]) };
+  });
+  return { ok: true, participants: rows(P_SHEET, P, "participant"), audience: rows(A_SHEET, A, "audience"), schools: schools };
 }
 
 function checkin_(d) {
@@ -162,7 +211,8 @@ function checkin_(d) {
     return (t && String(row[M.token]) === t) || (code && String(row[M.code]).toUpperCase() === code);
   });
   if (!f) return { ok: true, result: "invalid" };
-  var out = { ok: true, type: f.type, name: String(f.row[f.M.name]), code: String(f.row[f.M.code]) };
+  var out = { ok: true, type: typeOf_(f), name: String(f.row[f.M.name]), code: String(f.row[f.M.code]) };
+  if (f.M === S) out.school = String(f.row[S.school]);
   if (!isConfirmed_(f)) { out.result = "pending"; out.status = status_(f); return out; }
   var cell = f.sheet.getRange(f.index + 2, f.M.inAt + 1);
   var was = cell.getValue();
@@ -174,14 +224,16 @@ function checkin_(d) {
 
 function find_(test) {
   var ss = SpreadsheetApp.getActive();
-  var sets = [[P_SHEET, P, "participant"], [A_SHEET, A, "audience"]];
+  var sets = [[P_SHEET, P, "participant"], [A_SHEET, A, "audience"], [S_SHEET, S, "school"]];
   for (var s = 0; s < sets.length; s++) {
     var sh = ss.getSheetByName(sets[s][0]), M = sets[s][1];
+    if (!sh) continue;
     var v = sh.getDataRange().getValues().slice(1);
     for (var i = 0; i < v.length; i++) if (test(v[i], M)) return { sheet: sh, row: v[i], index: i, M: M, type: sets[s][2] };
   }
   return null;
 }
+function typeOf_(f) { return f.M === S ? (String(f.row[S.role]) === "أستاذ" ? "teacher" : "student") : f.type; }
 function status_(f) { return String(f.row[f.M.status]).trim(); }
 function isConfirmed_(f) { return status_(f) === CONFIRMED; }
 function time_(v) { return v instanceof Date ? Utilities.formatDate(v, "Asia/Baghdad", "HH:mm") : (v ? String(v) : ""); }
