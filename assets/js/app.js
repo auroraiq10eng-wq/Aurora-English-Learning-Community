@@ -113,6 +113,7 @@
     "ask.where": { ar: "مكان المسابقة: ", en: "Competition venue: " },
     "ask.see": { ar: "تفاصيل المسابقة", en: "Competition details" },
     "ask.map": { ar: "افتح الخريطة", en: "Open the map" },
+    "s.with": { ar: "بالتعاون مع", en: "In partnership with" },
 
     "join.teamMsg": { ar: "راسلنا على إنستغرام", en: "Message us on Instagram" },
 
@@ -291,7 +292,15 @@
     var status = ["open", "soon", "full", "closed", "maintenance", "opening"].indexOf(S.status) > -1 ? S.status : "soon";
     var poster = safeUrl(S.poster)
       ? '<img src="' + esc(S.poster) + '" alt="' + esc(L(S.title)) + '" loading="lazy">'
-      : '<img class="placeholder" src="assets/img/aurora-mark.png" alt="" width="120" height="120">';
+      : (function () {
+          var pt = (D.competition && D.competition.partner) || {};
+          var mark = '<img class="placeholder" src="assets/img/aurora-mark.png" alt="" width="120" height="120">';
+          if (!pt.logo || !safeUrl(pt.logo)) return mark;
+          /* Aurora × partner (e.g. Nineveh Directorate of Education) */
+          return '<div class="duo-wrap"><div class="duo">' + mark + '<span class="duo-x" aria-hidden="true">×</span>' +
+            '<img class="placeholder duo-logo" src="' + esc(pt.logo) + '" alt="' + esc(L(pt.name)) + '"></div>' +
+            '<p class="duo-cap">' + esc(t("s.with")) + " " + esc(L(pt.name)) + "</p></div>";
+        })();
 
     var body;
     if (started()) {
