@@ -155,3 +155,6 @@
 .c-x[hidden], .c-plogo[hidden] { display: none; }
 .c-plogo { height: 96px; width: auto; filter: drop-shadow(0 4px 14px rgba(0,0,0,.35)); }
 @media (max-width: 380px) { .c-plogo { height: 80px; } }
+/* partner logo the same size as the Aurora mark (its ring matches the mark's width) */
+.c-plogo { height: auto; width: 104px; }
+@media (max-width: 380px) { .c-plogo { height: auto; width: 92px; } }
