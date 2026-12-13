@@ -130,7 +130,7 @@ window.AURORA = {
       { name: { ar: "النهائي", en: "Final" }, when: "" }
     ],
     place:    { ar: "مسرح مديرية تربية نينوى", en: "Nineveh Directorate of Education Theatre" },
-    placeMap: "",   // رابط Google Maps للمسرح (يصير زر "افتح الخريطة")
+    placeMap: "https://maps.app.goo.gl/Dpc1YeebSaUgXu4o6",   // رابط Google Maps للمسرح
     prizes:   { ar: "تكريم للمراكز الخمسة الأولى، والمركز الأول إله جائزة خاصة نعلن عنها قريباً.",
                 en: "The top five are honoured, and first place wins a special prize we'll announce soon." },
     // صفحة تسجيل المدارس (schools.html): الأستاذ يسجل نفسه ويا طلابه
@@ -324,8 +324,8 @@ window.AURORA = {
       id: "audience",
       q: { ar: "أكدر أحضر كجمهور؟", en: "Can I come to watch?" },
       a: {
-        ar: "أكيد! حضور الجمهور مجاني، بس احجز مقعدك من صفحة المسابقة حتى نعرف العدد، وتوصلك تذكرتك على الواتساب قبل المسابقة.",
-        en: "Of course! Attending is free. Just book your seat on the competition page so we know the numbers, and your ticket will reach you on WhatsApp before the event."
+        ar: "أكيد! حضور الجمهور مجاني، بس احجز مقعدك من صفحة المسابقة حتى نعرف العدد، وتطلعلك تذكرتك (QR) مباشرة. خذلها سكرين شوت واحفظ رابطها.",
+        en: "Of course! Attending is free. Just book your seat on the competition page so we know the numbers, and you'll get your QR ticket right away. Take a screenshot and keep the link."
       },
       keywords: ["احضر", "أحضر", "حضور", "جمهور", "الجمهور", "اتفرج", "أتفرج", "مقعد", "تذكرة", "تذكره", "اجي", "audience", "attend", "watch", "seat", "ticket"]
     },

@@ -43,6 +43,9 @@
     "pick.freeJoin": { ar: "المشاركة مجانية", en: "Free to enter" },
     "partner":     { ar: "بالتعاون مع {partner}", en: "In partnership with {partner}" },
     "d.open":      { ar: "افتح تذكرتك", en: "Open your ticket" },
+    "d.copy":      { ar: "نسخ رابط التذكرة", en: "Copy ticket link" },
+    "d.copied":    { ar: "انتسخ الرابط ✓", en: "Link copied ✓" },
+    "d.linkNote":  { ar: "هذا رابط تذكرتك، احفظه عندك:", en: "This is your ticket link. Keep it safe:" },
     "fee.per":     { ar: "{fee} للمتسابق الواحد", en: "{fee} per speaker" },
     "fee.audience": { ar: "الحضور كجمهور مجاني.", en: "Coming as audience is free." },
     "h.join":      { ar: "تسجيل المتسابقين", en: "Speaker registration" },
@@ -125,9 +128,9 @@
     "d.code":      { ar: "رقم طلبك:", en: "Your request number:" },
     "d.keep":      { ar: "صوّر هالشاشة واحتفظ برقم طلبك.", en: "Take a screenshot of this screen and keep your request number." },
     "d.joinTitle": { ar: "تم تسجيلك بالمسابقة!", en: "You're registered for the competition!" },
-    "d.join1":     { ar: "تذكرتك (QR) جاهزة، وراح توصلك هم على الواتساب. تدخل بيها يوم المسابقة.", en: "Your ticket (QR code) is ready, and we'll also send it on WhatsApp. Show it at the door on competition day." },
+    "d.join1":     { ar: "تذكرتك (QR) جاهزة! افتحها وخذ سكرين شوت للـ QR ويا تفاصيل التذكرة، وراويها على الباب يوم المسابقة.", en: "Your ticket (QR code) is ready! Open it, take a screenshot of the QR code with the ticket details, and show it at the door on competition day." },
     "d.seatTitle": { ar: "تم حجز مقعدك!", en: "Your seat is booked!" },
-    "d.seat1":     { ar: "تذكرتك (QR) جاهزة، وراح توصلك هم على الواتساب. تدخل بيها من الباب.", en: "Your ticket (QR code) is ready, and we'll also send it on WhatsApp. Show it at the door." },
+    "d.seat1":     { ar: "تذكرتك (QR) جاهزة! افتحها وخذ سكرين شوت للـ QR ويا تفاصيل التذكرة، وراويها على الباب.", en: "Your ticket (QR code) is ready! Open it, take a screenshot of the QR code with the ticket details, and show it at the door." },
     "demo":        { ar: "نسخة تجريبية: التسجيل هنا ما ينحفظ.", en: "Demo version: registrations here are not saved." }
   };
   function vars() {
@@ -198,6 +201,22 @@
       .catch(function () { return { ok: false, error: "net" }; });
   }
   function span(k) { return '<span data-t="' + k + '">' + esc(t(k)) + "</span>"; }
+  /* open + copy the personal ticket link, and show the link itself so it can be saved */
+  function ticketLinks(token) {
+    var url = new URL("ticket.html?t=" + token, location.href).href;
+    return '<div class="c-acts c-tk-acts"><a class="btn btn-green" href="ticket.html?t=' + token + '" data-t="d.open">' + esc(t("d.open")) + "</a>" +
+      '<button class="btn btn-ghost" type="button" data-copy-link="' + esc(url) + '" data-t="d.copy">' + esc(t("d.copy")) + "</button></div>" +
+      '<p class="c-small" data-t="d.linkNote">' + esc(t("d.linkNote")) + "</p>" +
+      '<p class="c-tk-url" dir="ltr">' + esc(url) + "</p>";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-copy-link]");
+    if (!b) return;
+    var url = b.getAttribute("data-copy-link"), box = b.parentNode.parentNode.querySelector(".c-tk-url");
+    function done() { tx(b, "d.copied"); setTimeout(function () { tx(b, "d.copy"); }, 2000); }
+    function select() { if (!box) return; var r = document.createRange(); r.selectNodeContents(box); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, select); else select();
+  });
   function doneBox(box, titleKey, code, lineKeys, token) {
     box.innerHTML =
       '<div class="c-done" role="status" tabindex="-1">' +
@@ -205,7 +224,7 @@
         '<h3 data-t="' + titleKey + '">' + esc(t(titleKey)) + "</h3>" +
         '<p class="c-code">' + span("d.code") + ' <b dir="ltr">' + esc(code) + "</b></p>" +
         lineKeys.map(function (k) { return '<p data-t="' + k + '">' + esc(t(k)) + "</p>"; }).join("") +
-        (/^[a-f0-9]{32}$/.test(token || "") ? '<a class="btn btn-green" href="ticket.html?t=' + token + '" data-t="d.open">' + esc(t("d.open")) + "</a>" : "") +
+        (/^[a-f0-9]{32}$/.test(token || "") ? ticketLinks(token) : "") +
         '<p class="c-muted c-small" data-t="d.keep">' + esc(t("d.keep")) + "</p>" +
       "</div>";
     var d = qs(".c-done", box); d.focus(); d.scrollIntoView({ behavior: "smooth", block: "center" });

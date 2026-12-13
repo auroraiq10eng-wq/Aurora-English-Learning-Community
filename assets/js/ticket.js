@@ -20,6 +20,9 @@
     teacher:   { ar: "أستاذ مرافق", en: "Accompanying teacher" },
     map:       { ar: "افتح الخريطة", en: "Open the map" },
     with:      { ar: "بالتعاون مع", en: "In partnership with" },
+    copy:      { ar: "نسخ رابط التذكرة", en: "Copy ticket link" },
+    copied:    { ar: "انتسخ الرابط ✓", en: "Link copied ✓" },
+    keepLink:  { ar: "واحفظ رابط هالصفحة عندك، حتى ترجعلها بأي وقت.", en: "Keep this page's link so you can come back to it any time." },
     when:      { ar: "الموعد", en: "When" },
     where:     { ar: "المكان", en: "Where" },
     soon:      { ar: "يُعلن قريباً", en: "To be announced" },
@@ -94,7 +97,15 @@
         "</dl>" +
       "</article>" +
       '<p class="tk-note">' + esc(t("show")) + "</p>" +
+      '<p class="tk-note">' + esc(t("keepLink")) + "</p>" +
+      '<div class="tk-acts"><button class="btn btn-ghost" type="button" id="tkCopy">' + esc(t("copy")) + "</button></div>" +
       '<p class="tk-note tk-faint">' + esc(t("keep")) + "</p>";
+    $("tkCopy").onclick = function () {
+      var b = this;
+      function done() { b.textContent = t("copied"); setTimeout(function () { b.textContent = t("copy"); }, 2000); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { prompt("", url); });
+      else prompt("", url);
+    };
   }
 
   function load() {

@@ -158,3 +158,6 @@
 /* partner logo the same size as the Aurora mark (its ring matches the mark's width) */
 .c-plogo { height: auto; width: 104px; }
 @media (max-width: 380px) { .c-plogo { height: auto; width: 92px; } }
+.c-tk-acts { justify-content: center; }
+.c-tk-url { margin: 0; padding: 8px 12px; border-radius: 12px; background: #221D30; border: 1px dashed var(--line); font-size: .8rem; color: var(--lavender); word-break: break-all; user-select: all; -webkit-user-select: all; max-width: 100%; }
+.s-done-row .c-tk-url { flex-basis: 100%; }

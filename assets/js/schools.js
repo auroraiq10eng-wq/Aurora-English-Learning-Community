@@ -121,22 +121,34 @@
       var rows = (r.people || []).map(function (p, i) {
         var ok = /^[a-f0-9]{32}$/.test(p.t || "");
         var wa = ok && p.role !== "أستاذ" ? waLink(phones[i], p.name, p.t) : "";
+        var url = ok ? new URL("ticket.html?t=" + p.t, location.href).href : "";
         return '<li class="s-done-row"><div><b>' + esc(p.name) + '</b><span>' + esc(p.role) + ' · <span dir="ltr">' + esc(p.code) + "</span></span></div>" +
-          '<div class="c-acts">' + (ok ? '<a class="btn btn-ghost tm-sm" href="ticket.html?t=' + p.t + '" target="_blank" rel="noopener">التذكرة</a>' : "") +
-          (wa ? '<a class="btn btn-green tm-sm" href="' + esc(wa) + '" target="_blank" rel="noopener">دزها للطالب</a>' : "") + "</div></li>";
+          '<div class="c-acts">' + (ok ? '<a class="btn btn-ghost tm-sm" href="ticket.html?t=' + p.t + '" target="_blank" rel="noopener">افتح التذكرة</a>' +
+            '<button class="btn btn-ghost tm-sm" type="button" data-copy-link="' + esc(url) + '">نسخ الرابط</button>' : "") +
+          (wa ? '<a class="btn btn-green tm-sm" href="' + esc(wa) + '" target="_blank" rel="noopener">دزها للطالب</a>' : "") + "</div>" +
+          (ok ? '<p class="c-tk-url" dir="ltr">' + esc(url) + "</p>" : "") + "</li>";
       }).join("");
       $("regBox").innerHTML =
         '<div class="c-done" role="status" tabindex="-1">' +
           '<div class="c-tick" aria-hidden="true">✓</div>' +
           "<h3>تم تسجيل المدرسة!</h3>" +
           '<p class="c-code">رقم المجموعة: <b dir="ltr">' + esc(r.group) + "</b></p>" +
-          "<p>هذني تذاكر الأستاذ والطلاب. دز لكل طالب تذكرته، وكل واحد يراوي الـ QR مالته على الباب.</p>" +
+          "<p>هذني تذاكر الأستاذ والطلاب. افتحوا كل تذكرة وخذوا سكرين شوت للـ QR ويا تفاصيلها، ودزوا لكل طالب تذكرته. وكل واحد يراوي الـ QR مالته على الباب.</p>" +
+          '<p class="c-small">وهذني روابط التذاكر، احفظوها عندكم:</p>' +
           '<ul class="s-done-list">' + rows + "</ul>" +
-          '<p class="c-muted c-small">صوّر هالشاشة. وفريق أورورا راح يتواصل وياكم على الواتساب.</p>' +
+          '<p class="c-muted c-small">صوّروا هالشاشة حتى تبقى عندكم أرقام الطلبات.</p>' +
         "</div>";
       var d = $("regBox").querySelector(".c-done"); d.focus(); d.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
 
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-copy-link]");
+    if (!b) return;
+    var url = b.getAttribute("data-copy-link"), o = b.textContent;
+    function done() { b.textContent = "انتسخ ✓"; setTimeout(function () { b.textContent = o; }, 2000); }
+    function select() { var box = b.closest("li").querySelector(".c-tk-url"); if (!box) return; var r = document.createRange(); r.selectNodeContents(box); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, select); else select();
+  });
   document.addEventListener("contextmenu", function (e) { if (e.target.tagName === "IMG") e.preventDefault(); });
 })();
