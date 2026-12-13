@@ -95,3 +95,11 @@
   .tk-facts { grid-template-columns: 1fr; }
 }
 .tm-login[hidden], .tm-app[hidden], .tm-panel[hidden], .tk-box [hidden] { display: none; }
+
+/* solid fills so the background snow never shows through anything on these pages */
+.tk-page .lang, .tm-page .lang { background: #1E1A2A; }
+.tk-page .btn-ghost, .tm-page .btn-ghost { background: #1E1A2A; }
+.tm-login-form input, .tm-tools input, .tm-manual input { background: #221D30; }
+.tm-login-form input:focus, .tm-tools input:focus, .tm-manual input:focus { background: #272138; }
+.tk-msg h1, .tk-msg p, .tm-login h1, .tm-login p { position: relative; }
+.tk-page .btn-ghost:hover, .tm-page .btn-ghost:hover { background: #262036; }
