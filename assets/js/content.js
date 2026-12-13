@@ -138,8 +138,8 @@ window.AURORA = {
     deadline: { ar: "الخميس \u206617/Dec\u2069", en: "Thu, 17 Dec" },
     closesAt: "2026-12-18T00:00:00+03:00",   // تسجيل المتسابقين يتسد تلقائياً بهالوقت (نهاية يوم الخميس 17)
     fee:      "",   // المسابقة صارت مجانية
-    // الجهة المتعاونة: يطلع اسمها فوك عنوان المسابقة، وشعارها لما نضيفه (مثال: "assets/img/partners/nineveh-education.webp")
-    partner:  { name: { ar: "مديرية تربية نينوى", en: "Nineveh Directorate of Education" }, logo: "assets/img/partners/nineveh-education.webp" },
+    // الجهة المتعاونة: يطلع اسمها فوك عنوان المسابقة، وشعارها لما نضيفه (مثال: "assets/img/partners/nineveh-education.webp?v=2")
+    partner:  { name: { ar: "مديرية تربية نينوى", en: "Nineveh Directorate of Education" }, logo: "assets/img/partners/nineveh-education.webp?v=2" },
     rules: [
       { ar: "الأعمار من 12 إلى 18 سنة", en: "Ages 12 to 18" },
       { ar: "المشاركة متاحة للجنسين", en: "Open to both boys and girls" },
