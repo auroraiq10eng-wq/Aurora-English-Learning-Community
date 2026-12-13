@@ -6,6 +6,8 @@
   var qsa = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var END = C.endpoint || "";
   var KEY_STORE = "aurora-staff";
+  /* one colour per group: speakers purple, audience green, school students gold, teachers red */
+  var TYPE = { participant: "متسابق", audience: "جمهور", student: "طالب مدرسة", teacher: "أستاذ مرافق" };
   var key = "", db = { participants: [], audience: [], schools: [] }, tab = "scan";
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -51,12 +53,14 @@
     var p = db.participants, a = db.audience;
     var pc = p.filter(function (x) { return x.confirmed; }).length;
     var pin = p.filter(function (x) { return x.inAt; }).length, ain = a.filter(function (x) { return x.inAt; }).length;
-    var sc = db.schools || [], ss = sc.filter(function (x) { return x.type === "student"; }).length, sin = sc.filter(function (x) { return x.inAt; }).length;
+    var sc = db.schools || [], ss = sc.filter(function (x) { return x.type === "student"; }).length, sin = sc.filter(function (x) { return x.type === "student" && x.inAt; }).length;
+    var tin = sc.filter(function (x) { return x.type === "teacher" && x.inAt; }).length;
     var sg = sc.filter(function (x) { return x.type === "teacher"; }).length;
     $("stats").innerHTML =
       '<div class="tm-stat tm-stat-p"><b>المتسابقين</b><span><i>' + p.length + "</i> سجّلوا</span><span><i>" + pc + "</i> مؤكد</span><span><i>" + pin + "</i> دخلوا</span></div>" +
       '<div class="tm-stat tm-stat-a"><b>الجمهور</b><span><i>' + a.length + "</i> حجزوا</span><span><i>" + ain + "</i> دخلوا</span></div>" +
-      '<div class="tm-stat tm-stat-s"><b>المدارس</b><span><i>' + sg + "</i> مدرسة</span><span><i>" + ss + "</i> طالب</span><span><i>" + sin + "</i> دخلوا</span></div>";
+      '<div class="tm-stat tm-stat-s"><b>طلاب المدارس</b><span><i>' + ss + "</i> طالب</span><span><i>" + sin + "</i> دخلوا</span></div>" +
+      '<div class="tm-stat tm-stat-t"><b>الأساتذة</b><span><i>' + sg + "</i> أستاذ</span><span><i>" + tin + "</i> دخلوا</span></div>";
   }
 
   /* ---------- lists ---------- */
@@ -103,8 +107,8 @@
       : "تذاكر الجمهور جاهزة كلها.";
     $("list").innerHTML = items.length ? items.map(function (x) {
       var wa = x.confirmed ? waLink(x) : "";
-      return '<li class="tm-row">' +
-        '<div class="tm-who"><b>' + esc(x.name) + (x.type === "teacher" ? ' <small class="tm-role">أستاذ</small>' : "") + "</b>" +
+      return '<li class="tm-row tm-t-' + esc(x.type) + '">' +
+        '<div class="tm-who"><b>' + esc(x.name) + ' <small class="tm-type tm-type-' + esc(x.type) + '">' + esc(TYPE[x.type] || "") + "</small></b>" +
           (x.school ? "<span>" + esc(x.school) + (x.grade ? " · " + esc(x.grade) : "") + "</span>" : "") +
           '<span dir="ltr">' + esc(x.code) + (x.group ? " · " + esc(x.group) : "") + "</span></div>" +
         statusPill(x) +
@@ -145,10 +149,11 @@
 
   /* ---------- check-in ---------- */
   var busy = false, lastText = "", lastAt = 0, resumeTimer = 0;
-  function show(kind, title, sub) {
+  function show(kind, title, sub, type) {
     var r = $("result");
     r.className = "tm-result tm-r-" + kind;
     r.innerHTML = '<div class="tm-r-icon" aria-hidden="true">' + ({ ok: "✓", again: "!", no: "✕" }[kind]) + "</div>" +
+      (type && TYPE[type] ? '<span class="tm-type tm-type-' + type + '">' + esc(TYPE[type]) + "</span>" : "") +
       "<b>" + esc(title) + "</b>" + (sub ? "<span>" + esc(sub) + "</span>" : "") +
       '<button class="btn btn-ghost tm-sm" type="button" id="nextBtn">امسح الجاي</button>';
     r.hidden = false;
@@ -158,7 +163,6 @@
     resumeTimer = setTimeout(resume, kind === "ok" ? 2500 : 5000);
   }
   function resume() { clearTimeout(resumeTimer); $("result").hidden = true; busy = false; }
-  var TYPE = { participant: "متسابق", audience: "جمهور", student: "متسابق (مدارس)", teacher: "أستاذ مرافق" };
   function checkin(payload) {
     busy = true;
     show("again", "لحظة…", "");
@@ -170,9 +174,9 @@
         return;
       }
       var who = (r.name || "") + (r.type ? " · " + TYPE[r.type] : "");
-      if (r.result === "ok") show("ok", "أهلاً " + r.name + "!", (TYPE[r.type] || "") + " · " + r.code + " · خلّيه يدخل");
-      else if (r.result === "again") show("again", "هالتذكرة انمسحت قبل الساعة " + r.at, who + " · تأكد إنه نفس الشخص");
-      else if (r.result === "pending") show("no", "الدفع بعده ما متأكد", who + " · حالته: " + (r.status || "بانتظار المراجعة"));
+      if (r.result === "ok") show("ok", "أهلاً " + r.name + "!", (r.school ? r.school + " · " : "") + r.code + " · خلّيه يدخل", r.type);
+      else if (r.result === "again") show("again", "هالتذكرة انمسحت قبل الساعة " + r.at, who + " · تأكد إنه نفس الشخص", r.type);
+      else if (r.result === "pending") show("no", "التسجيل بعده ما متأكد", who + " · حالته: " + (r.status || "بانتظار المراجعة"), r.type);
       else show("no", "تذكرة غير صالحة", "هذا مو QR تذكرة أورورا، أو التذكرة مو موجودة.");
       if (r.result === "ok") {
         var list = r.type === "participant" ? db.participants : r.type === "audience" ? db.audience : (db.schools || []);
