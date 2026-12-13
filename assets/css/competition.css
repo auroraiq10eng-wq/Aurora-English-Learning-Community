@@ -147,3 +147,11 @@
 .s-done-row span { color: var(--muted); font-size: .88rem; }
 .tm-sm { min-height: 38px; padding: 6px 14px; font-size: .9rem; }
 .comp-page .btn-ghost { background: #1E1A2A; }
+
+/* Aurora × partner logos */
+.c-duo { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3vw, 18px); margin-bottom: 18px; }
+.c-duo .c-mic { margin: 0; }
+.c-x { font-size: 1.6rem; color: var(--faint); font-weight: 300; }
+.c-x[hidden], .c-plogo[hidden] { display: none; }
+.c-plogo { height: 96px; width: auto; filter: drop-shadow(0 4px 14px rgba(0,0,0,.35)); }
+@media (max-width: 380px) { .c-plogo { height: 80px; } }

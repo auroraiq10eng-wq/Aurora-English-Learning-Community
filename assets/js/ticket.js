@@ -19,6 +19,7 @@
     student:   { ar: "متسابق", en: "Speaker" },
     teacher:   { ar: "أستاذ مرافق", en: "Accompanying teacher" },
     map:       { ar: "افتح الخريطة", en: "Open the map" },
+    with:      { ar: "بالتعاون مع", en: "In partnership with" },
     when:      { ar: "الموعد", en: "When" },
     where:     { ar: "المكان", en: "Where" },
     soon:      { ar: "يُعلن قريباً", en: "To be announced" },
@@ -77,6 +78,7 @@
         '<header class="tk-head">' +
           '<p class="tk-kicker">' + esc(t("kicker")) + "</p>" +
           '<p class="tk-event">' + esc(L(C.name)) + "</p>" +
+          ((C.partner && L(C.partner.name)) ? '<p class="tk-partner">' + ((C.partner.logo) ? '<img src="' + esc(C.partner.logo) + '" alt="" draggable="false">' : "") + "<span>" + esc(t("with")) + " " + esc(L(C.partner.name)) + "</span></p>" : "") +
         "</header>" +
         '<div class="tk-body">' +
           '<span class="tk-badge">' + esc(t(data.type)) + "</span>" +

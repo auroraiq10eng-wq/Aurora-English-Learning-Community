@@ -152,8 +152,8 @@
     var pt = C.partner || {}, pb = $("cPartner");
     if (pb && L(pt.name)) {
       pb.hidden = false;
-      pb.innerHTML = (pt.logo ? '<img src="' + esc(pt.logo) + '" alt="' + esc(L(pt.name)) + '" draggable="false">' : "") +
-        "<span>" + esc(t("partner")) + "</span>";
+      pb.innerHTML = "<span>" + esc(t("partner")) + "</span>";
+      if (pt.logo && $("cPLogo")) { $("cPLogo").src = pt.logo; $("cPLogo").alt = L(pt.name); $("cPLogo").hidden = false; $("cX").hidden = false; }
     }
   }
   var pickSub = $("pickJoinSub");

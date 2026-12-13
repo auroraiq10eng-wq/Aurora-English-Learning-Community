@@ -21,8 +21,8 @@
   var pt = C.partner || {};
   if (L(pt.name)) {
     var pb = $("cPartner"); pb.hidden = false;
-    pb.innerHTML = (pt.logo ? '<img src="' + esc(pt.logo) + '" alt="' + esc(L(pt.name)) + '" draggable="false">' : "") +
-      "<span>" + esc(L(C.name)) + " · بالتعاون مع " + esc(L(pt.name)) + "</span>";
+    pb.innerHTML = "<span>" + esc(L(C.name)) + " · بالتعاون مع " + esc(L(pt.name)) + "</span>";
+    if (pt.logo) { $("cPLogo").src = pt.logo; $("cPLogo").alt = L(pt.name); $("cPLogo").hidden = false; $("cX").hidden = false; }
   }
   $("sIntro").textContent = "الأستاذ المرافق يسجل نفسه ويا طلابه (لحد " + MAX + " طلاب). المشاركة مجانية، وكل واحد تطلعله تذكرة QR يدخل بيها.";
   $("maxNote").textContent = "(لحد " + MAX + ")";

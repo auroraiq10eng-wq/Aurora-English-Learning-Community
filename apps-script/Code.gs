@@ -12,7 +12,7 @@ var SETTINGS = {
   requireReceipt: false,      // المسابقة مجانية: ما نطلب صورة وصل
   autoConfirm: true,          // المتسابق يتأكد تلقائياً وتطلعله تذكرته مباشرة
   schoolsOpen: true,          // تسجيل المدارس مفتوح؟
-  maxStudentsPerTeacher: 3,   // أقصى عدد طلاب ويا كل أستاذ
+  maxStudentsPerTeacher: 5,   // أقصى عدد طلاب ويا كل أستاذ
   staffKey: "",               // اكتب هنا الرمز السري للتيم بين العلامتين (8 حروف أو أرقام أو أكثر)
   folderName: "Aurora – وصولات المسابقة",
   maxImageBytes: 4 * 1024 * 1024

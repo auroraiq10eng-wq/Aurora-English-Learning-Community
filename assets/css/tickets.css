@@ -113,3 +113,5 @@
 .tm-role { font-size: .75rem; font-weight: 600; color: #F3D58A; margin-inline-start: 4px; }
 .tm-tabs button { min-width: 0; padding: 0 4px; }
 @media (max-width: 560px) { .tm-stats { grid-template-columns: 1fr; } }
+.tk-partner { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px 0 0; font-size: .85rem; color: var(--muted); }
+.tk-partner img { height: 30px; width: auto; }
