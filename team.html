@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="preload" href="assets/fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=20261213-1">
-  <link rel="stylesheet" href="assets/css/tickets.css?v=20261213-2">
+  <link rel="stylesheet" href="assets/css/tickets.css?v=20261213-5">
 </head>
 <body class="tm-page">
   <div class="sky" aria-hidden="true"></div>
@@ -97,6 +97,7 @@
         <button role="tab" type="button" data-tab="scan" aria-selected="true">المسح</button>
         <button role="tab" type="button" data-tab="participant" aria-selected="false">المتسابقين</button>
         <button role="tab" type="button" data-tab="audience" aria-selected="false">الجمهور</button>
+        <button role="tab" type="button" data-tab="schools" aria-selected="false">المدارس</button>
       </div>
 
       <!-- Scan -->
@@ -111,7 +112,7 @@
         <form class="tm-manual" id="manualForm" autocomplete="off">
           <label for="manualCode">الكاميرا ما تشتغل؟ اكتب رقم الطلب:</label>
           <div class="tm-manual-row">
-            <input id="manualCode" type="text" dir="ltr" placeholder="P-0001 / A-0001" autocapitalize="characters">
+            <input id="manualCode" type="text" dir="ltr" placeholder="P-0001 / A-0001 / S-0001" autocapitalize="characters">
             <button class="btn btn-ghost" type="submit">سجّل دخوله</button>
           </div>
         </form>
@@ -129,8 +130,8 @@
     </section>
   </main>
 
-  <script src="assets/js/content.js?v=20261213-4"></script>
+  <script src="assets/js/content.js?v=20261213-5"></script>
   <script src="assets/js/season.js?v=20261213-2"></script>
-  <script src="assets/js/team.js?v=20261213-4"></script>
+  <script src="assets/js/team.js?v=20261213-5"></script>
 </body>
 </html>

@@ -25,7 +25,7 @@ window.AURORA = {
     date: "",
     time: "",
     // وقت بدء الجلسة بتوقيت بغداد: يظهر عداد تنازلي، وعند الوصول يُغلق التسجيل تلقائياً
-    startsAt: "2026-12-19T10:00:00+03:00",
+    startsAt: "",
     location:    { ar: "", en: "" },
     description: { ar: "", en: "" },
     // رسالة قصيرة تظهر في بطاقة الجلسة
@@ -122,9 +122,19 @@ window.AURORA = {
     name:     { ar: "مسابقة أورورا للخطابة بالإنكليزي", en: "Aurora English Public Speaking Competition" },
     intro:    { ar: "اطلع على المسرح، واحچي بالإنكليزي قدام الجمهور، وخلّي صوتك يوصل. سجّل كمتسابق، أو احجز مقعدك وتعال شجّع.",
                 en: "Step onto the stage, speak English in front of an audience, and let your voice be heard. Sign up as a speaker, or book a seat and come cheer." },
-    date:     { ar: "السبت \u206619/Dec\u2069", en: "Sat, 19 Dec" },
-    time:     { ar: "الساعة 10 الصبح", en: "10 AM" },
-    place:    { ar: "", en: "" },         // مكان المسابقة
+    date:     "",   // المسابقة صارت على مرحلتين، مواعيدها بـ stages تحت
+    time:     "",
+    // مرحلتين: اكتب موعد كل مرحلة بـ when لما يتحدد (مثال: { ar: "الأحد \u206621/Dec\u2069 الساعة 10 الصبح", en: "Sun 21 Dec, 10 AM" })
+    stages: [
+      { name: { ar: "نصف النهائي", en: "Semi-final" }, when: "" },
+      { name: { ar: "النهائي", en: "Final" }, when: "" }
+    ],
+    place:    { ar: "مسرح مديرية تربية نينوى", en: "Nineveh Directorate of Education Theatre" },
+    placeMap: "",   // رابط Google Maps للمسرح (يصير زر "افتح الخريطة")
+    prizes:   { ar: "تكريم للمراكز الخمسة الأولى، والمركز الأول إله جائزة خاصة نعلن عنها قريباً.",
+                en: "The top five are honoured, and first place wins a special prize we'll announce soon." },
+    // صفحة تسجيل المدارس (schools.html): الأستاذ يسجل نفسه ويا طلابه
+    schools:  { open: true, maxStudents: 3 },
     deadline: { ar: "الخميس \u206617/Dec\u2069", en: "Thu, 17 Dec" },
     closesAt: "2026-12-18T00:00:00+03:00",   // تسجيل المتسابقين يتسد تلقائياً بهالوقت (نهاية يوم الخميس 17)
     fee:      "",   // المسابقة صارت مجانية
@@ -251,10 +261,28 @@ window.AURORA = {
       id: "when",
       q: { ar: "إمتى المسابقة؟", en: "When is the competition?" },
       a: {
-        ar: "مسابقة أورورا للخطابة بالإنكليزي يوم السبت \u206619/Dec\u2069 الساعة 10 الصبح. وآخر يوم لتسجيل المتسابقين الخميس \u206617/Dec\u2069.",
-        en: "The Aurora English Public Speaking Competition is on Saturday 19 December at 10 am. Speaker registration closes on Thursday 17 December."
+        ar: "المسابقة على مرحلتين: نصف النهائي والنهائي، بيومين مختلفين راح نعلن عنهم قريباً. وآخر يوم لتسجيل المتسابقين الخميس \u206617/Dec\u2069.",
+        en: "The competition has two stages, a semi-final and a final, on two different days we'll announce soon. Speaker registration closes on Thursday 17 December."
       },
-      keywords: ["امتى", "إمتى", "متى", "موعد", "وقت", "تاريخ", "يوم", "الجاية", "القادمة", "الجايه", "مسابقة", "مسابقه", "المسابقة", "فعالية", "when", "date", "time", "competition", "schedule"]
+      keywords: ["امتى", "إمتى", "متى", "موعد", "وقت", "تاريخ", "يوم", "الجاية", "القادمة", "الجايه", "مسابقة", "مسابقه", "المسابقة", "فعالية", "مرحلة", "مراحل", "نصف النهائي", "النهائي", "when", "date", "time", "competition", "schedule", "final", "semi"]
+    },
+    {
+      id: "prizes",
+      q: { ar: "شنو الجوائز؟", en: "What are the prizes?" },
+      a: {
+        ar: "اكو تكريم للمراكز الخمسة الأولى، والمركز الأول إله جائزة خاصة راح نعلن عنها قريباً.",
+        en: "The top five are honoured, and first place wins a special prize we'll announce soon."
+      },
+      keywords: ["جوائز", "الجوائز", "جائزة", "جايزة", "تكريم", "المراكز", "الأول", "الاول", "prize", "prizes", "award", "winner gets"]
+    },
+    {
+      id: "schools",
+      q: { ar: "شلون تشارك المدارس؟", en: "How do schools take part?" },
+      a: {
+        ar: "المسابقة بالتعاون مع مديرية تربية نينوى، فكل مدرسة ترشح أستاذ يسجل نفسه ويا طلابه من رابط خاص نوصله للمدارس.",
+        en: "The competition is in partnership with the Nineveh Directorate of Education: each school nominates a teacher, who registers with their students through a special link we send to schools."
+      },
+      keywords: ["مدرسة", "مدارس", "المدارس", "مدرستي", "استاذ", "أستاذ", "مدرس", "تربية", "مديرية", "school", "schools", "teacher", "directorate"]
     },
     {
       id: "topic",
@@ -314,10 +342,10 @@ window.AURORA = {
       id: "where",
       q: { ar: "وين مكان المسابقة؟", en: "Where is the competition?" },
       a: {
-        ar: "مكان المسابقة راح نعلنه قريباً على صفحتنا بالإنستا وبصفحة المسابقة.",
-        en: "We'll announce the venue soon on our Instagram and on the competition page."
+        ar: "المسابقة بمسرح مديرية تربية نينوى.",
+        en: "The competition is at the Nineveh Directorate of Education Theatre."
       },
-      keywords: ["وين", "أين", "اين", "مكان", "المكان", "عنوان", "القاعة", "الموصل", "where", "location", "venue", "place", "mosul"]
+      keywords: ["وين", "أين", "اين", "مكان", "المكان", "عنوان", "القاعة", "مسرح", "المسرح", "الموصل", "where", "location", "venue", "place", "mosul", "theatre"]
     },
     {
       id: "what",

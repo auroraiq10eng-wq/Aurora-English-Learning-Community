@@ -30,6 +30,10 @@
     "pick.ended":  { ar: "انتهى التسجيل", en: "Registration ended" },
     "fact.date":   { ar: "الموعد", en: "When" },
     "fact.place":  { ar: "المكان", en: "Where" },
+    "map":         { ar: "افتح الخريطة", en: "Open the map" },
+    "h.stages":    { ar: "مراحل المسابقة", en: "Two stages" },
+    "stages.text": { ar: "المسابقة على مرحلتين: نصف النهائي والنهائي، بيومين مختلفين نعلن عنهم قريباً.", en: "The competition has two stages, a semi-final and a final, on two different days we'll announce soon." },
+    "h.prizes":    { ar: "الجوائز", en: "Prizes" },
     "fact.deadline": { ar: "آخر يوم للتسجيل", en: "Register by" },
     "soon":        { ar: "يُعلن قريباً", en: "To be announced" },
     "h.rules":     { ar: "شروط المشاركة", en: "Who can take part" },
@@ -135,8 +139,16 @@
     text("cIntro", L(C.intro));
     text("cJudging", L(C.judging));
     $("cRules").innerHTML = (C.rules || []).map(function (r) { return "<li>" + esc(L(r)) + "</li>"; }).join("");
-    $("cFacts").innerHTML = [["fact.date", [L(C.date), L(C.time)].filter(Boolean).join(" · ")], ["fact.place", L(C.place)], ["fact.deadline", L(C.deadline)]]
-      .map(function (f) { return "<div><dt>" + esc(t(f[0])) + "</dt><dd" + (f[1] ? "" : ' class="soon"') + ">" + esc(f[1] || t("soon")) + "</dd></div>"; }).join("");
+    var facts = (C.stages && C.stages.length)
+      ? C.stages.map(function (st) { return [L(st.name), L(st.when)]; })
+      : [[t("fact.date"), [L(C.date), L(C.time)].filter(Boolean).join(" · ")]];
+    facts.push([t("fact.place"), L(C.place), C.placeMap], [t("fact.deadline"), L(C.deadline)]);
+    $("cFacts").innerHTML = facts.map(function (f) {
+      var val = esc(f[1] || t("soon"));
+      if (f[2] && f[1]) val = '<a class="c-map" href="' + esc(f[2]) + '" target="_blank" rel="noopener">' + val + ' <span aria-hidden="true">↗</span></a>';
+      return "<div><dt>" + esc(f[0]) + "</dt><dd" + (f[1] ? "" : ' class="soon"') + ">" + val + "</dd></div>";
+    }).join("");
+    text("cPrizes", L(C.prizes));
     var pt = C.partner || {}, pb = $("cPartner");
     if (pb && L(pt.name)) {
       pb.hidden = false;

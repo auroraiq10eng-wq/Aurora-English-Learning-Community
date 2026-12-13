@@ -6,7 +6,7 @@
   var qsa = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var END = C.endpoint || "";
   var KEY_STORE = "aurora-staff";
-  var key = "", db = { participants: [], audience: [] }, tab = "scan";
+  var key = "", db = { participants: [], audience: [], schools: [] }, tab = "scan";
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function L(v) { return v && typeof v === "object" ? (v.ar || "") : (v || ""); }
@@ -37,7 +37,7 @@
     $("loginBtn").disabled = true; $("loginErr").textContent = "";
     return call("list").then(function (r) {
       $("loginBtn").disabled = false;
-      if (r && r.ok) { sset(KEY_STORE, key); db = r; showApp(true); renderAll(); return; }
+      if (r && r.ok) { sset(KEY_STORE, key); db = r; db.schools = db.schools || []; showApp(true); renderAll(); return; }
       key = ""; sset(KEY_STORE, "");
       showApp(false);
       $("loginErr").textContent = ERR[(r && r.error) || "net"] || ERR.server;
@@ -51,9 +51,12 @@
     var p = db.participants, a = db.audience;
     var pc = p.filter(function (x) { return x.confirmed; }).length;
     var pin = p.filter(function (x) { return x.inAt; }).length, ain = a.filter(function (x) { return x.inAt; }).length;
+    var sc = db.schools || [], ss = sc.filter(function (x) { return x.type === "student"; }).length, sin = sc.filter(function (x) { return x.inAt; }).length;
+    var sg = sc.filter(function (x) { return x.type === "teacher"; }).length;
     $("stats").innerHTML =
       '<div class="tm-stat tm-stat-p"><b>المتسابقين</b><span><i>' + p.length + "</i> سجّلوا</span><span><i>" + pc + "</i> مؤكد</span><span><i>" + pin + "</i> دخلوا</span></div>" +
-      '<div class="tm-stat tm-stat-a"><b>الجمهور</b><span><i>' + a.length + "</i> حجزوا</span><span><i>" + ain + "</i> دخلوا</span></div>";
+      '<div class="tm-stat tm-stat-a"><b>الجمهور</b><span><i>' + a.length + "</i> حجزوا</span><span><i>" + ain + "</i> دخلوا</span></div>" +
+      '<div class="tm-stat tm-stat-s"><b>المدارس</b><span><i>' + sg + "</i> مدرسة</span><span><i>" + ss + "</i> طالب</span><span><i>" + sin + "</i> دخلوا</span></div>";
   }
 
   /* ---------- lists ---------- */
@@ -63,11 +66,15 @@
     if (n[0] === "0") n = "964" + n.slice(1);
     if (!/^9647\d{9}$/.test(n)) return "";
     var first = String(x.name || "").split(/\s+/)[0];
-    var when = plain([L(C.date), L(C.time)].filter(Boolean).join(" "));
+    var when = (C.stages && C.stages.length)
+      ? C.stages.filter(function (st) { return L(st.when); }).map(function (st) { return plain(L(st.name) + ": " + L(st.when)); }).join("، ")
+      : plain([L(C.date), L(C.time)].filter(Boolean).join(" "));
     var lines = [
       "هلا " + first + " 👋",
-      x.type === "participant"
+      x.type === "participant" || x.type === "student"
         ? "تم تأكيد تسجيلك كمتسابق بـ" + L(C.name) + " ✅"
+        : x.type === "teacher"
+        ? "تم تأكيد تسجيلك كأستاذ مرافق لطلاب " + (x.school || "مدرستكم") + " بـ" + L(C.name) + " ✅"
         : "تم حجز مقعدك كجمهور بـ" + L(C.name) + " ✅",
       "",
       "هذا رابط تذكرتك، افتحه وراوي الـ QR على الباب يوم المسابقة:",
@@ -75,7 +82,7 @@
       ""
     ];
     if (when) lines.push("📅 " + when);
-    if (L(C.place)) lines.push("📍 " + plain(L(C.place)));
+    if (L(C.place)) lines.push("📍 " + plain(L(C.place)) + (C.placeMap ? "\n" + C.placeMap : ""));
     lines.push("", "تذكرتك تدخّل شخص واحد بس، فلا تشاركها ويا أحد.");
     return "https://wa.me/" + n + "?text=" + encodeURIComponent(lines.join("\n"));
   }
@@ -87,16 +94,19 @@
   }
   function renderList() {
     if (tab === "scan") return;
-    var items = tab === "participant" ? db.participants : db.audience;
+    var items = tab === "participant" ? db.participants : tab === "schools" ? (db.schools || []) : db.audience;
     var q = $("search").value.trim().toLowerCase();
-    if (q) items = items.filter(function (x) { return (x.name + " " + x.code + " " + x.phone).toLowerCase().indexOf(q) >= 0; });
+    if (q) items = items.filter(function (x) { return (x.name + " " + x.code + " " + x.phone + " " + (x.school || "")).toLowerCase().indexOf(q) >= 0; });
     $("listHint").textContent = tab === "participant"
       ? "المتسابقين الجدد يتأكدون تلقائياً. التذكرة تطلع بس للي حالته «مؤكد»، فإذا أحد حالته غير هيچ، غيّرها من الجدول واضغط «تحديث»."
+      : tab === "schools" ? "كل مدرسة: الأستاذ المرافق وطلابه. تذاكرهم جاهزة كلها، وكل واحد تنبعث تذكرته على رقمه."
       : "تذاكر الجمهور جاهزة كلها.";
     $("list").innerHTML = items.length ? items.map(function (x) {
       var wa = x.confirmed ? waLink(x) : "";
       return '<li class="tm-row">' +
-        '<div class="tm-who"><b>' + esc(x.name) + '</b><span dir="ltr">' + esc(x.code) + "</span></div>" +
+        '<div class="tm-who"><b>' + esc(x.name) + (x.type === "teacher" ? ' <small class="tm-role">أستاذ</small>' : "") + "</b>" +
+          (x.school ? "<span>" + esc(x.school) + (x.grade ? " · " + esc(x.grade) : "") + "</span>" : "") +
+          '<span dir="ltr">' + esc(x.code) + (x.group ? " · " + esc(x.group) : "") + "</span></div>" +
         statusPill(x) +
         '<div class="tm-acts">' +
           (wa ? '<a class="btn btn-green tm-sm" href="' + esc(wa) + '" target="_blank" rel="noopener">دز التذكرة بالواتساب</a>' : "") +
@@ -119,7 +129,7 @@
     var b = this; b.disabled = true; b.textContent = "لحظة…";
     call("list").then(function (r) {
       b.disabled = false; b.textContent = "تحديث";
-      if (r && r.ok) { db = r; renderAll(); } else if (r && r.error === "key") $("logoutBtn").click();
+      if (r && r.ok) { db = r; db.schools = db.schools || []; renderAll(); } else if (r && r.error === "key") $("logoutBtn").click();
     });
   });
 
@@ -148,7 +158,7 @@
     resumeTimer = setTimeout(resume, kind === "ok" ? 2500 : 5000);
   }
   function resume() { clearTimeout(resumeTimer); $("result").hidden = true; busy = false; }
-  var TYPE = { participant: "متسابق", audience: "جمهور" };
+  var TYPE = { participant: "متسابق", audience: "جمهور", student: "متسابق (مدارس)", teacher: "أستاذ مرافق" };
   function checkin(payload) {
     busy = true;
     show("again", "لحظة…", "");
@@ -165,7 +175,7 @@
       else if (r.result === "pending") show("no", "الدفع بعده ما متأكد", who + " · حالته: " + (r.status || "بانتظار المراجعة"));
       else show("no", "تذكرة غير صالحة", "هذا مو QR تذكرة أورورا، أو التذكرة مو موجودة.");
       if (r.result === "ok") {
-        var list = r.type === "participant" ? db.participants : db.audience;
+        var list = r.type === "participant" ? db.participants : r.type === "audience" ? db.audience : (db.schools || []);
         list.forEach(function (x) { if (x.code === r.code) x.inAt = new Date().toTimeString().slice(0, 5); });
         renderStats();
       }
@@ -182,9 +192,9 @@
   $("manualForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var v = $("manualCode").value.trim().toUpperCase().replace(/\s/g, "");
-    if (!/^[PA]-?\d{1,4}$/.test(v)) { $("camErr").textContent = "اكتب رقم الطلب مثل P-0001 أو A-0001."; return; }
+    if (!/^[PAS]-?\d{1,4}$/.test(v)) { $("camErr").textContent = "اكتب رقم الطلب مثل P-0001 أو A-0001 أو S-0001."; return; }
     $("camErr").textContent = "";
-    var m = v.match(/^([PA])-?(\d{1,4})$/);
+    var m = v.match(/^([PAS])-?(\d{1,4})$/);
     v = m[1] + "-" + ("000" + m[2]).slice(-4);
     $("manualCode").value = "";
     checkin({ code: v });

@@ -112,6 +112,7 @@
     "ask.regOpen": { ar: "التسجيل بالمسابقة مفتوح هسه.", en: "Registration for the competition is open now." },
     "ask.where": { ar: "مكان المسابقة: ", en: "Competition venue: " },
     "ask.see": { ar: "تفاصيل المسابقة", en: "Competition details" },
+    "ask.map": { ar: "افتح الخريطة", en: "Open the map" },
 
     "join.teamMsg": { ar: "راسلنا على إنستغرام", en: "Message us on Instagram" },
 
@@ -491,11 +492,12 @@
         if (L(S.topic)) text = t("ask.topicIs") + L(S.topic);
         acts = sessionHasDetails() ? btn(detailsHref(), t("ask.see"), "btn-ghost") : btn(links.instagram, t("s.follow"), "btn-ghost");
         break;
-      case "rules": case "free": case "pay": case "audience": case "winners":
+      case "rules": case "free": case "pay": case "audience": case "winners": case "prizes": case "schools":
         acts = sessionOpen() ? regBtn(t("s.register"), "btn-green") : btn(detailsHref(), t("ask.see"), "btn-ghost");
         break;
       case "where":
         if (L(S.location)) extra = t("ask.where") + L(S.location);
+        acts = (D.competition && D.competition.placeMap) ? btn(D.competition.placeMap, t("ask.map"), "btn-ghost") : btn(detailsHref(), t("ask.see"), "btn-ghost");
         break;
       case "team":
         acts = btn("#sessions", t("hero.next"), "btn-ghost");

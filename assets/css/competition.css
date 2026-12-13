@@ -127,3 +127,23 @@
 .c-partner { display: inline-flex; align-items: center; gap: 10px; margin: 0 auto 14px; padding: 6px 14px 6px 16px; border-radius: 999px; background: #241F33; border: 1px solid var(--line); color: var(--lavender); font-size: .95rem; font-weight: 600; }
 .c-partner[hidden] { display: none; }
 .c-partner img { height: 34px; width: auto; border-radius: 6px; background: #fff; padding: 2px; }
+.c-map { color: var(--green); text-decoration: none; border-bottom: 1px dashed currentColor; }
+
+/* ===== schools page ===== */
+.c-hero-sm { padding-block: clamp(28px, 6vw, 56px) 8px; }
+.c-hero-sm .c-title { font-size: clamp(1.8rem, 6vw, 2.6rem); }
+#schoolForm { display: grid; gap: 26px; }
+#schoolForm .c-step { gap: 16px; }
+.s-card { display: grid; gap: 14px; padding: 16px; border-radius: 18px; background: #221D30; border: 1px solid var(--line); margin-bottom: 12px; }
+.s-card-head { display: flex; justify-content: space-between; align-items: center; }
+.s-num { color: var(--purple); }
+.s-del { border: 0; background: transparent; color: #FF9AA8; font: inherit; font-size: .9rem; cursor: pointer; padding: 4px 8px; }
+.s-del[hidden] { display: none; }
+#addStudent[hidden] { display: none; }
+.c-rules-card { max-width: 720px; margin-top: 18px; }
+.s-done-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; width: 100%; text-align: start; }
+.s-done-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; background: #221D30; border: 1px solid var(--line); }
+.s-done-row > div:first-child { display: grid; }
+.s-done-row span { color: var(--muted); font-size: .88rem; }
+.tm-sm { min-height: 38px; padding: 6px 14px; font-size: .9rem; }
+.comp-page .btn-ghost { background: #1E1A2A; }

@@ -103,3 +103,13 @@
 .tm-login-form input:focus, .tm-tools input:focus, .tm-manual input:focus { background: #272138; }
 .tk-msg h1, .tk-msg p, .tm-login h1, .tm-login p { position: relative; }
 .tk-page .btn-ghost:hover, .tm-page .btn-ghost:hover { background: #262036; }
+.tk-student { --tone: var(--purple); --tone-bg: #2A243A; }
+.tk-teacher { --tone: #F3D58A; --tone-bg: #2E2A25; }
+.tk-school { margin: -6px 0 0; color: var(--muted); font-size: .95rem; }
+.tk-facts dd { white-space: pre-line; }
+.tk-map { color: var(--green); font-weight: 600; text-decoration: none; border-bottom: 1px dashed currentColor; }
+.tm-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tm-stat-s b { color: #F3D58A; }
+.tm-role { font-size: .75rem; font-weight: 600; color: #F3D58A; margin-inline-start: 4px; }
+.tm-tabs button { min-width: 0; padding: 0 4px; }
+@media (max-width: 560px) { .tm-stats { grid-template-columns: 1fr; } }

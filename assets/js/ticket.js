@@ -16,6 +16,9 @@
     kicker:    { ar: "تذكرة دخول", en: "Entry ticket" },
     participant: { ar: "متسابق", en: "Speaker" },
     audience:  { ar: "جمهور", en: "Audience" },
+    student:   { ar: "متسابق", en: "Speaker" },
+    teacher:   { ar: "أستاذ مرافق", en: "Accompanying teacher" },
+    map:       { ar: "افتح الخريطة", en: "Open the map" },
     when:      { ar: "الموعد", en: "When" },
     where:     { ar: "المكان", en: "Where" },
     soon:      { ar: "يُعلن قريباً", en: "To be announced" },
@@ -64,7 +67,11 @@
     if (state === "net") { box.innerHTML = message("netT", "net", true); $("tkRetry").onclick = load; return; }
 
     var url = location.href.split("?")[0].split("#")[0] + "?t=" + token;
-    var when = [L(C.date), L(C.time)].filter(Boolean).join(" · ");
+    var when = (C.stages && C.stages.length)
+      ? C.stages.map(function (st) { return L(st.name) + ": " + (L(st.when) || t("soon")); }).join("\n")
+      : [L(C.date), L(C.time)].filter(Boolean).join(" · ");
+    var place = esc(L(C.place) || t("soon"));
+    if (L(C.place) && C.placeMap) place += '<br><a class="tk-map" href="' + esc(C.placeMap) + '" target="_blank" rel="noopener">' + esc(t("map")) + " ↗</a>";
     box.innerHTML =
       '<article class="tk-card tk-' + esc(data.type) + '">' +
         '<header class="tk-head">' +
@@ -74,13 +81,14 @@
         '<div class="tk-body">' +
           '<span class="tk-badge">' + esc(t(data.type)) + "</span>" +
           '<h1 class="tk-name">' + esc(data.name) + "</h1>" +
+          (data.school ? '<p class="tk-school">' + esc(data.school) + "</p>" : "") +
           '<div class="tk-qr" role="img" aria-label="QR">' + qrSvg(url) + "</div>" +
           '<p class="tk-code" dir="ltr">' + esc(data.code) + "</p>" +
         "</div>" +
         '<div class="tk-cut" aria-hidden="true"></div>' +
         '<dl class="tk-facts">' +
           "<div><dt>" + esc(t("when")) + "</dt><dd>" + esc(when || t("soon")) + "</dd></div>" +
-          "<div><dt>" + esc(t("where")) + "</dt><dd>" + esc(L(C.place) || t("soon")) + "</dd></div>" +
+          "<div><dt>" + esc(t("where")) + "</dt><dd>" + place + "</dd></div>" +
         "</dl>" +
       "</article>" +
       '<p class="tk-note">' + esc(t("show")) + "</p>" +
