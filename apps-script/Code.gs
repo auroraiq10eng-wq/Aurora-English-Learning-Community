@@ -1,5 +1,5 @@
 /**
- * أورورا – نظام تسجيل مسابقة الخطابة (النسخة 2: التذاكر و QR)
+ * أورورا – نظام تسجيل مسابقة الخطابة (النسخة 2.1: التذاكر و QR)
  * يستلم التسجيلات من الموقع، ويحفظها بجدول، ويحفظ صور الوصولات بمجلد خاص بـ Drive،
  * ويطلع تذاكر QR، ويسجل الدخول يوم المسابقة.
  */
@@ -96,7 +96,7 @@ function participant_(d) {
   var bytes = Utilities.base64Decode(m[2]);
   if (bytes.length > SETTINGS.maxImageBytes) return json_({ ok: false, error: "too_big" });
 
-  var code = "P-" + pad_(count + 1);
+  var code = next_(sh, "P");
   var file = folder_().createFile(Utilities.newBlob(bytes, m[1], code + " – " + name + "." + m[1].split("/")[1]));
   sh.appendRow([code, new Date(), name, age, "'" + phone, "'" + guardian, school, method, file.getUrl(), "بانتظار المراجعة", "", token_(), ""]);
   return json_({ ok: true, code: code });
@@ -112,7 +112,7 @@ function audience_(d) {
   if (!name || phone.length < 10) return json_({ ok: false, error: "invalid" });
   if (exists_(sh, 4, phone)) return json_({ ok: false, error: "duplicate" });
 
-  var code = "A-" + pad_(count + 1);
+  var code = next_(sh, "A");
   sh.appendRow([code, new Date(), name, "'" + phone, age, CONFIRMED, token_(), ""]);
   return json_({ ok: true, code: code });
 }
@@ -190,6 +190,15 @@ function exists_(sh, col, phone) {
 }
 function clean_(v, max) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim().replace(/^[=+\-@]+/, "").slice(0, max); }
 function digits_(v) { return String(v == null ? "" : v).replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); }).replace(/\D/g, "").slice(0, 15); }
+/* رقم الطلب الجاي = أكبر رقم موجود + 1، حتى لو انمسحت صفوف */
+function next_(sh, prefix) {
+  var n = sh.getLastRow() - 1, max = 0;
+  if (n > 0) sh.getRange(2, 1, n, 1).getValues().forEach(function (r) {
+    var m = String(r[0]).match(/(\d+)\s*$/);
+    if (m) max = Math.max(max, parseInt(m[1], 10));
+  });
+  return prefix + "-" + pad_(max + 1);
+}
 function pad_(n) { return ("000" + n).slice(-4); }
 function token_() { return Utilities.getUuid().replace(/-/g, ""); }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
