@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>تيم أورورا</title>
+  <meta name="theme-color" content="#171321">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="preload" href="assets/fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261213-1">
+  <link rel="stylesheet" href="assets/css/tickets.css?v=20261213-1">
+</head>
+<body class="tm-page">
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="./" aria-label="Aurora">
+        <picture>
+          <source srcset="assets/img/aurora-logo.webp" type="image/webp">
+          <img src="assets/img/aurora-logo.png" alt="Aurora" width="640" height="196">
+        </picture>
+      </a>
+      <div class="bar-actions">
+        <span class="tm-tag">صفحة التيم</span>
+        <button class="lang" type="button" id="logoutBtn" hidden>خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="tm-main">
+    <!-- Login -->
+    <section class="tm-login" id="loginBox">
+      <h1>دخول التيم</h1>
+      <p class="c-muted">اكتب الرمز السري مال التيم. هالصفحة بيها أسماء وأرقام المسجلين، فلا تفتحها على موبايل مو مالك.</p>
+      <form id="loginForm" class="tm-login-form" autocomplete="off">
+        <label class="sr" for="keyInput">الرمز السري</label>
+        <input id="keyInput" type="password" required minlength="8" placeholder="الرمز السري" dir="ltr">
+        <button class="btn btn-primary" type="submit" id="loginBtn">ادخل</button>
+      </form>
+      <p class="c-err" id="loginErr" role="alert"></p>
+    </section>
+
+    <!-- App -->
+    <section class="tm-app" id="appBox" hidden>
+      <div class="tm-stats" id="stats"></div>
+
+      <div class="tm-tabs" role="tablist">
+        <button role="tab" type="button" data-tab="scan" aria-selected="true">المسح</button>
+        <button role="tab" type="button" data-tab="participant" aria-selected="false">المتسابقين</button>
+        <button role="tab" type="button" data-tab="audience" aria-selected="false">الجمهور</button>
+      </div>
+
+      <!-- Scan -->
+      <div class="tm-panel" data-panel="scan">
+        <div class="tm-cam" id="cam">
+          <video id="video" playsinline muted></video>
+          <div class="tm-cam-frame" aria-hidden="true"></div>
+          <button class="btn btn-primary tm-cam-start" type="button" id="camBtn">شغّل الكاميرا</button>
+          <div class="tm-result" id="result" hidden role="status" aria-live="assertive"></div>
+        </div>
+        <p class="c-err" id="camErr" role="alert"></p>
+        <form class="tm-manual" id="manualForm" autocomplete="off">
+          <label for="manualCode">الكاميرا ما تشتغل؟ اكتب رقم الطلب:</label>
+          <div class="tm-manual-row">
+            <input id="manualCode" type="text" dir="ltr" placeholder="P-0001 / A-0001" autocapitalize="characters">
+            <button class="btn btn-ghost" type="submit">سجّل دخوله</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Lists -->
+      <div class="tm-panel" data-panel="list" hidden>
+        <div class="tm-tools">
+          <input id="search" type="search" placeholder="دوّر بالاسم أو الرقم">
+          <button class="btn btn-ghost" type="button" id="refreshBtn">تحديث</button>
+        </div>
+        <p class="c-muted tm-hint" id="listHint"></p>
+        <ul class="tm-list" id="list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/content.js?v=20261213-1"></script>
+  <script src="assets/js/team.js?v=20261213-1"></script>
+</body>
+</html>

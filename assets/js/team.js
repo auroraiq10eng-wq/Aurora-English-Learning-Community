@@ -1,0 +1,266 @@
+/* Aurora – team page: registrant lists, WhatsApp tickets, QR check-in at the door */
+(function () {
+  "use strict";
+  var A = window.AURORA || {}, C = A.competition || {};
+  var $ = function (id) { return document.getElementById(id); };
+  var qsa = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var END = C.endpoint || "";
+  var KEY_STORE = "aurora-staff";
+  var key = "", db = { participants: [], audience: [] }, tab = "scan";
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function L(v) { return v && typeof v === "object" ? (v.ar || "") : (v || ""); }
+  function plain(s) { return String(s || "").replace(/[⁦-⁩]/g, ""); }
+  function sget(k) { try { return sessionStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function sset(k, v) { try { if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) {} }
+
+  function call(op, extra) {
+    var body = { action: "staff", key: key, op: op };
+    for (var k in extra || {}) body[k] = extra[k];
+    return fetch(END, { method: "POST", body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return { ok: false, error: "net" }; });
+  }
+
+  /* ---------- login ---------- */
+  var ERR = {
+    key: "الرمز غلط.",
+    locked: "انقفل الدخول 10 دقايق بسبب محاولات غلط كثيرة. جرب بعدين.",
+    net: "ما گدرنا نوصل. تأكد من النت وجرب مرة ثانية.",
+    server: "صار خطأ بالنظام. جرب مرة ثانية."
+  };
+  function showApp(on) {
+    $("loginBox").hidden = on; $("appBox").hidden = !on; $("logoutBtn").hidden = !on;
+  }
+  function login(k) {
+    key = k;
+    $("loginBtn").disabled = true; $("loginErr").textContent = "";
+    return call("list").then(function (r) {
+      $("loginBtn").disabled = false;
+      if (r && r.ok) { sset(KEY_STORE, key); db = r; showApp(true); renderAll(); return; }
+      key = ""; sset(KEY_STORE, "");
+      showApp(false);
+      $("loginErr").textContent = ERR[(r && r.error) || "net"] || ERR.server;
+    });
+  }
+  $("loginForm").addEventListener("submit", function (e) { e.preventDefault(); login($("keyInput").value.trim()); });
+  $("logoutBtn").addEventListener("click", function () { stopCam(); key = ""; sset(KEY_STORE, ""); $("keyInput").value = ""; showApp(false); });
+
+  /* ---------- stats ---------- */
+  function renderStats() {
+    var p = db.participants, a = db.audience;
+    var pc = p.filter(function (x) { return x.confirmed; }).length;
+    var pin = p.filter(function (x) { return x.inAt; }).length, ain = a.filter(function (x) { return x.inAt; }).length;
+    $("stats").innerHTML =
+      '<div class="tm-stat tm-stat-p"><b>المتسابقين</b><span><i>' + p.length + "</i> سجّلوا</span><span><i>" + pc + "</i> مؤكد</span><span><i>" + pin + "</i> دخلوا</span></div>" +
+      '<div class="tm-stat tm-stat-a"><b>الجمهور</b><span><i>' + a.length + "</i> حجزوا</span><span><i>" + ain + "</i> دخلوا</span></div>";
+  }
+
+  /* ---------- lists ---------- */
+  function ticketUrl(x) { return new URL("ticket.html?t=" + x.token, location.href).href; }
+  function waLink(x) {
+    var n = String(x.phone || "").replace(/\D/g, "");
+    if (n[0] === "0") n = "964" + n.slice(1);
+    if (!/^9647\d{9}$/.test(n)) return "";
+    var first = String(x.name || "").split(/\s+/)[0];
+    var when = plain([L(C.date), L(C.time)].filter(Boolean).join(" "));
+    var lines = [
+      "هلا " + first + " 👋",
+      x.type === "participant"
+        ? "تم تأكيد تسجيلك كمتسابق بـ" + L(C.name) + " ✅"
+        : "تم حجز مقعدك كجمهور بـ" + L(C.name) + " ✅",
+      "",
+      "هذا رابط تذكرتك، افتحه وراوي الـ QR على الباب يوم المسابقة:",
+      ticketUrl(x),
+      ""
+    ];
+    if (when) lines.push("📅 " + when);
+    if (L(C.place)) lines.push("📍 " + plain(L(C.place)));
+    lines.push("", "تذكرتك تدخّل شخص واحد بس، فلا تشاركها ويا أحد.");
+    return "https://wa.me/" + n + "?text=" + encodeURIComponent(lines.join("\n"));
+  }
+  function statusPill(x) {
+    if (x.inAt) return '<span class="tm-pill tm-in">دخل ' + esc(x.inAt) + "</span>";
+    if (x.confirmed) return '<span class="tm-pill tm-ok">مؤكد</span>';
+    if (x.status === "مرفوض") return '<span class="tm-pill tm-no">مرفوض</span>';
+    return '<span class="tm-pill tm-wait">' + esc(x.status || "بانتظار المراجعة") + "</span>";
+  }
+  function renderList() {
+    if (tab === "scan") return;
+    var items = tab === "participant" ? db.participants : db.audience;
+    var q = $("search").value.trim().toLowerCase();
+    if (q) items = items.filter(function (x) { return (x.name + " " + x.code + " " + x.phone).toLowerCase().indexOf(q) >= 0; });
+    $("listHint").textContent = tab === "participant"
+      ? "التذكرة تطلع بس للمتسابق اللي حالته «مؤكد». غيّر الحالة من الجدول بعد ما تتأكد من الوصل، وبعدين اضغط «تحديث»."
+      : "تذاكر الجمهور جاهزة كلها.";
+    $("list").innerHTML = items.length ? items.map(function (x) {
+      var wa = x.confirmed ? waLink(x) : "";
+      return '<li class="tm-row">' +
+        '<div class="tm-who"><b>' + esc(x.name) + '</b><span dir="ltr">' + esc(x.code) + "</span></div>" +
+        statusPill(x) +
+        '<div class="tm-acts">' +
+          (wa ? '<a class="btn btn-green tm-sm" href="' + esc(wa) + '" target="_blank" rel="noopener">دز التذكرة بالواتساب</a>' : "") +
+          (x.confirmed ? '<button class="btn btn-ghost tm-sm" type="button" data-copy="' + esc(ticketUrl(x)) + '">نسخ الرابط</button>' : "") +
+        "</div></li>";
+    }).join("") : '<li class="tm-empty">ماكو أحد هنا بعد.</li>';
+  }
+  function renderAll() { renderStats(); renderList(); }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-copy]");
+    if (!b) return;
+    var v = b.getAttribute("data-copy");
+    var done = function () { var o = b.textContent; b.textContent = "انتسخ ✓"; setTimeout(function () { b.textContent = o; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, function () { prompt("انسخ الرابط:", v); });
+    else prompt("انسخ الرابط:", v);
+  });
+  $("search").addEventListener("input", renderList);
+  $("refreshBtn").addEventListener("click", function () {
+    var b = this; b.disabled = true; b.textContent = "لحظة…";
+    call("list").then(function (r) {
+      b.disabled = false; b.textContent = "تحديث";
+      if (r && r.ok) { db = r; renderAll(); } else if (r && r.error === "key") $("logoutBtn").click();
+    });
+  });
+
+  /* ---------- tabs ---------- */
+  qsa("[data-tab]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      tab = b.getAttribute("data-tab");
+      qsa("[data-tab]").forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+      qsa("[data-panel]").forEach(function (p) { p.hidden = p.getAttribute("data-panel") !== (tab === "scan" ? "scan" : "list"); });
+      if (tab !== "scan") { stopCam(); $("search").value = ""; renderList(); }
+    });
+  });
+
+  /* ---------- check-in ---------- */
+  var busy = false, lastText = "", lastAt = 0, resumeTimer = 0;
+  function show(kind, title, sub) {
+    var r = $("result");
+    r.className = "tm-result tm-r-" + kind;
+    r.innerHTML = '<div class="tm-r-icon" aria-hidden="true">' + ({ ok: "✓", again: "!", no: "✕" }[kind]) + "</div>" +
+      "<b>" + esc(title) + "</b>" + (sub ? "<span>" + esc(sub) + "</span>" : "") +
+      '<button class="btn btn-ghost tm-sm" type="button" id="nextBtn">امسح الجاي</button>';
+    r.hidden = false;
+    if (navigator.vibrate) navigator.vibrate(kind === "ok" ? 80 : [60, 60, 60]);
+    $("nextBtn").onclick = resume;
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(resume, kind === "ok" ? 2500 : 5000);
+  }
+  function resume() { clearTimeout(resumeTimer); $("result").hidden = true; busy = false; }
+  var TYPE = { participant: "متسابق", audience: "جمهور" };
+  function checkin(payload) {
+    busy = true;
+    show("again", "لحظة…", "");
+    clearTimeout(resumeTimer);
+    return call("checkin", payload).then(function (r) {
+      if (!r || !r.ok) {
+        if (r && r.error === "key") { $("logoutBtn").click(); return; }
+        show("no", "ما گدرنا نوصل", "تأكد من النت وجرب مرة ثانية.");
+        return;
+      }
+      var who = (r.name || "") + (r.type ? " · " + TYPE[r.type] : "");
+      if (r.result === "ok") show("ok", "أهلاً " + r.name + "!", (TYPE[r.type] || "") + " · " + r.code + " · خلّيه يدخل");
+      else if (r.result === "again") show("again", "هالتذكرة انمسحت قبل الساعة " + r.at, who + " · تأكد إنه نفس الشخص");
+      else if (r.result === "pending") show("no", "الدفع بعده ما متأكد", who + " · حالته: " + (r.status || "بانتظار المراجعة"));
+      else show("no", "تذكرة غير صالحة", "هذا مو QR تذكرة أورورا، أو التذكرة مو موجودة.");
+      if (r.result === "ok") {
+        var list = r.type === "participant" ? db.participants : db.audience;
+        list.forEach(function (x) { if (x.code === r.code) x.inAt = new Date().toTimeString().slice(0, 5); });
+        renderStats();
+      }
+    });
+  }
+  function onText(text) {
+    var now = Date.now();
+    if (busy || (text === lastText && now - lastAt < 60000)) return;   /* the same QR still in front of the camera */
+    lastText = text; lastAt = now;
+    var m = String(text).match(/[?&]t=([a-f0-9]{32})/) || String(text).match(/^([a-f0-9]{32})$/);
+    if (!m) { busy = true; show("no", "تذكرة غير صالحة", "هذا مو QR تذكرة أورورا."); return; }
+    checkin({ t: m[1] });
+  }
+  $("manualForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = $("manualCode").value.trim().toUpperCase().replace(/\s/g, "");
+    if (!/^[PA]-?\d{1,4}$/.test(v)) { $("camErr").textContent = "اكتب رقم الطلب مثل P-0001 أو A-0001."; return; }
+    $("camErr").textContent = "";
+    var m = v.match(/^([PA])-?(\d{1,4})$/);
+    v = m[1] + "-" + ("000" + m[2]).slice(-4);
+    $("manualCode").value = "";
+    checkin({ code: v });
+  });
+
+  /* ---------- camera ---------- */
+  var stream = null, detector = null, timer = 0, canvas = null, ctx = null;
+  function loadJsQR() {
+    return new Promise(function (ok, fail) {
+      if (window.jsQR) return ok();
+      var s = document.createElement("script");
+      s.src = "assets/vendor/jsQR.min.js?v=20261213-1"; s.onload = ok; s.onerror = fail;
+      document.head.appendChild(s);
+    });
+  }
+  function pickDetector() {
+    if (!("BarcodeDetector" in window)) return loadJsQR();
+    return window.BarcodeDetector.getSupportedFormats().then(function (f) {
+      if (f.indexOf("qr_code") >= 0) { detector = new window.BarcodeDetector({ formats: ["qr_code"] }); return; }
+      return loadJsQR();
+    }, loadJsQR);
+  }
+  function tick() {
+    var v = $("video");
+    if (!stream) return;
+    if (!busy && v.readyState >= 2) {
+      if (detector) {
+        detector.detect(v).then(function (codes) { if (codes && codes[0]) onText(codes[0].rawValue); }, function () {});
+      } else if (window.jsQR) {
+        var w = v.videoWidth, h = v.videoHeight, k = Math.min(1, 640 / Math.max(w, h));
+        if (w && h) {
+          canvas = canvas || document.createElement("canvas"); ctx = ctx || canvas.getContext("2d", { willReadFrequently: true });
+          canvas.width = Math.round(w * k); canvas.height = Math.round(h * k);
+          ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
+          var img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          var code = window.jsQR(img.data, img.width, img.height, { inversionAttempts: "dontInvert" });
+          if (code && code.data) onText(code.data);
+        }
+      }
+    }
+    timer = setTimeout(tick, 220);
+  }
+  function startCam() {
+    $("camErr").textContent = "";
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      $("camErr").textContent = "هالمتصفح ما يدعم الكاميرا. افتح الصفحة بـ Chrome أو Safari، أو اكتب رقم الطلب.";
+      return;
+    }
+    $("camBtn").disabled = true; $("camBtn").textContent = "لحظة…";
+    pickDetector().then(function () {
+      return navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+    }).then(function (s) {
+      stream = s;
+      var v = $("video"); v.srcObject = s; v.setAttribute("playsinline", ""); v.play();
+      $("cam").classList.add("on");
+      $("camBtn").hidden = true;
+      tick();
+    }).catch(function (err) {
+      $("camBtn").disabled = false; $("camBtn").textContent = "شغّل الكاميرا";
+      $("camErr").textContent = err && err.name === "NotAllowedError"
+        ? "ما سمحت للكاميرا. اضغط على القفل جنب الرابط واسمح بالكاميرا، وبعدين حدّث الصفحة."
+        : "ما گدرنا نشغّل الكاميرا. جرب متصفح ثاني، أو اكتب رقم الطلب.";
+    });
+  }
+  function stopCam() {
+    clearTimeout(timer);
+    if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+    $("video").srcObject = null;
+    $("cam").classList.remove("on");
+    $("camBtn").hidden = false; $("camBtn").disabled = false; $("camBtn").textContent = "شغّل الكاميرا";
+  }
+  $("camBtn").addEventListener("click", startCam);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) stopCam(); });
+
+  /* ---------- start ---------- */
+  if (!/^https:\/\/script\.google\.com\//.test(END)) $("loginErr").textContent = "الصفحة مو مربوطة بالنظام بعد.";
+  var saved = sget(KEY_STORE);
+  if (saved) login(saved); else showApp(false);
+})();
