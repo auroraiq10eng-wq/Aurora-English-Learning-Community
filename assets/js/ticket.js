@@ -16,7 +16,7 @@
     kicker:    { ar: "تذكرة دخول", en: "Entry ticket" },
     participant: { ar: "متسابق", en: "Speaker" },
     audience:  { ar: "جمهور", en: "Audience" },
-    student:   { ar: "متسابق", en: "Speaker" },
+    student:   { ar: "طالب", en: "Student" },
     teacher:   { ar: "أستاذ مرافق", en: "Accompanying teacher" },
     map:       { ar: "افتح الخريطة", en: "Open the map" },
     with:      { ar: "بالتعاون مع", en: "In partnership with" },
