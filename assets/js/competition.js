@@ -54,6 +54,16 @@
     "f.age":       { ar: "العمر", en: "Age" },
     "f.choose":    { ar: "اختار", en: "Choose" },
     "f.school":    { ar: "المدرسة أو المرحلة", en: "School or grade" },
+    "f.schoolName": { ar: "اسم المدرسة", en: "School name" },
+    "f.grade":     { ar: "المرحلة الدراسية", en: "School year" },
+    "g.7":  { ar: "أول متوسط", en: "Year 7 (1st intermediate)" },
+    "g.8":  { ar: "ثاني متوسط", en: "Year 8 (2nd intermediate)" },
+    "g.9":  { ar: "ثالث متوسط", en: "Year 9 (3rd intermediate)" },
+    "g.10": { ar: "رابع إعدادي", en: "Year 10 (4th preparatory)" },
+    "g.11": { ar: "خامس إعدادي", en: "Year 11 (5th preparatory)" },
+    "g.12": { ar: "سادس إعدادي", en: "Year 12 (6th preparatory)" },
+    "e.grade":     { ar: "اختار مرحلتك الدراسية.", en: "Choose your school year." },
+    "e.school":    { ar: "اكتب اسم مدرستك.", en: "Write your school's name." },
     "f.optional":  { ar: "(اختياري)", en: "(optional)" },
     "f.myPhone":   { ar: "رقم الواتساب مالتك", en: "Your WhatsApp number" },
     "f.guardian":  { ar: "رقم ولي الأمر", en: "Parent or guardian's number" },
@@ -241,6 +251,8 @@
     function check() {
       if (!$("pName").value.trim() || $("pName").value.trim().split(/\s+/).length < 3) return "e.name3";
       if (!$("pAge").value) return "e.age";
+      if (!$("pGrade").value) return "e.grade";
+      if (!$("pSchool").value.trim()) return "e.school";
       if (!phone($("pPhone").value)) return "e.phone";
       if (!phone($("pGuardian").value)) return "e.guardian";
       if (!$("cGuardian").checked) return "e.okGuardian";
@@ -254,7 +266,7 @@
       b.disabled = true; tx(b, "b.sending");
       send({
         type: "participant",
-        name: $("pName").value.trim(), age: $("pAge").value, school: $("pSchool").value.trim(),
+        name: $("pName").value.trim(), age: $("pAge").value, school: $("pSchool").value.trim() + " / " + $("pGrade").value,
         phone: phone($("pPhone").value), guardian: phone($("pGuardian").value),
         method: "free", consent: true, website: $("pWebsite").value
       }).then(function (r) {

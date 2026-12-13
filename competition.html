@@ -164,9 +164,21 @@
                   </select>
                 </div>
                 <div class="c-field">
-                  <label for="pSchool"><span data-t="f.school">المدرسة أو المرحلة</span> <small data-t="f.optional">(اختياري)</small></label>
-                  <input id="pSchool" name="school" type="text" maxlength="80">
+                  <label for="pGrade" data-t="f.grade">المرحلة الدراسية</label>
+                  <select id="pGrade" name="grade" required>
+                    <option value="" data-t="f.choose">اختار</option>
+                    <option value="أول متوسط" data-t="g.7">أول متوسط</option>
+                    <option value="ثاني متوسط" data-t="g.8">ثاني متوسط</option>
+                    <option value="ثالث متوسط" data-t="g.9">ثالث متوسط</option>
+                    <option value="رابع إعدادي" data-t="g.10">رابع إعدادي</option>
+                    <option value="خامس إعدادي" data-t="g.11">خامس إعدادي</option>
+                    <option value="سادس إعدادي" data-t="g.12">سادس إعدادي</option>
+                  </select>
                 </div>
+              </div>
+              <div class="c-field">
+                <label for="pSchool" data-t="f.schoolName">اسم المدرسة</label>
+                <input id="pSchool" name="school" type="text" maxlength="60" required>
               </div>
               <div class="c-row">
                 <div class="c-field">
@@ -232,6 +244,6 @@
   </footer>
 
   <script src="assets/js/content.js?v=20261213-7"></script>
-  <script src="assets/js/competition.js?v=20261213-6"></script>
+  <script src="assets/js/competition.js?v=20261213-8"></script>
 </body>
 </html>
