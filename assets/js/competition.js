@@ -45,7 +45,7 @@
     "d.open":      { ar: "افتح تذكرتك", en: "Open your ticket" },
     "d.copy":      { ar: "نسخ رابط التذكرة", en: "Copy ticket link" },
     "d.copied":    { ar: "انتسخ الرابط ✓", en: "Link copied ✓" },
-    "d.linkNote":  { ar: "هذا رابط تذكرتك، احفظه عندك:", en: "This is your ticket link. Keep it safe:" },
+    "d.linkNote":  { ar: "انسخ رابط تذكرتك واحفظه عندك، حتى ترجعلها بأي وقت.", en: "Copy your ticket link and keep it, so you can open it again any time." },
     "fee.per":     { ar: "{fee} للمتسابق الواحد", en: "{fee} per speaker" },
     "fee.audience": { ar: "الحضور كجمهور مجاني.", en: "Coming as audience is free." },
     "h.join":      { ar: "تسجيل المتسابقين", en: "Speaker registration" },
@@ -206,15 +206,14 @@
     var url = new URL("ticket.html?t=" + token, location.href).href;
     return '<div class="c-acts c-tk-acts"><a class="btn btn-green" href="ticket.html?t=' + token + '" data-t="d.open">' + esc(t("d.open")) + "</a>" +
       '<button class="btn btn-ghost" type="button" data-copy-link="' + esc(url) + '" data-t="d.copy">' + esc(t("d.copy")) + "</button></div>" +
-      '<p class="c-small" data-t="d.linkNote">' + esc(t("d.linkNote")) + "</p>" +
-      '<p class="c-tk-url" dir="ltr">' + esc(url) + "</p>";
+      '<p class="c-small" data-t="d.linkNote">' + esc(t("d.linkNote")) + "</p>";
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-copy-link]");
     if (!b) return;
-    var url = b.getAttribute("data-copy-link"), box = b.parentNode.parentNode.querySelector(".c-tk-url");
+    var url = b.getAttribute("data-copy-link");
     function done() { tx(b, "d.copied"); setTimeout(function () { tx(b, "d.copy"); }, 2000); }
-    function select() { if (!box) return; var r = document.createRange(); r.selectNodeContents(box); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    function select() { prompt("", url); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, select); else select();
   });
   function doneBox(box, titleKey, code, lineKeys, token) {

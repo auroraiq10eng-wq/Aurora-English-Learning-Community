@@ -126,7 +126,7 @@
           '<div class="c-acts">' + (ok ? '<a class="btn btn-ghost tm-sm" href="ticket.html?t=' + p.t + '" target="_blank" rel="noopener">افتح التذكرة</a>' +
             '<button class="btn btn-ghost tm-sm" type="button" data-copy-link="' + esc(url) + '">نسخ الرابط</button>' : "") +
           (wa ? '<a class="btn btn-green tm-sm" href="' + esc(wa) + '" target="_blank" rel="noopener">دزها للطالب</a>' : "") + "</div>" +
-          (ok ? '<p class="c-tk-url" dir="ltr">' + esc(url) + "</p>" : "") + "</li>";
+          "</li>";
       }).join("");
       $("regBox").innerHTML =
         '<div class="c-done" role="status" tabindex="-1">' +
@@ -134,7 +134,7 @@
           "<h3>تم تسجيل المدرسة!</h3>" +
           '<p class="c-code">رقم المجموعة: <b dir="ltr">' + esc(r.group) + "</b></p>" +
           "<p>هذني تذاكر الأستاذ والطلاب. افتحوا كل تذكرة وخذوا سكرين شوت للـ QR ويا تفاصيلها، ودزوا لكل طالب تذكرته. وكل واحد يراوي الـ QR مالته على الباب.</p>" +
-          '<p class="c-small">وهذني روابط التذاكر، احفظوها عندكم:</p>' +
+          '<p class="c-small">انسخوا رابط كل تذكرة واحفظوه عندكم.</p>' +
           '<ul class="s-done-list">' + rows + "</ul>" +
           '<p class="c-muted c-small">صوّروا هالشاشة حتى تبقى عندكم أرقام الطلبات.</p>' +
         "</div>";
@@ -147,7 +147,7 @@
     if (!b) return;
     var url = b.getAttribute("data-copy-link"), o = b.textContent;
     function done() { b.textContent = "انتسخ ✓"; setTimeout(function () { b.textContent = o; }, 2000); }
-    function select() { var box = b.closest("li").querySelector(".c-tk-url"); if (!box) return; var r = document.createRange(); r.selectNodeContents(box); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    function select() { prompt("", url); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, select); else select();
   });
   document.addEventListener("contextmenu", function (e) { if (e.target.tagName === "IMG") e.preventDefault(); });
