@@ -1,5 +1,5 @@
 /**
- * أورورا – نظام تسجيل مسابقة الخطابة (النسخة 2.1: التذاكر و QR)
+ * أورورا – نظام تسجيل مسابقة الخطابة (النسخة 2.2: مجانية + التذاكر و QR)
  * يستلم التسجيلات من الموقع، ويحفظها بجدول، ويحفظ صور الوصولات بمجلد خاص بـ Drive،
  * ويطلع تذاكر QR، ويسجل الدخول يوم المسابقة.
  */
@@ -9,6 +9,8 @@ var SETTINGS = {
   audienceOpen: true,         // تسجيل الجمهور مفتوح؟
   maxParticipants: 0,         // الحد الأقصى للمتسابقين (0 = بلا حد)
   maxAudience: 0,             // الحد الأقصى للجمهور (0 = بلا حد)
+  requireReceipt: false,      // المسابقة مجانية: ما نطلب صورة وصل
+  autoConfirm: true,          // المتسابق يتأكد تلقائياً وتطلعله تذكرته مباشرة
   staffKey: "",               // اكتب هنا الرمز السري للتيم بين العلامتين (8 حروف أو أرقام أو أكثر)
   folderName: "Aurora – وصولات المسابقة",
   maxImageBytes: 4 * 1024 * 1024
@@ -87,19 +89,21 @@ function participant_(d) {
 
   var name = clean_(d.name, 80), phone = digits_(d.phone), guardian = digits_(d.guardian);
   var age = parseInt(d.age, 10), school = clean_(d.school, 80);
-  var method = d.method === "cash" ? "نقداً – مكتبة كنانة" : "إلكتروني – سوبر كي";
+  var method = d.method === "cash" ? "نقداً – مكتبة كنانة" : d.method === "online" ? "إلكتروني – سوبر كي" : "مجاني";
   if (!name || phone.length < 10 || guardian.length < 10 || !(age >= 12 && age <= 18) || !d.consent) return json_({ ok: false, error: "invalid" });
   if (exists_(sh, 5, phone)) return json_({ ok: false, error: "duplicate" });
 
+  var code = next_(sh, "P"), link = "";
   var m = String(d.image || "").match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/);
-  if (!m) return json_({ ok: false, error: "no_image" });
-  var bytes = Utilities.base64Decode(m[2]);
-  if (bytes.length > SETTINGS.maxImageBytes) return json_({ ok: false, error: "too_big" });
+  if (m) {
+    var bytes = Utilities.base64Decode(m[2]);
+    if (bytes.length > SETTINGS.maxImageBytes) return json_({ ok: false, error: "too_big" });
+    link = folder_().createFile(Utilities.newBlob(bytes, m[1], code + " – " + name + "." + m[1].split("/")[1])).getUrl();
+  } else if (SETTINGS.requireReceipt) return json_({ ok: false, error: "no_image" });
 
-  var code = next_(sh, "P");
-  var file = folder_().createFile(Utilities.newBlob(bytes, m[1], code + " – " + name + "." + m[1].split("/")[1]));
-  sh.appendRow([code, new Date(), name, age, "'" + phone, "'" + guardian, school, method, file.getUrl(), "بانتظار المراجعة", "", token_(), ""]);
-  return json_({ ok: true, code: code });
+  var tok = token_(), confirmed = SETTINGS.autoConfirm && !SETTINGS.requireReceipt;
+  sh.appendRow([code, new Date(), name, age, "'" + phone, "'" + guardian, school, method, link, confirmed ? CONFIRMED : "بانتظار المراجعة", "", tok, ""]);
+  return json_(confirmed ? { ok: true, code: code, t: tok } : { ok: true, code: code });
 }
 
 function audience_(d) {
@@ -112,9 +116,9 @@ function audience_(d) {
   if (!name || phone.length < 10) return json_({ ok: false, error: "invalid" });
   if (exists_(sh, 4, phone)) return json_({ ok: false, error: "duplicate" });
 
-  var code = next_(sh, "A");
-  sh.appendRow([code, new Date(), name, "'" + phone, age, CONFIRMED, token_(), ""]);
-  return json_({ ok: true, code: code });
+  var code = next_(sh, "A"), tok = token_();
+  sh.appendRow([code, new Date(), name, "'" + phone, age, CONFIRMED, tok, ""]);
+  return json_({ ok: true, code: code, t: tok });
 }
 
 function ticket_(t) {

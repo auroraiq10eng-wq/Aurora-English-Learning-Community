@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=20261209-15">
-  <link rel="stylesheet" href="assets/css/competition.css?v=20261209-13">
+  <link rel="stylesheet" href="assets/css/competition.css?v=20261213-4">
 </head>
 <body class="comp-page">
   <div class="sky" aria-hidden="true"></div>
@@ -99,6 +99,7 @@
             <circle cx="22" cy="80" r="3" fill="#E6E0F5"/><circle cx="40" cy="84" r="3" fill="#E6E0F5"/><circle cx="60" cy="80" r="3" fill="#E6E0F5"/><circle cx="76" cy="85" r="3" fill="#E6E0F5"/>
           </svg>
         </div>
+        <div class="c-partner" id="cPartner" hidden></div>
         <h1 class="c-title" id="cName"></h1>
         <p class="c-intro" id="cIntro"></p>
         <dl class="c-facts" id="cFacts"></dl>
@@ -106,7 +107,7 @@
           <a class="c-pick" href="#join" id="pickJoin">
             <span class="c-pick-k" data-t="pick.joinK">متسابق</span>
             <span class="c-pick-t" data-t="pick.joinT">سجّل بالمسابقة</span>
-            <span class="c-pick-s" id="pickJoinSub"></span>
+            <span class="c-pick-s" id="pickJoinSub" data-t="pick.freeJoin">المشاركة مجانية</span>
           </a>
           <a class="c-pick c-pick-green" href="#seat" id="pickSeat">
             <span class="c-pick-k" data-t="pick.seatK">جمهور</span>
@@ -127,9 +128,8 @@
         <div class="c-card">
           <h2 class="c-h" data-t="h.judging">شلون نختار الفائزين</h2>
           <p id="cJudging"></p>
-          <h2 class="c-h c-h-gap" data-t="h.fee">رسوم الاشتراك</h2>
-          <p class="c-fee" id="cFee"></p>
-          <p class="c-muted" data-t="fee.audience">الحضور كجمهور مجاني.</p>
+          <h2 class="c-h c-h-gap" data-t="h.fee">الاشتراك</h2>
+          <p class="c-fee" data-t="fee.free">مجاني للمتسابقين والجمهور</p>
         </div>
       </div>
     </section>
@@ -139,14 +139,7 @@
       <div class="wrap">
         <h2 class="h2" data-t="h.join">تسجيل المتسابقين</h2>
         <div class="c-panel" id="joinBox">
-          <ol class="c-steps" aria-label="خطوات التسجيل" data-ta="steps.label">
-            <li data-step="1" aria-current="step"><span>1</span><b data-t="step.1">معلوماتك</b></li>
-            <li data-step="2"><span>2</span><b data-t="step.2">الدفع</b></li>
-            <li data-step="3"><span>3</span><b data-t="step.3">الوصل</b></li>
-          </ol>
-
           <form id="joinForm" novalidate>
-            <!-- Step 1 -->
             <fieldset class="c-step" data-step="1">
               <legend class="sr" data-t="step.1">معلوماتك</legend>
               <div class="c-field">
@@ -177,65 +170,13 @@
                   <input id="pGuardian" name="guardian" type="tel" inputmode="tel" dir="ltr" placeholder="07xx xxx xxxx" required>
                 </div>
               </div>
-              <p class="c-err" data-err="1" role="alert"></p>
-              <div class="c-acts">
-                <button class="btn btn-primary" type="button" data-next="2" data-t="b.next">التالي</button>
-              </div>
-            </fieldset>
-
-            <!-- Step 2 -->
-            <fieldset class="c-step" data-step="2" hidden>
-              <legend class="c-legend" data-h="pay.how"></legend>
-              <div class="c-methods">
-                <label class="c-method">
-                  <input type="radio" name="method" value="online">
-                  <span><b data-t="pay.online">إلكتروني</b><small data-t="pay.onlineSub">تحويل بسوبر كي</small></span>
-                </label>
-                <label class="c-method">
-                  <input type="radio" name="method" value="cash">
-                  <span><b data-t="pay.cash">نقداً</b><small data-t="pay.cashSub"></small></span>
-                </label>
-              </div>
-
-              <div class="c-pay" data-pay="online" hidden>
-                <p data-h="pay.sendTo"></p>
-                <div class="c-paynum">
-                  <span class="c-num" id="payNum" dir="ltr"></span>
-                  <button type="button" class="btn btn-ghost c-cpbtn" id="copyNum" data-t="b.copy">نسخ الرقم</button>
-                </div>
-                <p class="c-muted" id="payHolder"></p>
-                <p data-h="pay.afterOnline"></p>
-              </div>
-              <div class="c-pay" data-pay="cash" hidden>
-                <p data-h="pay.cashAt"></p>
-                <p class="c-muted" id="cashHours"></p>
-                <p data-h="pay.afterCash"></p>
-              </div>
-
-              <p class="c-err" data-err="2" role="alert"></p>
-              <div class="c-acts">
-                <button class="btn btn-primary" type="button" data-next="3" data-t="b.paid">دفعت، كمّل</button>
-                <button class="btn btn-ghost" type="button" data-back="1" data-t="b.back">رجوع</button>
-              </div>
-            </fieldset>
-
-            <!-- Step 3 -->
-            <fieldset class="c-step" data-step="3" hidden>
-              <legend class="c-legend" id="proofLegend" data-t="proof.any">ارفع صورة الوصل</legend>
-              <label class="c-drop" id="drop">
-                <input type="file" id="proof" accept="image/*">
-                <img id="proofPrev" alt="" hidden>
-                <span class="c-drop-t" id="dropText" data-t="drop.pick">اضغط هنا واختار الصورة</span>
-              </label>
               <label class="c-check"><input type="checkbox" id="cGuardian"> <span data-t="ok.guardian">ولي أمري يعرف وموافق على مشاركتي بالمسابقة</span></label>
               <label class="c-check"><input type="checkbox" id="cRulesOk"> <span data-t="ok.rules">قرأت الشروط، وخطابي من كتابتي بدون ذكاء اصطناعي</span></label>
               <div class="c-hp" aria-hidden="true"><label>Website <input type="text" id="pWebsite" tabindex="-1" autocomplete="off"></label></div>
-              <p class="c-err" data-err="3" role="alert"></p>
+              <p class="c-err" data-err="1" role="alert"></p>
               <div class="c-acts">
-                <button class="btn btn-green" type="submit" id="joinSend" disabled data-t="b.send">أرسل التسجيل</button>
-                <button class="btn btn-ghost" type="button" data-back="2" data-t="b.back">رجوع</button>
+                <button class="btn btn-green" type="submit" id="joinSend" data-t="b.send">سجّلني بالمسابقة</button>
               </div>
-              <p class="c-muted c-small" data-t="proof.privacy">صورتك تتصغّر وتنمسح منها معلومات الموقع (GPS) قبل ما تنرفع، وما يشوفها غير فريق أورورا.</p>
             </fieldset>
           </form>
         </div>
@@ -282,7 +223,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/content.js?v=20261209-13"></script>
-  <script src="assets/js/competition.js?v=20261209-13"></script>
+  <script src="assets/js/content.js?v=20261213-4"></script>
+  <script src="assets/js/competition.js?v=20261213-4"></script>
 </body>
 </html>

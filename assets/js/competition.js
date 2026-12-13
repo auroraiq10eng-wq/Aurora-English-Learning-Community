@@ -34,7 +34,11 @@
     "soon":        { ar: "يُعلن قريباً", en: "To be announced" },
     "h.rules":     { ar: "شروط المشاركة", en: "Who can take part" },
     "h.judging":   { ar: "شلون نختار الفائزين", en: "How we pick the winners" },
-    "h.fee":       { ar: "رسوم الاشتراك", en: "Entry fee" },
+    "h.fee":       { ar: "الاشتراك", en: "Taking part" },
+    "fee.free":    { ar: "مجاني للمتسابقين والجمهور", en: "Free for speakers and audience" },
+    "pick.freeJoin": { ar: "المشاركة مجانية", en: "Free to enter" },
+    "partner":     { ar: "بالتعاون مع {partner}", en: "In partnership with {partner}" },
+    "d.open":      { ar: "افتح تذكرتك", en: "Open your ticket" },
     "fee.per":     { ar: "{fee} للمتسابق الواحد", en: "{fee} per speaker" },
     "fee.audience": { ar: "الحضور كجمهور مجاني.", en: "Coming as audience is free." },
     "h.join":      { ar: "تسجيل المتسابقين", en: "Speaker registration" },
@@ -56,7 +60,7 @@
     "b.paid":      { ar: "دفعت، كمّل", en: "I've paid, continue" },
     "b.copy":      { ar: "نسخ الرقم", en: "Copy number" },
     "b.copied":    { ar: "انتسخ ✓", en: "Copied ✓" },
-    "b.send":      { ar: "أرسل التسجيل", en: "Send registration" },
+    "b.send":      { ar: "سجّلني بالمسابقة", en: "Register me" },
     "b.sending":   { ar: "جاري الإرسال…", en: "Sending…" },
     "b.seat":      { ar: "احجز مقعدي", en: "Book my seat" },
     "b.booking":   { ar: "جاري الحجز…", en: "Booking…" },
@@ -91,6 +95,8 @@
     "e.notImage":  { ar: "اختار صورة، مو ملف ثاني.", en: "Choose a photo, not another kind of file." },
     "e.badImage":  { ar: "ما گدرنا نفتح الصورة. جرب سكرين شوت أو صورة ثانية.", en: "We couldn't open that photo. Try a screenshot or another photo." },
     "e.name":      { ar: "اكتب اسمك.", en: "Write your name." },
+    "e.okGuardian": { ar: "أشّر إن ولي أمرك موافق على مشاركتك.", en: "Tick the box to confirm your parent or guardian agrees." },
+    "e.okRules":   { ar: "أشّر إنك قريت الشروط.", en: "Tick the box to confirm you've read the rules." },
     "e.duplicate": { ar: "هذا الرقم مسجّل قبل. إذا تريد تعدّل شي، راسلنا على الواتساب.", en: "This number is already registered. If you want to change something, message us on WhatsApp." },
     "e.full":      { ar: "اكتمل العدد، شكراً لاهتمامك! تابعنا على الإنستا للفعاليات الجاية.", en: "We're fully booked, thanks for your interest! Follow us on Instagram for upcoming events." },
     "e.closed":    { ar: "التسجيل مسدود هسه.", en: "Registration is closed right now." },
@@ -104,16 +110,15 @@
     "x.seatFull":  { ar: "اكتملت مقاعد الجمهور، شكراً لاهتمامك!", en: "All audience seats are taken, thanks for your interest!" },
     "d.code":      { ar: "رقم طلبك:", en: "Your request number:" },
     "d.keep":      { ar: "صوّر هالشاشة واحتفظ برقم طلبك.", en: "Take a screenshot of this screen and keep your request number." },
-    "d.joinTitle": { ar: "استلمنا طلبك والوصل!", en: "We got your registration and receipt!" },
-    "d.join1":     { ar: "راح نراجع الدفع ونأكدلك تسجيلك على الواتساب.", en: "We'll check the payment and confirm your registration on WhatsApp." },
-    "d.join2":     { ar: "بعد التأكيد توصلك تذكرتك (QR) حتى تدخل بيها يوم المسابقة.", en: "After that you'll get your ticket (QR code) to get in on competition day." },
+    "d.joinTitle": { ar: "تم تسجيلك بالمسابقة!", en: "You're registered for the competition!" },
+    "d.join1":     { ar: "تذكرتك (QR) جاهزة، وراح توصلك هم على الواتساب. تدخل بيها يوم المسابقة.", en: "Your ticket (QR code) is ready, and we'll also send it on WhatsApp. Show it at the door on competition day." },
     "d.seatTitle": { ar: "تم حجز مقعدك!", en: "Your seat is booked!" },
-    "d.seat1":     { ar: "تذكرتك (QR) توصلك على الواتساب قبل المسابقة، وتدخل بيها من الباب.", en: "Your ticket (QR code) will reach you on WhatsApp before the competition. Show it at the door." },
+    "d.seat1":     { ar: "تذكرتك (QR) جاهزة، وراح توصلك هم على الواتساب. تدخل بيها من الباب.", en: "Your ticket (QR code) is ready, and we'll also send it on WhatsApp. Show it at the door." },
     "demo":        { ar: "نسخة تجريبية: التسجيل هنا ما ينحفظ.", en: "Demo version: registrations here are not saved." }
   };
   function vars() {
     var pay = C.pay || {}, on = pay.online || {}, cash = pay.cash || {};
-    return { fee: L(C.fee), place: L(cash.place), hours: L(cash.hours), holder: L(on.holder) };
+    return { fee: L(C.fee), place: L(cash.place), hours: L(cash.hours), holder: L(on.holder), partner: L((C.partner || {}).name) };
   }
   function t(k) { var e = T[k], v = vars(); return (e ? e[lang] : k).replace(/\{(\w+)\}/g, function (m, n) { return v[n] || ""; }); }
   function th(k) { var e = T[k], v = vars(); return (e ? e[lang] : esc(k)).replace(/\{(\w+)\}/g, function (m, n) { return "<b>" + esc(v[n] || "") + "</b>"; }); }
@@ -129,18 +134,18 @@
     text("cName", L(C.name));
     text("cIntro", L(C.intro));
     text("cJudging", L(C.judging));
-    text("cFee", t("fee.per"));
     $("cRules").innerHTML = (C.rules || []).map(function (r) { return "<li>" + esc(L(r)) + "</li>"; }).join("");
     $("cFacts").innerHTML = [["fact.date", [L(C.date), L(C.time)].filter(Boolean).join(" · ")], ["fact.place", L(C.place)], ["fact.deadline", L(C.deadline)]]
       .map(function (f) { return "<div><dt>" + esc(t(f[0])) + "</dt><dd" + (f[1] ? "" : ' class="soon"') + ">" + esc(f[1] || t("soon")) + "</dd></div>"; }).join("");
-    var v = vars();
-    text("payHolder", v.holder ? t("pay.holder") : "");
-    text("cashHours", v.hours ? t("pay.hours") : "");
+    var pt = C.partner || {}, pb = $("cPartner");
+    if (pb && L(pt.name)) {
+      pb.hidden = false;
+      pb.innerHTML = (pt.logo ? '<img src="' + esc(pt.logo) + '" alt="' + esc(L(pt.name)) + '" draggable="false">' : "") +
+        "<span>" + esc(t("partner")) + "</span>";
+    }
   }
   var pickSub = $("pickJoinSub");
-  if (L(C.fee)) tx(pickSub, "pick.fee");
   text("year", new Date().getFullYear());
-  text("payNum", ((C.pay || {}).online || {}).number);
 
   /* ---------- language switch ---------- */
   var langBtn = $("langBtn");
@@ -156,15 +161,6 @@
   }
   langBtn.addEventListener("click", function () { setLang(lang === "ar" ? "en" : "ar"); });
 
-  /* ---------- copy number ---------- */
-  $("copyNum").addEventListener("click", function () {
-    var b = this, n = ((C.pay || {}).online || {}).number || "";
-    function done() { tx(b, "b.copied"); setTimeout(function () { tx(b, "b.copy"); }, 1800); }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(n).then(done, select);
-    else select();
-    function select() { var r = document.createRange(); r.selectNodeContents($("payNum")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
-  });
-
   /* ---------- helpers ---------- */
   function phone(v) {
     v = String(v || "").replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); }).replace(/\D/g, "");
@@ -174,19 +170,20 @@
   }
   function errKey(r) { var k = "e." + ((r && r.error) || "net"); return T[k] ? k : "e.net"; }
   function send(data) {
-    if (DEMO) return new Promise(function (ok) { setTimeout(function () { ok({ ok: true, code: (data.type === "audience" ? "A" : "P") + "-DEMO", demo: true }); }, 900); });
+    if (DEMO) return new Promise(function (ok) { setTimeout(function () { ok({ ok: true, code: (data.type === "audience" ? "A" : "P") + "-DEMO", demo: true, t: "" }); }, 900); });
     return fetch(C.endpoint, { method: "POST", body: JSON.stringify(data) })
       .then(function (r) { return r.json(); })
       .catch(function () { return { ok: false, error: "net" }; });
   }
   function span(k) { return '<span data-t="' + k + '">' + esc(t(k)) + "</span>"; }
-  function doneBox(box, titleKey, code, lineKeys) {
+  function doneBox(box, titleKey, code, lineKeys, token) {
     box.innerHTML =
       '<div class="c-done" role="status" tabindex="-1">' +
         '<div class="c-tick" aria-hidden="true">✓</div>' +
         '<h3 data-t="' + titleKey + '">' + esc(t(titleKey)) + "</h3>" +
         '<p class="c-code">' + span("d.code") + ' <b dir="ltr">' + esc(code) + "</b></p>" +
         lineKeys.map(function (k) { return '<p data-t="' + k + '">' + esc(t(k)) + "</p>"; }).join("") +
+        (/^[a-f0-9]{32}$/.test(token || "") ? '<a class="btn btn-green" href="ticket.html?t=' + token + '" data-t="d.open">' + esc(t("d.open")) + "</a>" : "") +
         '<p class="c-muted c-small" data-t="d.keep">' + esc(t("d.keep")) + "</p>" +
       "</div>";
     var d = qs(".c-done", box); d.focus(); d.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -225,94 +222,35 @@
     document.body.insertBefore(note, document.body.firstChild.nextSibling);
   }
 
-  /* ---------- participant wizard ---------- */
+  /* ---------- participant registration (free, one step) ---------- */
   var form = $("joinForm");
   if (form) {
-    var step = 1, image = "";
-    var err = function (n, k) { tx(qs('[data-err="' + n + '"]', form), k); };
-    var show = function (n) {
-      step = n;
-      qsa(".c-step", form).forEach(function (f) { f.hidden = +f.getAttribute("data-step") !== n; });
-      qsa(".c-steps li").forEach(function (li) {
-        var k = +li.getAttribute("data-step");
-        li.classList.toggle("done", k < n);
-        if (k === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
-      });
-      $("join").scrollIntoView({ behavior: "smooth", block: "start" });
-      var first = qs('.c-step[data-step="' + n + '"] input, .c-step[data-step="' + n + '"] select', form);
-      if (first && n !== 3) setTimeout(function () { first.focus({ preventScroll: true }); }, 350);
-    };
-    var method = function () { var r = qs('input[name="method"]:checked', form); return r ? r.value : ""; };
-
-    function check1() {
+    var err = function (k) { tx(qs('[data-err="1"]', form), k); };
+    function check() {
       if (!$("pName").value.trim() || $("pName").value.trim().split(/\s+/).length < 3) return "e.name3";
       if (!$("pAge").value) return "e.age";
       if (!phone($("pPhone").value)) return "e.phone";
       if (!phone($("pGuardian").value)) return "e.guardian";
+      if (!$("cGuardian").checked) return "e.okGuardian";
+      if (!$("cRulesOk").checked) return "e.okRules";
       return "";
     }
-    qsa("[data-next]", form).forEach(function (b) {
-      b.addEventListener("click", function () {
-        var to = +b.getAttribute("data-next");
-        if (to === 2) { var e1 = check1(); err(1, e1); if (e1) return; }
-        if (to === 3) {
-          if (!method()) { err(2, "e.method"); return; }
-          err(2, "");
-          tx("proofLegend", method() === "cash" ? "proof.cash" : "proof.online");
-        }
-        show(to);
-      });
-    });
-    qsa("[data-back]", form).forEach(function (b) { b.addEventListener("click", function () { show(+b.getAttribute("data-back")); }); });
-    qsa('input[name="method"]', form).forEach(function (r) {
-      r.addEventListener("change", function () {
-        qsa(".c-pay", form).forEach(function (p) { p.hidden = p.getAttribute("data-pay") !== r.value; });
-        err(2, "");
-      });
-    });
-
-    function ready() { $("joinSend").disabled = !(image && $("cGuardian").checked && $("cRulesOk").checked); }
-    $("cGuardian").addEventListener("change", ready);
-    $("cRulesOk").addEventListener("change", ready);
-
-    /* shrink the photo + drop EXIF/GPS by redrawing it on a canvas */
-    $("proof").addEventListener("change", function () {
-      var f = this.files && this.files[0];
-      image = ""; ready(); err(3, "");
-      if (!f) return;
-      if (!/^image\//.test(f.type)) { err(3, "e.notImage"); return; }
-      tx("dropText", "drop.wait");
-      var url = URL.createObjectURL(f), img = new Image();
-      img.onload = function () {
-        var max = 1600, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max / Math.max(w, h));
-        var cv = document.createElement("canvas"); cv.width = Math.round(w * k); cv.height = Math.round(h * k);
-        var cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
-        image = cv.toDataURL("image/jpeg", 0.82);
-        URL.revokeObjectURL(url);
-        $("proofPrev").src = image; $("proofPrev").hidden = false;
-        $("drop").classList.add("has-img");
-        tx("dropText", "drop.ok");
-        ready();
-      };
-      img.onerror = function () { URL.revokeObjectURL(url); tx("dropText", "drop.pick"); err(3, "e.badImage"); };
-      img.src = url;
-    });
-
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (step !== 3 || $("joinSend").disabled) return;
-      var b = $("joinSend"); b.disabled = true; tx(b, "b.sending"); err(3, "");
+      var e1 = check(); err(e1); if (e1) return;
+      var b = $("joinSend"); if (b.disabled) return;
+      b.disabled = true; tx(b, "b.sending");
       send({
         type: "participant",
         name: $("pName").value.trim(), age: $("pAge").value, school: $("pSchool").value.trim(),
         phone: phone($("pPhone").value), guardian: phone($("pGuardian").value),
-        method: method(), image: image, consent: true, website: $("pWebsite").value
+        method: "free", consent: true, website: $("pWebsite").value
       }).then(function (r) {
         if (r && r.ok) {
-          doneBox($("joinBox"), "d.joinTitle", r.code, ["d.join1", "d.join2"]);
+          doneBox($("joinBox"), "d.joinTitle", r.code, ["d.join1"], r.t);
         } else {
           b.disabled = false; tx(b, "b.send");
-          err(3, errKey(r));
+          err(errKey(r));
         }
       });
     });
@@ -331,7 +269,7 @@
       send({ type: "audience", name: name, phone: ph, age: $("aAge").value.replace(/\D/g, ""), website: $("aWebsite").value })
         .then(function (r) {
           if (r && r.ok) {
-            doneBox($("seatBox"), "d.seatTitle", r.code, ["d.seat1"]);
+            doneBox($("seatBox"), "d.seatTitle", r.code, ["d.seat1"], r.t);
           } else {
             b.disabled = false; tx(b, "b.seat");
             tx(el, errKey(r));

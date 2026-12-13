@@ -127,7 +127,9 @@ window.AURORA = {
     place:    { ar: "", en: "" },         // مكان المسابقة
     deadline: { ar: "الخميس \u206617/Dec\u2069", en: "Thu, 17 Dec" },
     closesAt: "2026-12-18T00:00:00+03:00",   // تسجيل المتسابقين يتسد تلقائياً بهالوقت (نهاية يوم الخميس 17)
-    fee:      { ar: "10,000 دينار عراقي", en: "10,000 IQD" },
+    fee:      "",   // المسابقة صارت مجانية
+    // الجهة المتعاونة: يطلع اسمها فوك عنوان المسابقة، وشعارها لما نضيفه (مثال: "assets/img/partners/nineveh-education.png")
+    partner:  { name: { ar: "مديرية تربية نينوى", en: "Nineveh Directorate of Education" }, logo: "" },
     rules: [
       { ar: "الأعمار من 12 إلى 18 سنة", en: "Ages 12 to 18" },
       { ar: "المشاركة متاحة للجنسين", en: "Open to both boys and girls" },
@@ -258,8 +260,8 @@ window.AURORA = {
       id: "topic",
       q: { ar: "شنو هي المسابقة؟", en: "What is the competition?" },
       a: {
-        ar: "مسابقة خطابة بالإنكليزي: كل متسابق يطلع ويلقي خطاب بالإنكليزي قدام الجمهور ولجنة التحكيم، ومدته 3 دقايق كحد أقصى.",
-        en: "An English public speaking competition: each speaker gives a speech in English in front of the audience and the judges, up to 3 minutes long."
+        ar: "مسابقة خطابة بالإنكليزي من أورورا بالتعاون مع مديرية تربية نينوى: كل متسابق يطلع ويلقي خطاب بالإنكليزي قدام الجمهور ولجنة التحكيم، ومدته 3 دقايق كحد أقصى.",
+        en: "An English public speaking competition by Aurora in partnership with the Nineveh Directorate of Education: each speaker gives a speech in English in front of the audience and the judges, up to 3 minutes long."
       },
       keywords: ["شنو المسابقة", "شنو هي المسابقة", "خطابة", "خطاب", "الخطابة", "موضوع", "عن شنو", "فكرة", "speech", "speaking", "public speaking", "topic", "about"]
     },
@@ -276,28 +278,19 @@ window.AURORA = {
       id: "register",
       q: { ar: "شلون أسجل بالمسابقة؟", en: "How do I register?" },
       a: {
-        ar: "التسجيل من صفحة المسابقة بالموقع. المتسابق يسجل بثلاث خطوات: يكتب معلوماته، ويدفع الرسوم، ويرفع صورة الوصل. والجمهور يحجز مقعده بخطوة وحدة.",
-        en: "Register on the competition page. Speakers sign up in three steps: details, payment, and a photo of the receipt. Audience members book a seat in one step."
+        ar: "التسجيل مجاني من صفحة المسابقة بالموقع: المتسابق يكتب معلوماته ويسجل، والجمهور يحجز مقعده. وكل واحد تطلعله تذكرة QR يدخل بيها.",
+        en: "Registration is free on the competition page: speakers fill in their details, and audience members book a seat. Everyone gets a QR ticket to get in."
       },
       keywords: ["اسجل", "أسجل", "تسجيل", "التسجيل", "سجل", "اشارك", "أشارك", "مشاركة", "اشترك", "register", "registration", "sign up", "signup", "join"]
     },
     {
       id: "free",
-      q: { ar: "شكد رسوم الاشتراك؟", en: "How much is the fee?" },
+      q: { ar: "المسابقة مجانية؟", en: "Is it free?" },
       a: {
-        ar: "رسوم المتسابق 10,000 دينار عراقي. أما الحضور كجمهور فمجاني.",
-        en: "The speaker fee is 10,000 IQD. Coming as audience is free."
+        ar: "إي، المسابقة مجانية بالكامل، للمتسابقين وللجمهور.",
+        en: "Yes, the competition is completely free, for speakers and audience alike."
       },
-      keywords: ["مجاني", "مجانية", "ببلاش", "فلوس", "رسوم", "الرسوم", "سعر", "شكد", "كم السعر", "اشتراك", "الاشتراك", "free", "fee", "fees", "cost", "price"]
-    },
-    {
-      id: "pay",
-      q: { ar: "شلون أدفع الرسوم؟", en: "How do I pay?" },
-      a: {
-        ar: "تكدر تحوّل بسوبر كي على الرقم اللي بصفحة المسابقة وتصوّر التحويل، أو تدفع نقداً بمكتبة كنانة – حي المهندسين وتصوّر الاستمارة. وبعدها ترفع الصورة وانت تسجل.",
-        en: "Transfer through SuperQi to the number on the competition page and screenshot it, or pay cash at Kinana Library, Al-Muhandisin, and photograph the form. Then upload the photo when you register."
-      },
-      keywords: ["ادفع", "أدفع", "دفع", "الدفع", "سوبر كي", "سوبركي", "كي كارد", "ماستر", "تحويل", "حوالة", "وصل", "الوصل", "نقدا", "نقداً", "كاش", "مكتبة", "كنانة", "pay", "payment", "superqi", "transfer", "receipt", "cash"]
+      keywords: ["مجاني", "مجانية", "ببلاش", "فلوس", "رسوم", "الرسوم", "سعر", "شكد", "كم السعر", "اشتراك", "الاشتراك", "ادفع", "أدفع", "دفع", "الدفع", "سوبر كي", "وصل", "free", "fee", "fees", "cost", "price", "pay", "payment"]
     },
     {
       id: "audience",

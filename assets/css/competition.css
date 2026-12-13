@@ -122,3 +122,8 @@
 .comp-page .bar-actions .lang { white-space: nowrap; }
 .nav-short { display: none; }
 @media (max-width: 400px) { .nav-full { display: none; } .nav-short { display: inline; } }
+
+/* partner line (e.g. Nineveh Directorate of Education) above the title */
+.c-partner { display: inline-flex; align-items: center; gap: 10px; margin: 0 auto 14px; padding: 6px 14px 6px 16px; border-radius: 999px; background: #241F33; border: 1px solid var(--line); color: var(--lavender); font-size: .95rem; font-weight: 600; }
+.c-partner[hidden] { display: none; }
+.c-partner img { height: 34px; width: auto; border-radius: 6px; background: #fff; padding: 2px; }

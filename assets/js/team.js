@@ -91,7 +91,7 @@
     var q = $("search").value.trim().toLowerCase();
     if (q) items = items.filter(function (x) { return (x.name + " " + x.code + " " + x.phone).toLowerCase().indexOf(q) >= 0; });
     $("listHint").textContent = tab === "participant"
-      ? "التذكرة تطلع بس للمتسابق اللي حالته «مؤكد». غيّر الحالة من الجدول بعد ما تتأكد من الوصل، وبعدين اضغط «تحديث»."
+      ? "المتسابقين الجدد يتأكدون تلقائياً. التذكرة تطلع بس للي حالته «مؤكد»، فإذا أحد حالته غير هيچ، غيّرها من الجدول واضغط «تحديث»."
       : "تذاكر الجمهور جاهزة كلها.";
     $("list").innerHTML = items.length ? items.map(function (x) {
       var wa = x.confirmed ? waLink(x) : "";
