@@ -94,7 +94,7 @@
     fetch(C.endpoint + "?t=" + token)
       .then(function (r) { return r.json(); })
       .then(function (r) {
-        if (r && r.ok) { data = r; state = "ok"; }
+        if (r && r.ok && r.type && r.name) { data = r; state = "ok"; }
         else state = r && r.error === "pending" ? "pending" : "invalid";
         render();
       })
