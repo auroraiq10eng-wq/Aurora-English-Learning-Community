@@ -653,3 +653,8 @@ html[dir="rtl"] .ask-fab { padding: 10px 14px 10px 18px; }
 /* winter Aurora mark already wears its own hat and lights */
 .theme-christmas .xmas-hat { display: none; }
 img.mark-xmas { height: auto; }
+/* winter written logo carries a hat above the mark, so give it a little more height */
+.brand img.logo-xmas { height: 40px; }
+@media (min-width: 960px) { .brand img.logo-xmas { height: 44px; } }
+@media (max-width: 380px) { .brand img.logo-xmas { height: 32px; } }
+.foot img.logo-xmas { height: auto; }

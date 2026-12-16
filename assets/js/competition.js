@@ -331,6 +331,12 @@
       var X = "assets/img/aurora-mark-xmas.webp";
       Array.prototype.forEach.call(document.querySelectorAll('source[srcset*="aurora-mark."]'), function (s) { s.srcset = X; });
       Array.prototype.forEach.call(document.querySelectorAll('img[src*="aurora-mark."]'), function (i) { i.src = X; i.classList.add("mark-xmas"); i.removeAttribute("height"); });
+      /* the written logo (top bar, footer), the small icons and the browser tab icon */
+      var W = "assets/img/aurora-logo-xmas.webp";
+      Array.prototype.forEach.call(document.querySelectorAll('source[srcset*="aurora-logo."]'), function (s) { s.srcset = W; });
+      Array.prototype.forEach.call(document.querySelectorAll('img[src*="aurora-logo."]'), function (i) { i.src = W; i.classList.add("logo-xmas"); i.removeAttribute("height"); });
+      Array.prototype.forEach.call(document.querySelectorAll('img[src*="favicon-32."]'), function (i) { i.src = "assets/img/favicon-xmas-32.png"; });
+      Array.prototype.forEach.call(document.querySelectorAll('link[rel~="icon"]:not([sizes="any"]), link[rel="apple-touch-icon"]'), function (l) { l.href = "assets/img/favicon-xmas-192.png"; });
     })();
 
     /* string of lights under the top bar */
