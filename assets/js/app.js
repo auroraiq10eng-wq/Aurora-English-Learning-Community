@@ -254,14 +254,15 @@
   function cdParts(ms) {
     var s = Math.max(0, Math.floor(ms / 1000));
     function p(n) { return (n < 10 ? "0" : "") + n; }
-    return { d: p(Math.floor(s / 86400)), h: p(Math.floor((s % 86400) / 3600)), m: p(Math.floor((s % 3600) / 60)), s: p(s % 60) };
+    /* hours are the biggest unit (no days): 150 hours stays "150" */
+    return { h: p(Math.floor(s / 3600)), m: p(Math.floor((s % 3600) / 60)), s: p(s % 60) };
   }
   function countdownHtml() {
     var st = startTime();
     if (st === null || started() || (!sessionOpen() && !inMaint())) return "";
     var c = cdParts(st - Date.now());
     var unit = function (k) { return '<div class="cd-unit"><strong id="cd_' + k + '">' + c[k] + "</strong><span>" + t("cd." + k) + "</span></div>"; };
-    return '<div class="countdown" role="timer"><p class="cd-label">' + t("s.countdown") + '</p><div class="cd-units">' + unit("d") + unit("h") + unit("m") + unit("s") + "</div></div>";
+    return '<div class="countdown" role="timer"><p class="cd-label">' + t("s.countdown") + '</p><div class="cd-units">' + unit("h") + unit("m") + unit("s") + "</div></div>";
   }
   function sessionHasDetails() { return !!(S.date || (L(S.title) && S.status !== "soon")); } /* a "soon" teaser with no date shows as a teaser */
 
@@ -708,7 +709,7 @@
     if (!wasStarted && Date.now() >= st) { wasStarted = true; renderSession(); renderHero(); return; }
     if ($("cd_s")) {
       var c = cdParts(st - Date.now());
-      ["d", "h", "m", "s"].forEach(function (k) { var el = $("cd_" + k); if (el && el.textContent !== c[k]) el.textContent = c[k]; });
+      ["h", "m", "s"].forEach(function (k) { var el = $("cd_" + k); if (el && el.textContent !== c[k]) el.textContent = c[k]; });
     }
   }, 1000);
 

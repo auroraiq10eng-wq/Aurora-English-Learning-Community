@@ -155,7 +155,8 @@
     var facts = (C.stages && C.stages.length)
       ? C.stages.map(function (st) { return [L(st.name), L(st.when)]; })
       : [[t("fact.date"), [L(C.date), L(C.time)].filter(Boolean).join(" · ")]];
-    facts.push([t("fact.place"), L(C.place), C.placeMap], [t("fact.deadline"), L(C.deadline)]);
+    facts.push([t("fact.place"), L(C.place), C.placeMap]);
+    if (L(C.deadline)) facts.push([t("fact.deadline"), L(C.deadline)]);
     $("cFacts").innerHTML = facts.map(function (f) {
       var val = esc(f[1] || t("soon"));
       if (f[2] && f[1]) val = '<a class="c-map" href="' + esc(f[2]) + '" target="_blank" rel="noopener">' + val + ' <span aria-hidden="true">↗</span></a>';

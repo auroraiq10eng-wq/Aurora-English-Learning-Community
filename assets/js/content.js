@@ -25,7 +25,7 @@ window.AURORA = {
     date: "",
     time: "",
     // وقت بدء الجلسة بتوقيت بغداد: يظهر عداد تنازلي، وعند الوصول يُغلق التسجيل تلقائياً
-    startsAt: "",
+    startsAt: "2026-12-25T10:00:00+03:00",
     location:    { ar: "", en: "" },
     description: { ar: "", en: "" },
     // رسالة قصيرة تظهر في بطاقة الجلسة
@@ -135,8 +135,8 @@ window.AURORA = {
                 en: "The top five are honoured, and first place wins a special prize we'll announce soon." },
     // صفحة تسجيل المدارس (schools.html): الأستاذ يسجل نفسه ويا طلابه
     schools:  { open: true, maxStudents: 5 },
-    deadline: { ar: "الخميس \u206617/Dec\u2069", en: "Thu, 17 Dec" },
-    closesAt: "2026-12-18T00:00:00+03:00",   // تسجيل المتسابقين يتسد تلقائياً بهالوقت (نهاية يوم الخميس 17)
+    deadline: "",   // مخفي
+    closesAt: "",   // ما اكو إغلاق تلقائي للتسجيل
     fee:      "",   // المسابقة صارت مجانية
     // الجهة المتعاونة: يطلع اسمها فوك عنوان المسابقة، وشعارها لما نضيفه (مثال: "assets/img/partners/nineveh-education.webp?v=2")
     partner:  { name: { ar: "مديرية تربية نينوى", en: "Nineveh Directorate of Education" }, logo: "assets/img/partners/school-activity.webp?v=1" },
@@ -261,8 +261,8 @@ window.AURORA = {
       id: "when",
       q: { ar: "إمتى المسابقة؟", en: "When is the competition?" },
       a: {
-        ar: "المسابقة على مرحلتين: نصف النهائي والنهائي، بيومين مختلفين راح نعلن عنهم قريباً. وآخر يوم لتسجيل المتسابقين الخميس \u206617/Dec\u2069.",
-        en: "The competition has two stages, a semi-final and a final, on two different days we'll announce soon. Speaker registration closes on Thursday 17 December."
+        ar: "المسابقة على مرحلتين: نصف النهائي والنهائي، بيومين مختلفين راح نعلن عنهم قريباً.",
+        en: "The competition has two stages, a semi-final and a final, on two different days we'll announce soon."
       },
       keywords: ["امتى", "إمتى", "متى", "موعد", "وقت", "تاريخ", "يوم", "الجاية", "القادمة", "الجايه", "مسابقة", "مسابقه", "المسابقة", "فعالية", "مرحلة", "مراحل", "نصف النهائي", "النهائي", "when", "date", "time", "competition", "schedule", "final", "semi"]
     },
