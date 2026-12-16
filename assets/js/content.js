@@ -120,7 +120,7 @@ window.AURORA = {
     audienceOpen: true,
     // كل نص مكتوب بلغتين: ar = العربية   en = English
     name:     { ar: "مسابقة أورورا للخطابة بالإنكليزي", en: "Aurora English Public Speaking Competition" },
-    intro:    { ar: "اطلع على المسرح، واحچي بالإنكليزي قدام الجمهور، وخلّي صوتك يوصل. سجّل كمتسابق، أو احجز مقعدك وتعال شجّع.",
+    intro:    { ar: "اطلع على المسرح، واحجي إنجليزي كدام العالم كلهم، وخلّي صوتك يوصل. سجّل كمتسابق، أو احجز مقعدك وتعال شجّع.",
                 en: "Step onto the stage, speak English in front of an audience, and let your voice be heard. Sign up as a speaker, or book a seat and come cheer." },
     date:     "",   // المسابقة صارت على مرحلتين، مواعيدها بـ stages تحت
     time:     "",
@@ -129,7 +129,7 @@ window.AURORA = {
       { name: { ar: "نصف النهائي", en: "Semi-final" }, when: "" },
       { name: { ar: "النهائي", en: "Final" }, when: "" }
     ],
-    place:    { ar: "مسرح مديرية تربية نينوى", en: "Nineveh Directorate of Education Theatre" },
+    place:    { ar: "قاعة النشاط المدرسي – مديرية تربية نينوى", en: "School Activity Hall – Nineveh Directorate of Education" },
     placeMap: "https://maps.app.goo.gl/Dpc1YeebSaUgXu4o6",   // رابط Google Maps للمسرح
     prizes:   { ar: "تكريم للمراكز الخمسة الأولى، والمركز الأول إله جائزة خاصة نعلن عنها قريباً.",
                 en: "The top five are honoured, and first place wins a special prize we'll announce soon." },
@@ -139,7 +139,7 @@ window.AURORA = {
     closesAt: "2026-12-18T00:00:00+03:00",   // تسجيل المتسابقين يتسد تلقائياً بهالوقت (نهاية يوم الخميس 17)
     fee:      "",   // المسابقة صارت مجانية
     // الجهة المتعاونة: يطلع اسمها فوك عنوان المسابقة، وشعارها لما نضيفه (مثال: "assets/img/partners/nineveh-education.webp?v=2")
-    partner:  { name: { ar: "مديرية تربية نينوى", en: "Nineveh Directorate of Education" }, logo: "assets/img/partners/nineveh-education.webp?v=2" },
+    partner:  { name: { ar: "مديرية تربية نينوى", en: "Nineveh Directorate of Education" }, logo: "assets/img/partners/school-activity.webp?v=1" },
     rules: [
       { ar: "الأعمار من 12 إلى 18 سنة", en: "Ages 12 to 18" },
       { ar: "المشاركة متاحة للجنسين", en: "Open to both boys and girls" },
@@ -342,8 +342,8 @@ window.AURORA = {
       id: "where",
       q: { ar: "وين مكان المسابقة؟", en: "Where is the competition?" },
       a: {
-        ar: "المسابقة بمسرح مديرية تربية نينوى.",
-        en: "The competition is at the Nineveh Directorate of Education Theatre."
+        ar: "المسابقة بقاعة النشاط المدرسي بمديرية تربية نينوى.",
+        en: "The competition is at the School Activity Hall, Nineveh Directorate of Education."
       },
       keywords: ["وين", "أين", "اين", "مكان", "المكان", "عنوان", "القاعة", "مسرح", "المسرح", "الموصل", "where", "location", "venue", "place", "mosul", "theatre"]
     },

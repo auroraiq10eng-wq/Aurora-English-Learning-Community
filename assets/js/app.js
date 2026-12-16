@@ -294,7 +294,9 @@
       ? '<img src="' + esc(S.poster) + '" alt="' + esc(L(S.title)) + '" loading="lazy">'
       : (function () {
           var pt = (D.competition && D.competition.partner) || {};
-          var mark = '<img class="placeholder" src="assets/img/aurora-mark.png" alt="" width="120" height="120">';
+          var xm = document.documentElement.classList.contains("theme-christmas");
+          var mark = xm ? '<img class="placeholder mark-xmas" src="assets/img/aurora-mark-xmas.webp" alt="" width="120">'
+                        : '<img class="placeholder" src="assets/img/aurora-mark.png" alt="" width="120" height="120">';
           if (!pt.logo || !safeUrl(pt.logo)) return mark;
           /* Aurora × partner (e.g. Nineveh Directorate of Education) */
           return '<div class="duo-wrap"><div class="duo">' + mark + '<span class="duo-x" aria-hidden="true">×</span>' +
@@ -719,6 +721,12 @@
     var theme = q ? (q === "none" ? "" : q) : ((D.season && D.season.theme) || "");
     if (theme !== "christmas") return;
     document.documentElement.classList.add("theme-christmas");
+    /* winter Aurora mark (with its own hat and lights) instead of the usual one */
+    (function () {
+      var X = "assets/img/aurora-mark-xmas.webp";
+      Array.prototype.forEach.call(document.querySelectorAll('source[srcset*="aurora-mark."]'), function (s) { s.srcset = X; });
+      Array.prototype.forEach.call(document.querySelectorAll('img[src*="aurora-mark."]'), function (i) { i.src = X; i.classList.add("mark-xmas"); i.removeAttribute("height"); });
+    })();
 
     /* string of lights under the top bar */
     var lights = document.querySelector(".xmas-lights");

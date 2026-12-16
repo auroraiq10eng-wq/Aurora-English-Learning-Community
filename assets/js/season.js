@@ -7,6 +7,12 @@
     var theme = q ? (q === "none" ? "" : q) : ((A.season && A.season.theme) || "");
     if (theme !== "christmas") return;
     document.documentElement.classList.add("theme-christmas");
+    /* winter Aurora mark (with its own hat and lights) instead of the usual one */
+    (function () {
+      var X = "assets/img/aurora-mark-xmas.webp";
+      Array.prototype.forEach.call(document.querySelectorAll('source[srcset*="aurora-mark."]'), function (s) { s.srcset = X; });
+      Array.prototype.forEach.call(document.querySelectorAll('img[src*="aurora-mark."]'), function (i) { i.src = X; i.classList.add("mark-xmas"); i.removeAttribute("height"); });
+    })();
 
     /* string of lights under the top bar */
     var lights = document.querySelector(".xmas-lights");
