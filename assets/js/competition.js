@@ -112,6 +112,7 @@
     "e.notImage":  { ar: "اختار صورة، مو ملف ثاني.", en: "Choose a photo, not another kind of file." },
     "e.badImage":  { ar: "ما گدرنا نفتح الصورة. جرب سكرين شوت أو صورة ثانية.", en: "We couldn't open that photo. Try a screenshot or another photo." },
     "e.name":      { ar: "اكتب اسمك.", en: "Write your name." },
+    "e.ageNum":    { ar: "اكتب عمرك بالأرقام، مثل 17.", en: "Write your age in numbers, e.g. 17." },
     "e.okGuardian": { ar: "أشّر إن ولي أمرك موافق على مشاركتك.", en: "Tick the box to confirm your parent or guardian agrees." },
     "e.okRules":   { ar: "أشّر إنك قريت الشروط.", en: "Tick the box to confirm you've read the rules." },
     "e.duplicate": { ar: "هذا الرقم مسجّل قبل. إذا تريد تعدّل شي، راسلنا على الواتساب.", en: "This number is already registered. If you want to change something, message us on WhatsApp." },
@@ -305,11 +306,13 @@
     sf.addEventListener("submit", function (e) {
       e.preventDefault();
       var name = $("aName").value.trim(), ph = phone($("aPhone").value), el = $("seatErr");
-      if (!name) { tx(el, "e.name"); return; }
+      if (name.split(/\s+/).length < 3) { tx(el, "e.name3"); return; }
+      var age = String($("aAge").value).replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); }).replace(/\D/g, "");
+      if (!age || +age < 6 || +age > 99) { tx(el, "e.ageNum"); return; }
       if (!ph) { tx(el, "e.phone"); return; }
       tx(el, "");
       var b = $("seatSend"); b.disabled = true; tx(b, "b.booking");
-      send({ type: "audience", name: name, phone: ph, age: $("aAge").value.replace(/\D/g, ""), website: $("aWebsite").value })
+      send({ type: "audience", name: name, phone: ph, age: age, website: $("aWebsite").value })
         .then(function (r) {
           if (r && r.ok) {
             doneBox($("seatBox"), "d.seatTitle", r.code, ["d.seat1"], r.t);

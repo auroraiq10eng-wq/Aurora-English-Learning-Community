@@ -211,7 +211,7 @@
           <form id="seatForm" novalidate>
             <p class="c-muted" data-t="seat.note">الحضور مجاني، بس نحتاج نعرف العدد. كل شخص يحجز لنفسه.</p>
             <div class="c-field">
-              <label for="aName" data-t="f.name">الاسم</label>
+              <label for="aName" data-t="f.fullName">الاسم الثلاثي</label>
               <input id="aName" type="text" autocomplete="name" maxlength="80" required>
             </div>
             <div class="c-row">
@@ -220,8 +220,8 @@
                 <input id="aPhone" type="tel" inputmode="tel" dir="ltr" placeholder="07xx xxx xxxx" autocomplete="tel" required>
               </div>
               <div class="c-field">
-                <label for="aAge"><span data-t="f.age">العمر</span> <small data-t="f.optional">(اختياري)</small></label>
-                <input id="aAge" type="text" inputmode="numeric" maxlength="3" dir="ltr">
+                <label for="aAge" data-t="f.age">العمر</label>
+                <input id="aAge" type="text" inputmode="numeric" maxlength="2" dir="ltr" required>
               </div>
             </div>
             <div class="c-hp" aria-hidden="true"><label>Website <input type="text" id="aWebsite" tabindex="-1" autocomplete="off"></label></div>
@@ -244,6 +244,6 @@
   </footer>
 
   <script src="assets/js/content.js?v=20261216-3"></script>
-  <script src="assets/js/competition.js?v=20261216-3"></script>
+  <script src="assets/js/competition.js?v=20261218-1"></script>
 </body>
 </html>
