@@ -19,7 +19,7 @@ window.AURORA = {
      poster:  مسار صورة البوستر    مثال: "assets/img/sessions/session-2.jpg"
      --------------------------------------------------------------- */
   nextSession: {
-    status: "full",   // "opening" = التسجيل ينفتح بعد شوية · "maintenance" = صيانة · "open" = مفتوح
+    status: "open",   // "opening" = التسجيل ينفتح بعد شوية · "maintenance" = صيانة · "open" = مفتوح
     title:       { ar: "مسابقة أورورا للخطابة بالإنكليزي", en: "Aurora English Public Speaking Competition" },
     topic:       { ar: "", en: "" },
     date: "",
@@ -29,8 +29,7 @@ window.AURORA = {
     location:    { ar: "", en: "" },
     description: { ar: "", en: "" },
     // رسالة قصيرة تظهر في بطاقة الجلسة
-    // لما يكون التسجيل مفتوح: { ar: "شمنتظر؟ أخذ فرصتك وتألّق كدام العالم!", en: "What are you waiting for? Take your chance and shine in front of the world!" }
-    announcement: { ar: "", en: "" },
+    announcement: { ar: "شمنتظر؟ أخذ فرصتك وتألّق كدام العالم!", en: "What are you waiting for? Take your chance and shine in front of the world!" },
     registrationLink: "./competition.html",
     poster: ""
   },

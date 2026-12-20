@@ -88,7 +88,7 @@
     "s.soonText": { ar: "ننزّل الموعد والموضوع ورابط التسجيل على إنستغرام أول شي، تابعونا حتى ما يفوتكم الإعلان.", en: "We announce the date, topic, and registration link on Instagram first. Follow us so you don't miss it." },
     "s.closedText": { ar: "التسجيل لهذه الجلسة مغلق. تابعنا على إنستغرام لتعرف موعد الجلسة التي بعدها.", en: "Registration for this session is closed. Follow us on Instagram to hear about the next one." },
     "s.follow": { ar: "تابعونا على إنستغرام", en: "Follow Aurora on Instagram" },
-    "s.fullText": { ar: "تم اكتمال العدد! ننتظركم بمسابقات أخرى 💜", en: "We're fully booked! We look forward to seeing you at our next competitions 💜" },
+    "s.fullText": { ar: "تم اكتمال العدد! ننتظركم بمسابقات أخرى أو فعاليات قادمة 💜", en: "We're fully booked! We look forward to seeing you at our next competitions or upcoming events 💜" },
     "s.openTitle": { ar: "التسجيل مفتوح للجلسة الجاية", en: "Registration is open for our next session" },
     "s.openText": { ar: "سجّل مكانك الآن. تجد موعد الجلسة ومكانها ورسومها داخل نموذج التسجيل، وننشر كل التفاصيل على إنستغرام.", en: "Save your spot now. The session date, venue, and fee are in the registration form, and we post every detail on Instagram." },
     "form.title": { ar: "التسجيل في جلسة أورورا", en: "Register for an Aurora session" },
@@ -489,6 +489,8 @@
       case "register":
         if (started()) { text = t("ask.regClosed"); acts = btn(links.instagram, t("s.follow"), "btn-ghost"); break; }
         if (inMaint()) { text = t(S.status === "opening" ? "ask.opening" : "ask.maint"); acts = btn(links.instagram, t("s.follow"), "btn-ghost"); break; }
+        var CP = D.competition || {};
+        if (CP.closedAs === "full" && CP.participantsOpen === false && CP.audienceOpen === false) { text = t("s.fullText"); acts = btn(detailsHref(), t("ask.see"), "btn-ghost"); break; }
         if (sessionOpen()) { extra = t("ask.regOpen"); acts = regBtn(t("s.register"), "btn-green"); }
         else if (S.status === "full") { text = t("s.fullText"); acts = btn(links.instagram, t("s.follow"), "btn-ghost"); }
         else acts = btn(links.instagram, t("s.follow"), "btn-ghost");
