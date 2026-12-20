@@ -116,8 +116,8 @@ window.AURORA = {
      ---------------------------------------------------------- */
   competition: {
     endpoint: "https://script.google.com/macros/s/AKfycbwkB_y0DxTat-KJ8ZBpnZvJ4S9Za59eruWFtW3ULrPurwMq8QhS4-OMc96kCkDPwg8E/exec",
-    participantsOpen: false,   // اكتمل العدد
-    audienceOpen: false,       // اكتمل العدد
+    participantsOpen: true,    // false = يتسد (ويا closedAs: "full" تطلع "تم اكتمال العدد")
+    audienceOpen: true,
     closedAs: "full",          // "full" = تم اكتمال العدد · "closed" = التسجيل مسدود
     // كل نص مكتوب بلغتين: ar = العربية   en = English
     name:     { ar: "مسابقة أورورا للخطابة بالإنكليزي", en: "Aurora English Public Speaking Competition" },
