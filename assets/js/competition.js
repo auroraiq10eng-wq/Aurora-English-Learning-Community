@@ -116,7 +116,7 @@
     "e.okGuardian": { ar: "أشّر إن ولي أمرك موافق على مشاركتك.", en: "Tick the box to confirm your parent or guardian agrees." },
     "e.okRules":   { ar: "أشّر إنك قريت الشروط.", en: "Tick the box to confirm you've read the rules." },
     "e.duplicate": { ar: "هذا الرقم مسجّل قبل. إذا تريد تعدّل شي، راسلنا على الواتساب.", en: "This number is already registered. If you want to change something, message us on WhatsApp." },
-    "e.full":      { ar: "اكتمل العدد، شكراً لاهتمامك! تابعنا على الإنستا للفعاليات الجاية.", en: "We're fully booked, thanks for your interest! Follow us on Instagram for upcoming events." },
+    "e.full":      { ar: "تم اكتمال العدد! ننتظركم بمسابقات أخرى 💜", en: "We're fully booked! We look forward to seeing you at our next competitions 💜" },
     "e.closed":    { ar: "التسجيل مسدود هسه.", en: "Registration is closed right now." },
     "e.invalid":   { ar: "اكو معلومة ناقصة أو غلط، تأكد منها وجرب مرة ثانية.", en: "Something is missing or wrong. Check your details and try again." },
     "e.no_image":  { ar: "لازم ترفع صورة الوصل.", en: "You need to upload a photo of the receipt." },
@@ -125,7 +125,7 @@
     "x.joinClosed": { ar: "تسجيل المتسابقين مسدود هسه.", en: "Speaker registration is closed right now." },
     "x.joinEnded": { ar: "انتهى تسجيل المتسابقين. نشوفكم بالمسابقة!", en: "Speaker registration has ended. See you at the competition!" },
     "x.seatClosed": { ar: "حجز مقاعد الجمهور مسدود هسه.", en: "Audience booking is closed right now." },
-    "x.seatFull":  { ar: "اكتملت مقاعد الجمهور، شكراً لاهتمامك!", en: "All audience seats are taken, thanks for your interest!" },
+    "x.seatFull":  { ar: "تم اكتمال العدد! ننتظركم بمسابقات أخرى 💜", en: "We're fully booked! We look forward to seeing you at our next competitions 💜" },
     "d.code":      { ar: "رقم طلبك:", en: "Your request number:" },
     "d.keep":      { ar: "صوّر هالشاشة واحتفظ برقم طلبك.", en: "Take a screenshot of this screen and keep your request number." },
     "d.joinTitle": { ar: "تم تسجيلك بالمسابقة!", en: "You're registered for the competition!" },
@@ -243,11 +243,13 @@
     if (s.p === "closed") { closedBox($("joinBox"), "x.joinClosed"); $("pickJoin").classList.add("is-off"); tx(pickSub, "pick.closed"); }
     if (s.p === "full") { closedBox($("joinBox"), "e.full"); $("pickJoin").classList.add("is-off"); tx(pickSub, "pick.full"); }
     if (s.a === "closed") { closedBox($("seatBox"), "x.seatClosed"); $("pickSeat").classList.add("is-off"); }
-    if (s.a === "full") { closedBox($("seatBox"), "x.seatFull"); $("pickSeat").classList.add("is-off"); }
+    if (s.a === "full") { closedBox($("seatBox"), "x.seatFull"); $("pickSeat").classList.add("is-off"); tx(qs("#pickSeat .c-pick-s"), "pick.full"); }
   }
   var ended = C.closesAt && Date.now() >= Date.parse(C.closesAt);
   if (ended) { closedBox($("joinBox"), "x.joinEnded"); $("pickJoin").classList.add("is-off"); tx(pickSub, "pick.ended"); }
-  applyStatus({ p: C.participantsOpen === false ? "closed" : "", a: C.audienceOpen === false ? "closed" : "" });
+  /* closed by the team: "full" shows "fully booked, see you at the next competitions" */
+  function off(v) { return v === false ? (C.closedAs === "full" ? "full" : "closed") : ""; }
+  applyStatus({ p: off(C.participantsOpen), a: off(C.audienceOpen) });
   if (!DEMO) {
     fetch(C.endpoint).then(function (r) { return r.json(); }).then(function (s) {
       if (!s || !s.ok || ended) return;

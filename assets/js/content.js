@@ -19,7 +19,7 @@ window.AURORA = {
      poster:  مسار صورة البوستر    مثال: "assets/img/sessions/session-2.jpg"
      --------------------------------------------------------------- */
   nextSession: {
-    status: "open",   // "opening" = التسجيل ينفتح بعد شوية · "maintenance" = صيانة · "open" = مفتوح
+    status: "full",   // "opening" = التسجيل ينفتح بعد شوية · "maintenance" = صيانة · "open" = مفتوح
     title:       { ar: "مسابقة أورورا للخطابة بالإنكليزي", en: "Aurora English Public Speaking Competition" },
     topic:       { ar: "", en: "" },
     date: "",
@@ -29,7 +29,8 @@ window.AURORA = {
     location:    { ar: "", en: "" },
     description: { ar: "", en: "" },
     // رسالة قصيرة تظهر في بطاقة الجلسة
-    announcement: { ar: "شمنتظر؟ أخذ فرصتك وتألّق كدام العالم!", en: "What are you waiting for? Take your chance and shine in front of the world!" },
+    // لما يكون التسجيل مفتوح: { ar: "شمنتظر؟ أخذ فرصتك وتألّق كدام العالم!", en: "What are you waiting for? Take your chance and shine in front of the world!" }
+    announcement: { ar: "", en: "" },
     registrationLink: "./competition.html",
     poster: ""
   },
@@ -116,8 +117,9 @@ window.AURORA = {
      ---------------------------------------------------------- */
   competition: {
     endpoint: "https://script.google.com/macros/s/AKfycbwkB_y0DxTat-KJ8ZBpnZvJ4S9Za59eruWFtW3ULrPurwMq8QhS4-OMc96kCkDPwg8E/exec",
-    participantsOpen: true,
-    audienceOpen: true,
+    participantsOpen: false,   // اكتمل العدد
+    audienceOpen: false,       // اكتمل العدد
+    closedAs: "full",          // "full" = تم اكتمال العدد · "closed" = التسجيل مسدود
     // كل نص مكتوب بلغتين: ar = العربية   en = English
     name:     { ar: "مسابقة أورورا للخطابة بالإنكليزي", en: "Aurora English Public Speaking Competition" },
     intro:    { ar: "اطلع على المسرح، واحجي إنجليزي كدام العالم كلهم، وخلّي صوتك يوصل. سجّل كمتسابق، أو احجز مقعدك وتعال شجّع.",
