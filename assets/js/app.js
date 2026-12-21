@@ -41,7 +41,7 @@
     "fb.wait": { ar: "انتظر قليلاً قبل إرسال ملاحظة ثانية.", en: "Please wait a moment before sending another." },
 
     "hero.name": { ar: "مجتمع أورورا لتعلّم اللغة الإنكليزية", en: "Aurora English Learning Community" },
-    "hero.register": { ar: "سجّل بالمسابقة", en: "Join the competition" },
+    "hero.register": { ar: "مسابقة الخطابة", en: "Speech competition" },
     "hero.next": { ar: "المسابقة", en: "The competition" },
     "hero.ask": { ar: "اسأل أورورا", en: "Ask Aurora" },
 
@@ -260,7 +260,7 @@
   }
   function countdownHtml() {
     var st = startTime();
-    if (st === null || started() || (!sessionOpen() && !inMaint())) return "";
+    if (st === null || started() || (!sessionOpen() && !inMaint() && S.status !== "closed")) return "";
     var c = cdParts(st - Date.now());
     var unit = function (k) { return '<div class="cd-unit"><strong id="cd_' + k + '">' + c[k] + "</strong><span>" + t("cd." + k) + "</span></div>"; };
     return '<div class="countdown" role="timer"><p class="cd-label">' + t("s.countdown") + '</p><div class="cd-units">' + unit("h") + unit("m") + unit("s") + "</div></div>";
@@ -283,7 +283,7 @@
 
   /* ---------- Render: hero buttons ---------- */
   function renderHero() {
-    var first = sessionOpen()
+    var first = (sessionOpen() || S.status === "closed")
       ? btn("#sessions", t("hero.register"), "btn-primary") /* scroll to the session card, not the form */
       : inMaint() ? maintBtn() : btn("#sessions", t("hero.next"), "btn-primary");
     $("heroActions").innerHTML = first + btn("#ask", t("hero.ask"), "btn-ghost");
@@ -333,6 +333,7 @@
       var action = "";
       if (sessionOpen()) action = regBtn(t("s.register"), "btn-green");
       else if (inMaint()) action = '<p class="session-note">' + t("s." + pk() + "Text") + "</p>" + '<div class="session-acts">' + maintBtn() + btn(links.instagram, t("s.follow"), "btn-ghost") + "</div>";
+      else if (status === "closed" && detailsHref() !== "#sessions") action = btn(detailsHref(), t("ask.see"), "btn-primary"); /* closed, but the event page is still there */
       else if (status === "full" || status === "closed") action = '<p class="session-note">' + t(status === "full" ? "s.fullText" : "s.closedText") + "</p>" + btn(links.instagram, t("s.follow"), "btn-ghost");
       else action = btn(links.instagram, t("s.follow"), "btn-ghost");
       body =

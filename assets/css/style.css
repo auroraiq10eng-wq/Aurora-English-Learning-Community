@@ -658,3 +658,5 @@ img.mark-xmas { height: auto; }
 @media (min-width: 960px) { .brand img.logo-xmas { height: 44px; } }
 @media (max-width: 380px) { .brand img.logo-xmas { height: 32px; } }
 .foot img.logo-xmas { height: auto; }
+/* registration closed: red */
+.status[data-s="closed"] { background: rgba(255,142,142,.14); color: #FF8E8E; }
