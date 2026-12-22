@@ -22,7 +22,11 @@
       var c = rs[0], j = rs[1];
       if (c && c.ok) { db.participants = c.participants || []; db.audience = c.audience || []; db.schools = c.schools || []; }
       if (j && j.ok) { db.session = j.people || []; sessName = j.session || ""; sessErr = ""; }
-      else sessErr = !LIVE_S ? "صفحة الجلسات بعدها مو مربوطة بالشيت مالها." : j && j.error === "key" ? "رمز التيم بكود الجلسات مو نفس رمز المسابقة. خلّيه نفسه." : "ما گدرنا نجيب أسماء الجلسة. اضغط «تحديث».";
+      else sessErr = !LIVE_S ? "صفحة الجلسات بعدها مو مربوطة بالشيت مالها."
+        : j && j.error === "key" ? "رمز التيم بكود الجلسات مو نفس رمز المسابقة. خلّيه نفسه."
+        : j && j.error === "locked" ? "كود الجلسات قفل الدخول 10 دقايق بسبب محاولات غلط كثيرة. انطر 10 دقايق بدون ما تحاول، وبعدين اطلع وادخل."
+        : j && j.error === "server" ? "صار خطأ بكود الجلسات: " + (j.detail || "") 
+        : "ما گدرنا نوصل لكود الجلسات. تأكد بالنشر إن Who has access = Anyone. (" + ((j && j.error) || "net") + ")";
       return (c && c.ok) || (j && j.ok) ? { ok: true } : (c || j || { ok: false, error: "net" });
     });
   }
