@@ -1,5 +1,5 @@
 /**
- * أورورا – نظام تسجيل الجلسات (النسخة 1.0)
+ * أورورا – نظام تسجيل الجلسات (النسخة 1.1: + حساب الإنستا)
  * شيت منفصل عن المسابقة: يستلم تسجيلات الجلسة من الموقع، ويطلع تذاكر QR،
  * ويسجل الدخول يوم الجلسة من صفحة التيم.
  *
@@ -14,8 +14,8 @@ var SETTINGS = {
   staffKey: ""                // اكتب هنا نفس الرمز السري مال التيم اللي بكود المسابقة
 };
 
-var HEAD = ["رقم الطلب", "وقت التسجيل", "الاسم", "العمر", "رقم الواتساب", "الحالة", "رمز التذكرة", "وقت الدخول"];
-var M = { code: 0, name: 2, age: 3, phone: 4, status: 5, token: 6, inAt: 7 };
+var HEAD = ["رقم الطلب", "وقت التسجيل", "الاسم", "العمر", "رقم الواتساب", "الحالة", "رمز التذكرة", "وقت الدخول", "حساب الإنستا"];
+var M = { code: 0, name: 2, age: 3, phone: 4, status: 5, token: 6, inAt: 7, insta: 8 };
 var CONFIRMED = "مؤكد";
 
 function setup() { sheet_(); }
@@ -28,6 +28,9 @@ function sheet_() {
     sh.getRange(1, 1, 1, HEAD.length).setFontWeight("bold").setBackground("#30283F").setFontColor("#F5F1FF");
     sh.setFrozenRows(1);
     sh.setRightToLeft(true);
+  }
+  if (!sh.getRange(1, HEAD.length).getValue()) {   /* صفحة قديمة بدون عمود الإنستا */
+    sh.getRange(1, HEAD.length).setValue(HEAD[HEAD.length - 1]).setFontWeight("bold").setBackground("#30283F").setFontColor("#F5F1FF");
   }
   return sh;
 }
@@ -59,11 +62,11 @@ function register_(d) {
   if (!SETTINGS.open) return { ok: false, error: "closed" };
   var sh = sheet_();
   if (SETTINGS.max > 0 && sh.getLastRow() - 1 >= SETTINGS.max) return { ok: false, error: "full" };
-  var name = clean_(d.name, 80), phone = digits_(d.phone), age = parseInt(digits_(d.age), 10);
-  if (!name || name.split(" ").length < 3 || phone.length < 10 || !(age >= 6 && age <= 99)) return { ok: false, error: "invalid" };
+  var name = clean_(d.name, 80), phone = digits_(d.phone), age = parseInt(digits_(d.age), 10), insta = ig_(d.insta);
+  if (!name || name.split(" ").length < 3 || phone.length < 10 || !(age >= 6 && age <= 99) || !insta) return { ok: false, error: "invalid" };
   if (exists_(sh, phone)) return { ok: false, error: "duplicate" };
   var code = next_(sh), tok = token_();
-  sh.appendRow([code, new Date(), name, age, "'" + phone, CONFIRMED, tok, ""]);
+  sh.appendRow([code, new Date(), name, age, "'" + phone, CONFIRMED, tok, "", "@" + insta]);
   return { ok: true, code: code, t: tok };
 }
 
@@ -92,7 +95,7 @@ function list_() {
   return { ok: true, session: SETTINGS.sessionName, people: v.map(function (r) {
     var st = String(r[M.status]).trim();
     return { type: "session", code: String(r[M.code]), name: String(r[M.name]), phone: digits_(r[M.phone]), age: String(r[M.age]),
-             status: st, confirmed: st === CONFIRMED, token: String(r[M.token]), inAt: time_(r[M.inAt]) };
+             status: st, confirmed: st === CONFIRMED, token: String(r[M.token]), inAt: time_(r[M.inAt]), insta: ig_(r[M.insta]) };
   }) };
 }
 
@@ -134,6 +137,11 @@ function next_(sh) {
     if (m) max = Math.max(max, parseInt(m[1], 10));
   });
   return "J-" + ("000" + (max + 1)).slice(-4);
+}
+/* يوزر الإنستا: نقبل @user أو رابط الحساب، ونحفظ اليوزر بس */
+function ig_(v) {
+  var s = String(v == null ? "" : v).trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, "").replace(/[\/?#].*$/, "").replace(/^@+/, "");
+  return /^[A-Za-z0-9._]{1,30}$/.test(s) ? s : "";
 }
 function token_() { return Utilities.getUuid().replace(/-/g, ""); }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

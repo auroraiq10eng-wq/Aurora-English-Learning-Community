@@ -137,7 +137,7 @@
     if (tab === "scan") return;
     var items = tab === "participant" ? db.participants : tab === "schools" ? (db.schools || []) : tab === "session" ? (db.session || []) : db.audience;
     var q = $("search").value.trim().toLowerCase();
-    if (q) items = items.filter(function (x) { return (x.name + " " + x.code + " " + x.phone + " " + (x.school || "")).toLowerCase().indexOf(q) >= 0; });
+    if (q) items = items.filter(function (x) { return (x.name + " " + x.code + " " + x.phone + " " + (x.school || "") + " " + (x.insta || "")).toLowerCase().indexOf(q) >= 0; });
     $("listHint").textContent = tab === "participant"
       ? "المتسابقين الجدد يتأكدون تلقائياً. التذكرة تطلع بس للي حالته «مؤكد»، فإذا أحد حالته غير هيچ، غيّرها من الجدول واضغط «تحديث»."
       : tab === "session" ? (sessErr || "الكل تذاكرهم جاهزة. دز لكل واحد تذكرته بالواتساب.")
@@ -149,6 +149,7 @@
         '<div class="tm-who"><b>' + esc(x.name) + ' <small class="tm-type tm-type-' + esc(x.type) + '">' + esc(TYPE[x.type] || "") + "</small></b>" +
           (x.school ? "<span>" + esc(x.school) + (x.grade ? " · " + esc(x.grade) : "") + "</span>" : "") +
           (x.type === "session" && x.age ? "<span>العمر " + esc(x.age) + "</span>" : "") +
+          (x.insta ? '<span><a class="tm-ig" href="https://instagram.com/' + encodeURIComponent(x.insta) + '" target="_blank" rel="noopener" dir="ltr">@' + esc(x.insta) + "</a></span>" : "") +
           '<span dir="ltr">' + esc(x.code) + (x.group ? " · " + esc(x.group) : "") + "</span></div>" +
         statusPill(x) +
         '<div class="tm-acts">' +

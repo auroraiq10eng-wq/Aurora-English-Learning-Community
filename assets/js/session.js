@@ -52,7 +52,12 @@
   }).catch(function () {});
 
   /* ---------- register ---------- */
+  function ig(v) {
+    var s = String(v || "").trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, "").replace(/[\/?#].*$/, "").replace(/^@+/, "");
+    return /^[A-Za-z0-9._]{1,30}$/.test(s) ? s : "";
+  }
   var ERR = {
+    insta: "اكتب يوزر حسابك بالإنستا بالإنكليزي، مثل @aurora.iq",
     name3: "اكتب اسمك الثلاثي.",
     age: "اكتب عمرك بالأرقام.",
     phone: "اكتب رقم واتساب عراقي صحيح، مثل 07701234567.",
@@ -70,10 +75,12 @@
     if (name.split(" ").length < 3) { el.textContent = ERR.name3; return; }
     if (!age || +age < 6 || +age > 99) { el.textContent = ERR.age; return; }
     if (!ph) { el.textContent = ERR.phone; return; }
+    var insta = ig($("jInsta").value);
+    if (!insta) { el.textContent = ERR.insta; return; }
     el.textContent = "";
     var b = $("jSend"); if (b.disabled) return;
     b.disabled = true; b.textContent = "لحظة…";
-    fetch(J.endpoint, { method: "POST", body: JSON.stringify({ type: "session", name: name, age: age, phone: ph, website: $("jWebsite").value }) })
+    fetch(J.endpoint, { method: "POST", body: JSON.stringify({ type: "session", name: name, age: age, phone: ph, insta: insta, website: $("jWebsite").value }) })
       .then(function (r) { return r.json(); })
       .catch(function () { return { ok: false, error: "net" }; })
       .then(function (r) {
