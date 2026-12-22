@@ -24,7 +24,7 @@
   function fmtTime(t) {
     var m = String(t || "").match(/^(\d{1,2}):(\d{2})$/);
     if (!m) return t || "";
-    var h = +m[1], ap = h < 12 ? "الصبح" : h < 17 ? "الظهر" : "المساء";
+    var h = +m[1], ap = h < 12 ? "الصبح" : h < 17 ? "العصر" : "المساء";
     return (h % 12 || 12) + ":" + m[2] + " " + ap;
   }
 
@@ -34,7 +34,7 @@
   $("jIntro").textContent = L(J.intro);
   var f = "";
   if (J.date) f += "<div><dt>اليوم</dt><dd>" + esc(fmtDate(J.date)) + "</dd></div>";
-  f += "<div><dt>الساعة</dt><dd" + (J.time ? ">" + esc(fmtTime(J.time)) : ' class="soon">تُعلن قريباً') + "</dd></div>";
+  f += "<div><dt>الساعة</dt><dd" + (J.time ? ">" + esc(fmtTime(J.time) + (J.timeEnd ? " – " + fmtTime(J.timeEnd) : "")) : ' class="soon">تُعلن قريباً') + "</dd></div>";
   f += "<div><dt>المكان</dt><dd" + (L(J.place) ? ">" + esc(L(J.place)) + (J.placeMap ? ' <a href="' + esc(J.placeMap) + '" target="_blank" rel="noopener">الخريطة ↗</a>' : "") : ' class="soon">يُعلن قريباً') + "</dd></div>";
   $("jFacts").innerHTML = f;
 

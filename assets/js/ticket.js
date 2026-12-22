@@ -5,7 +5,7 @@
   /* ?k=s = a ticket for an Aurora session (its own sheet), otherwise the competition */
   var SESS = /[?&]k=s(&|$)/.test(location.search);
   var J = A.session || {};
-  var C = SESS ? { endpoint: J.endpoint, name: J.title, date: J.date, time: J.time, place: J.place, placeMap: J.placeMap, topic: J.topic } : (A.competition || {});
+  var C = SESS ? { endpoint: J.endpoint, name: J.title, date: J.date, time: J.time, timeEnd: J.timeEnd, place: J.place, placeMap: J.placeMap, topic: J.topic } : (A.competition || {});
   var $ = function (id) { return document.getElementById(id); };
   var lang = "ar";
   var token = (location.search.match(/[?&]t=([a-f0-9]{32})/) || [])[1] || "";
@@ -64,7 +64,7 @@
     var m = String(tm || "").match(/^(\d{1,2}):(\d{2})$/);
     if (!m) return tm || "";
     var h = +m[1];
-    return (h % 12 || 12) + ":" + m[2] + " " + (lang === "ar" ? (h < 12 ? "الصبح" : h < 17 ? "الظهر" : "المساء") : (h < 12 ? "AM" : "PM"));
+    return (h % 12 || 12) + ":" + m[2] + " " + (lang === "ar" ? (h < 12 ? "الصبح" : h < 17 ? "العصر" : "المساء") : (h < 12 ? "AM" : "PM"));
   }
   function qrSvg(text) {
     if (typeof qrcode !== "function") return "";
@@ -91,7 +91,7 @@
     if (state === "net") { box.innerHTML = message("netT", "net", true); $("tkRetry").onclick = load; return; }
 
     var url = location.href.split("?")[0].split("#")[0] + "?" + (SESS ? "k=s&" : "") + "t=" + token;
-    var when = SESS ? [fmtDate(C.date), fmtTime(C.time)].filter(Boolean).join(" · ") : (C.stages && C.stages.length)
+    var when = SESS ? [fmtDate(C.date), fmtTime(C.time) + (C.timeEnd ? " – " + fmtTime(C.timeEnd) : "")].filter(Boolean).join(" · ") : (C.stages && C.stages.length)
       ? C.stages.map(function (st) { return L(st.name) + ": " + (L(st.when) || t("soon")); }).join("\n")
       : [L(C.date), L(C.time)].filter(Boolean).join(" · ");
     var place = esc(L(C.place) || t("soon"));

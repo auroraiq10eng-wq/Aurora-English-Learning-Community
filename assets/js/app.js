@@ -55,6 +55,7 @@
     "sec.meetup": { ar: "الجلسة القادمة", en: "Next session" },
     "nav.meetup": { ar: "الجلسة القادمة", en: "Next session" },
     "j.book": { ar: "احجز مكانك", en: "Book your spot" },
+    "j.countdown": { ar: "باقي على الجلسة", en: "Session starts in" },
     "j.soonText": { ar: "التسجيل ينفتح قريباً. تابعنا حتى توصلك أول.", en: "Registration opens soon. Follow us to hear first." },
     "j.fullText": { ar: "تم اكتمال العدد! ننتظركم بالجلسات الجاية 💜", en: "Fully booked! See you at the next sessions 💜" },
     "j.closedText": { ar: "التسجيل بالجلسة مسدود.", en: "Registration for this session is closed." },
@@ -360,6 +361,24 @@
   }
 
   /* ---------- Render: next Aurora session (its own sheet and page) ---------- */
+  /* countdown for the Aurora session: days, hours, minutes, seconds */
+  function jStart() {
+    var J = D.session || {};
+    var x = Date.parse(J.startsAt || (J.date && J.time ? J.date + "T" + (J.time.length === 4 ? "0" + J.time : J.time) + ":00+03:00" : ""));
+    return isNaN(x) ? null : x;
+  }
+  function jParts(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000));
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return { d: String(Math.floor(s / 86400)), h: p(Math.floor(s % 86400 / 3600)), m: p(Math.floor(s % 3600 / 60)), s: p(s % 60) };
+  }
+  function jCountdown() {
+    var st = jStart();
+    if (st === null || Date.now() >= st) return "";
+    var c = jParts(st - Date.now());
+    var unit = function (k) { return '<div class="cd-unit"><strong id="jcd_' + k + '">' + c[k] + "</strong><span>" + t("cd." + k) + "</span></div>"; };
+    return '<div class="countdown" role="timer"><p class="cd-label">' + t("j.countdown") + '</p><div class="cd-units cd-units-4">' + unit("d") + unit("h") + unit("m") + unit("s") + "</div></div>";
+  }
   function renderMeetup() {
     var J = D.session || {}, sec = $("meetup");
     if (!sec) return;
@@ -374,7 +393,7 @@
                   : '<img class="placeholder" src="assets/img/aurora-mark.png" alt="" width="120" height="120">';
     var facts = "";
     if (J.date) facts += "<div><dt>" + t("s.date") + "</dt><dd>" + esc(fmtDate(J.date)) + "</dd></div>";
-    if (J.time) facts += "<div><dt>" + t("s.time") + "</dt><dd>" + esc(fmtTime(J.time)) + "</dd></div>";
+    if (J.time) facts += "<div><dt>" + t("s.time") + "</dt><dd>" + esc(fmtTime(J.time) + (J.timeEnd ? " – " + fmtTime(J.timeEnd) : "")) + "</dd></div>";
     if (L(J.place)) facts += "<div><dt>" + t("s.place") + "</dt><dd>" + esc(L(J.place)) +
       (safeUrl(J.placeMap) ? ' <a href="' + esc(J.placeMap) + '" target="_blank" rel="noopener">↗</a>' : "") + "</dd></div>";
     var action = st === "open" ? btn("./session.html", t("j.book"), "btn-green")
@@ -384,6 +403,7 @@
       '<h3 class="session-title">' + esc(L(J.title)) + "</h3>" +
       (L(J.topic) ? '<p class="session-topic">' + esc(L(J.topic)) + "</p>" : "") +
       (L(J.announcement) ? '<p class="session-announce">' + esc(L(J.announcement)) + "</p>" : "") +
+      (st === "open" ? jCountdown() : "") +
       (facts ? '<dl class="facts">' + facts + "</dl>" : "") +
       action + "</div></article>";
   }
@@ -749,6 +769,11 @@
   /* Live countdown: ticks every second and flips the page when the session starts */
   var wasStarted = started();
   setInterval(function () {
+    var js = jStart();
+    if (js !== null && $("jcd_s")) {
+      if (Date.now() >= js) renderMeetup();
+      else { var jc = jParts(js - Date.now()); ["d", "h", "m", "s"].forEach(function (k) { var el = $("jcd_" + k); if (el && el.textContent !== jc[k]) el.textContent = jc[k]; }); }
+    }
     var st = startTime(); if (st === null) return;
     if (!wasStarted && Date.now() >= st) { wasStarted = true; renderSession(); renderHero(); return; }
     if ($("cd_s")) {

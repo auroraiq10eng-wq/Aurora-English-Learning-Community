@@ -46,9 +46,10 @@ window.AURORA = {
     title:    { ar: "جلسة أورورا", en: "Aurora session" },
     topic:    { ar: "", en: "" },
     date: "2026-12-24",          // سنة-شهر-يوم
-    time: "",                    // مثال: "17:00"
-    place:    { ar: "", en: "" },
-    placeMap: "",                // رابط الخريطة (اختياري)
+    time: "16:00",               // البداية، مثال: "17:00"
+    timeEnd: "18:00",            // النهاية (اختياري)
+    place:    { ar: "The Zone – حي الحدباء، قرب سايدين البحرين", en: "The Zone – Al-Hadba neighbourhood, near Bahrain Sidewalks" },
+    placeMap: "https://maps.app.goo.gl/t9mBb2vpp7BCXFdt5",   // رابط الخريطة (اختياري)
     announcement: { ar: "", en: "" },
     intro:    { ar: "سجّل بالجلسة وتطلعلك تذكرة QR، راويها على الباب وادخل.", en: "Register for the session and get a QR ticket to show at the door." }
   },

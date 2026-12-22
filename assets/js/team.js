@@ -89,7 +89,9 @@
   function jWhen() {
     var out = [], m = String(J.date || "").match(/^(\d{4})-(\d{2})-(\d{2})$/), tm = String(J.time || "").match(/^(\d{1,2}):(\d{2})$/);
     if (m) out.push(DAYS[new Date(+m[1], +m[2] - 1, +m[3]).getDay()] + " " + (+m[3]) + " " + MONTHS[+m[2] - 1]);
-    if (tm) out.push("الساعة " + ((+tm[1]) % 12 || 12) + ":" + tm[2] + " " + (+tm[1] < 12 ? "الصبح" : +tm[1] < 17 ? "الظهر" : "المساء"));
+    function h(x) { return ((+x[1]) % 12 || 12) + ":" + x[2] + " " + (+x[1] < 12 ? "الصبح" : +x[1] < 17 ? "العصر" : "المساء"); }
+    var te = String(J.timeEnd || "").match(/^(\d{1,2}):(\d{2})$/);
+    if (tm) out.push("من الساعة " + h(tm) + (te ? " لـ " + h(te) : ""));
     return out.join(" ");
   }
   function waLink(x) {
