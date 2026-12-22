@@ -42,7 +42,7 @@ window.AURORA = {
      --------------------------------------------------------------- */
   session: {
     status: "open",
-    endpoint: "https://script.google.com/macros/s/AKfycbwXE1vH5IR8AiLhU95ofcFLD8tckqBdZAvX7FiMMzf70hgICCe6U1vSPnhrcla9nBAj-g/exec",
+    endpoint: "https://script.google.com/macros/s/AKfycbz-ACTVZ5X7oaJqcNIlBDZm9KHJIXQGXZTUSis7rCz9kLLXKoQKS70j5DkQx5FwlnwX3g/exec",
     title:    { ar: "جلسة أورورا", en: "Aurora session" },
     topic:    { ar: "", en: "" },
     date: "2026-12-24",          // سنة-شهر-يوم
