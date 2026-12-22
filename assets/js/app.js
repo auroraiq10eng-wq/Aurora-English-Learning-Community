@@ -43,6 +43,7 @@
     "hero.name": { ar: "مجتمع أورورا لتعلّم اللغة الإنكليزية", en: "Aurora English Learning Community" },
     "hero.register": { ar: "سجّل بالمسابقة", en: "Join the competition" },
     "hero.comp": { ar: "مسابقة الخطابة", en: "Speech competition" },
+    "hero.session": { ar: "سجّل بالجلسة", en: "Join the session" },
     "hero.next": { ar: "المسابقة", en: "The competition" },
     "hero.ask": { ar: "اسأل أورورا", en: "Ask Aurora" },
 
@@ -293,7 +294,9 @@
     var first = (sessionOpen() || S.status === "closed")
       ? btn("#sessions", t(sessionOpen() ? "hero.register" : "hero.comp"), "btn-primary") /* scroll to the session card, not the form */
       : inMaint() ? maintBtn() : btn("#sessions", t("hero.next"), "btn-primary");
-    $("heroActions").innerHTML = first + btn("#ask", t("hero.ask"), "btn-ghost");
+    var J = D.session || {};
+    var jOpen = J.status === "open" && /^https:\/\/script\.google\.com\//.test(J.endpoint || "");
+    $("heroActions").innerHTML = first + (jOpen ? btn("#meetup", t("hero.session"), "btn-green") : "") + btn("#ask", t("hero.ask"), "btn-ghost");
   }
 
   /* ---------- Render: next session ---------- */
