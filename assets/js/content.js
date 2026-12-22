@@ -41,8 +41,8 @@ window.AURORA = {
      endpoint: رابط /exec مال كود الجلسات (مو مال المسابقة)
      --------------------------------------------------------------- */
   session: {
-    status: "soon",
-    endpoint: "",
+    status: "open",
+    endpoint: "https://script.google.com/macros/s/AKfycbwXE1vH5IR8AiLhU95ofcFLD8tckqBdZAvX7FiMMzf70hgICCe6U1vSPnhrcla9nBAj-g/exec",
     title:    { ar: "جلسة أورورا", en: "Aurora session" },
     topic:    { ar: "", en: "" },
     date: "2026-12-24",          // سنة-شهر-يوم
