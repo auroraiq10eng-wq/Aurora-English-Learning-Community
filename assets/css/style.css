@@ -660,3 +660,4 @@ img.mark-xmas { height: auto; }
 .foot img.logo-xmas { height: auto; }
 /* registration closed: red */
 .status[data-s="closed"] { background: rgba(255,142,142,.14); color: #FF8E8E; }
+[data-meetup][hidden] { display: none !important; }

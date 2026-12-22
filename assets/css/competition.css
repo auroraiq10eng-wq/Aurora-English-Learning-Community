@@ -161,3 +161,7 @@
 .c-tk-acts { justify-content: center; }
 .c-tk-url { margin: 0; padding: 8px 12px; border-radius: 12px; background: #221D30; border: 1px dashed var(--line); font-size: .8rem; color: var(--lavender); word-break: break-all; user-select: all; -webkit-user-select: all; max-width: 100%; }
 .s-done-row .c-tk-url { flex-basis: 100%; }
+/* session page */
+.c-topic { margin: 10px auto 0; max-width: 40ch; font-weight: 600; color: #7FB2FF; font-size: clamp(1.05rem, 2.4vw, 1.25rem); }
+.c-facts a { color: var(--green); }
+#jForm .c-acts { margin-top: 18px; }

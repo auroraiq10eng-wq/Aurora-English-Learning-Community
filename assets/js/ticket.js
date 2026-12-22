@@ -1,7 +1,11 @@
 /* Aurora – personal entry ticket with QR (ticket.html?t=TOKEN) */
 (function () {
   "use strict";
-  var A = window.AURORA || {}, C = A.competition || {}, links = A.links || {};
+  var A = window.AURORA || {}, links = A.links || {};
+  /* ?k=s = a ticket for an Aurora session (its own sheet), otherwise the competition */
+  var SESS = /[?&]k=s(&|$)/.test(location.search);
+  var J = A.session || {};
+  var C = SESS ? { endpoint: J.endpoint, name: J.title, date: J.date, time: J.time, place: J.place, placeMap: J.placeMap, topic: J.topic } : (A.competition || {});
   var $ = function (id) { return document.getElementById(id); };
   var lang = "ar";
   var token = (location.search.match(/[?&]t=([a-f0-9]{32})/) || [])[1] || "";
@@ -18,6 +22,8 @@
     audience:  { ar: "جمهور", en: "Audience" },
     student:   { ar: "طالب", en: "Student" },
     teacher:   { ar: "أستاذ مرافق", en: "Accompanying teacher" },
+    session:   { ar: "حضور الجلسة", en: "Session guest" },
+    showJ:     { ar: "راوي هالـ QR على الباب يوم الجلسة. وخذ سكرين شوت حتى تبقى عندك حتى بدون نت.", en: "Show this QR at the door on the day. Take a screenshot so you have it even without internet." },
     map:       { ar: "افتح الخريطة", en: "Open the map" },
     with:      { ar: "بالتعاون مع", en: "In partnership with" },
     copy:      { ar: "نسخ رابط التذكرة", en: "Copy ticket link" },
@@ -46,6 +52,20 @@
     return n ? "https://wa.me/" + n : "";
   }
 
+  var DAYS = { ar: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] };
+  var MONTHS = { ar: ["كانون الثاني", "شباط", "آذار", "نيسان", "أيار", "حزيران", "تموز", "آب", "أيلول", "تشرين الأول", "تشرين الثاني", "كانون الأول"], en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] };
+  function fmtDate(d) {
+    var m = String(d || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return d || "";
+    var x = new Date(+m[1], +m[2] - 1, +m[3]);
+    return lang === "ar" ? DAYS.ar[x.getDay()] + " " + (+m[3]) + " " + MONTHS.ar[+m[2] - 1] : DAYS.en[x.getDay()] + ", " + MONTHS.en[+m[2] - 1] + " " + (+m[3]);
+  }
+  function fmtTime(tm) {
+    var m = String(tm || "").match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return tm || "";
+    var h = +m[1];
+    return (h % 12 || 12) + ":" + m[2] + " " + (lang === "ar" ? (h < 12 ? "الصبح" : h < 17 ? "الظهر" : "المساء") : (h < 12 ? "AM" : "PM"));
+  }
   function qrSvg(text) {
     if (typeof qrcode !== "function") return "";
     var q = qrcode(0, "M"); q.addData(text); q.make();
@@ -70,8 +90,8 @@
     if (state === "invalid") { box.innerHTML = message("invalidT", "invalid"); return; }
     if (state === "net") { box.innerHTML = message("netT", "net", true); $("tkRetry").onclick = load; return; }
 
-    var url = location.href.split("?")[0].split("#")[0] + "?t=" + token;
-    var when = (C.stages && C.stages.length)
+    var url = location.href.split("?")[0].split("#")[0] + "?" + (SESS ? "k=s&" : "") + "t=" + token;
+    var when = SESS ? [fmtDate(C.date), fmtTime(C.time)].filter(Boolean).join(" · ") : (C.stages && C.stages.length)
       ? C.stages.map(function (st) { return L(st.name) + ": " + (L(st.when) || t("soon")); }).join("\n")
       : [L(C.date), L(C.time)].filter(Boolean).join(" · ");
     var place = esc(L(C.place) || t("soon"));
@@ -81,6 +101,7 @@
         '<header class="tk-head">' +
           '<p class="tk-kicker">' + esc(t("kicker")) + "</p>" +
           '<p class="tk-event">' + esc(L(C.name)) + "</p>" +
+          (SESS && L(C.topic) ? '<p class="tk-partner"><span>' + esc(L(C.topic)) + "</span></p>" : "") +
           ((C.partner && L(C.partner.name)) ? '<p class="tk-partner">' + ((C.partner.logo) ? '<img src="' + esc(C.partner.logo) + '" alt="" draggable="false">' : "") + "<span>" + esc(t("with")) + " " + esc(L(C.partner.name)) + "</span></p>" : "") +
         "</header>" +
         '<div class="tk-body">' +
@@ -96,7 +117,7 @@
           "<div><dt>" + esc(t("where")) + "</dt><dd>" + place + "</dd></div>" +
         "</dl>" +
       "</article>" +
-      '<p class="tk-note">' + esc(t("show")) + "</p>" +
+      '<p class="tk-note">' + esc(t(SESS ? "showJ" : "show")) + "</p>" +
       '<p class="tk-note">' + esc(t("keepLink")) + "</p>" +
       '<div class="tk-acts"><button class="btn btn-ghost" type="button" id="tkCopy">' + esc(t("copy")) + "</button></div>" +
       '<p class="tk-note tk-faint">' + esc(t("keep")) + "</p>";

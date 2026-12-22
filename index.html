@@ -25,7 +25,7 @@
   <meta name="apple-mobile-web-app-title" content="Aurora">
 
   <link rel="preload" href="assets/fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261221-2">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222-5">
 </head>
 <body>
   <a class="skip" href="#main" data-t="ui.skip">تخطَّ إلى المحتوى</a>
@@ -86,6 +86,7 @@
       <nav class="nav" aria-label="Main">
         <a href="#about"   data-t="nav.about">من نحن</a>
         <a href="#sessions" data-t="nav.sessions">الجلسات</a>
+        <a href="#meetup" data-t="nav.meetup" data-meetup hidden>الجلسة</a>
         <a href="#gallery" data-t="nav.gallery">لحظاتنا</a>
         <a href="#ask"     data-t="nav.ask">اسأل أورورا</a>
         <a href="#feedback" data-t="nav.feedback">ملاحظاتكم</a>
@@ -109,6 +110,7 @@
       <a href="#about"      data-t="nav.about">من نحن</a>
       <a href="#goals"      data-t="nav.goals">أهدافنا</a>
       <a href="#sessions"   data-t="nav.sessions">الجلسة القادمة</a>
+      <a href="#meetup"     data-t="nav.meetup" data-meetup hidden>الجلسة القادمة</a>
       <a href="#previous"   data-t="nav.previous">جلسات سابقة</a>
       <a href="#activities" data-t="nav.activities">أنشطة وتحديات</a>
       <a href="#team"       data-t="nav.team">الفريق</a>
@@ -179,6 +181,14 @@
       <div class="wrap">
         <h2 class="h2" data-t="sec.sessions">الجلسة القادمة</h2>
         <div id="nextSession"></div>
+      </div>
+    </section>
+
+    <!-- 4-b. Next Aurora session (own sheet) -->
+    <section class="section sessions" id="meetup" hidden>
+      <div class="wrap">
+        <h2 class="h2" data-t="sec.meetup">الجلسة القادمة</h2>
+        <div id="meetupCard"></div>
       </div>
     </section>
 
@@ -291,7 +301,7 @@
 
   <noscript><p class="noscript">يحتاج هذا الموقع إلى تفعيل JavaScript. This site needs JavaScript enabled.</p></noscript>
 
-  <script src="assets/js/content.js?v=20261222-4"></script>
-  <script src="assets/js/app.js?v=20261221-3"></script>
+  <script src="assets/js/content.js?v=20261222-5"></script>
+  <script src="assets/js/app.js?v=20261222-5"></script>
 </body>
 </html>

@@ -10,8 +10,8 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="preload" href="assets/fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261221-2">
-  <link rel="stylesheet" href="assets/css/tickets.css?v=20261213-14">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222-5">
+  <link rel="stylesheet" href="assets/css/tickets.css?v=20261222-5">
 </head>
 <body class="tm-page">
   <div class="sky" aria-hidden="true"></div>
@@ -91,13 +91,19 @@
 
     <!-- App -->
     <section class="tm-app" id="appBox" hidden>
+      <div class="tm-modes" role="group" aria-label="القسم">
+        <button type="button" data-mode="comp" aria-pressed="true">المسابقة</button>
+        <button type="button" data-mode="sess" aria-pressed="false">الجلسات</button>
+      </div>
+
       <div class="tm-stats" id="stats"></div>
 
-      <div class="tm-tabs" role="tablist">
-        <button role="tab" type="button" data-tab="scan" aria-selected="true">المسح</button>
-        <button role="tab" type="button" data-tab="participant" aria-selected="false">المتسابقين</button>
-        <button role="tab" type="button" data-tab="audience" aria-selected="false">الجمهور</button>
-        <button role="tab" type="button" data-tab="schools" aria-selected="false">المدارس</button>
+      <div class="tm-tabs" role="tablist" id="tabs">
+        <button role="tab" type="button" data-tab="scan" data-m="both" aria-selected="true">المسح</button>
+        <button role="tab" type="button" data-tab="participant" data-m="comp" aria-selected="false">المتسابقين</button>
+        <button role="tab" type="button" data-tab="audience" data-m="comp" aria-selected="false">الجمهور</button>
+        <button role="tab" type="button" data-tab="schools" data-m="comp" aria-selected="false">المدارس</button>
+        <button role="tab" type="button" data-tab="session" data-m="sess" aria-selected="false" hidden>الحضور</button>
       </div>
 
       <!-- Scan -->
@@ -130,8 +136,8 @@
     </section>
   </main>
 
-  <script src="assets/js/content.js?v=20261222-4"></script>
+  <script src="assets/js/content.js?v=20261222-5"></script>
   <script src="assets/js/season.js?v=20261216-2"></script>
-  <script src="assets/js/team.js?v=20261213-10"></script>
+  <script src="assets/js/team.js?v=20261222-5"></script>
 </body>
 </html>

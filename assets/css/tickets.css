@@ -149,3 +149,19 @@
 .tm-tabs button[data-tab="schools"]::before { background: linear-gradient(90deg, var(--c-student) 50%, var(--c-teacher) 50%); }
 .tm-tabs button[aria-selected="true"]::before { box-shadow: 0 0 0 2px rgba(23,19,33,.55); }
 @media (max-width: 560px) { .tm-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Aurora sessions (own sheet): blue */
+:root { --c-session: #7FB2FF; }
+.tk-session { --tone: var(--c-session); --tone-bg: #1F2536; }
+.tm-type-session { background: var(--c-session); }
+.tm-t-session { border-inline-start-color: var(--c-session); }
+.tm-stat-j b { color: var(--c-session); }
+.tm-tabs button[data-tab="session"]::before { background: var(--c-session); }
+/* team page: competition / sessions switch */
+.tm-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; padding: 5px; border-radius: 18px; background: #241F33; border: 1px solid var(--line); }
+.tm-modes button { min-height: 46px; border: 0; border-radius: 14px; background: transparent; color: var(--muted); font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; }
+.tm-modes button[aria-pressed="true"] { background: var(--purple); color: var(--midnight); }
+.tm-modes button[data-mode="sess"][aria-pressed="true"] { background: var(--c-session); }
+.tm-sess-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.tm-note-j { margin: 0 0 12px; }
+.tm-tabs button[hidden] { display: none !important; }

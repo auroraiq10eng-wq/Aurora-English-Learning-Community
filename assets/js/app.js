@@ -51,6 +51,12 @@
     "sec.vision": { ar: "رؤيتنا", en: "Our vision" },
     "sec.goals": { ar: "أهدافنا", en: "Our goals" },
     "sec.sessions": { ar: "المسابقة", en: "The competition" },
+    "sec.meetup": { ar: "الجلسة القادمة", en: "Next session" },
+    "nav.meetup": { ar: "الجلسة القادمة", en: "Next session" },
+    "j.book": { ar: "احجز مكانك", en: "Book your spot" },
+    "j.soonText": { ar: "التسجيل ينفتح قريباً. تابعنا حتى توصلك أول.", en: "Registration opens soon. Follow us to hear first." },
+    "j.fullText": { ar: "تم اكتمال العدد! ننتظركم بالجلسات الجاية 💜", en: "Fully booked! See you at the next sessions 💜" },
+    "j.closedText": { ar: "التسجيل بالجلسة مسدود.", en: "Registration for this session is closed." },
     "sec.previous": { ar: "جلسات سابقة", en: "Previous sessions" },
     "sec.activities": { ar: "أنشطة وتحديات", en: "Activities & challenges" },
     "sec.team": { ar: "فريق أورورا", en: "Our team" },
@@ -348,6 +354,35 @@
         action;
     }
     $("nextSession").innerHTML = '<article class="session"><div class="session-poster">' + poster + '</div><div class="session-body">' + body + "</div></article>";
+  }
+
+  /* ---------- Render: next Aurora session (its own sheet and page) ---------- */
+  function renderMeetup() {
+    var J = D.session || {}, sec = $("meetup");
+    if (!sec) return;
+    var on = !!(J && (L(J.title) || J.date));
+    sec.hidden = !on;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-meetup]"), function (a) { a.hidden = !on; });
+    if (!on) return;
+    var st = J.status || "soon", live = /^https:\/\/script\.google\.com\//.test(J.endpoint || "");
+    if (st === "open" && !live) st = "soon";
+    var xm = document.documentElement.classList.contains("theme-christmas");
+    var mark = xm ? '<img class="placeholder mark-xmas" src="assets/img/aurora-mark-xmas.webp" alt="" width="120">'
+                  : '<img class="placeholder" src="assets/img/aurora-mark.png" alt="" width="120" height="120">';
+    var facts = "";
+    if (J.date) facts += "<div><dt>" + t("s.date") + "</dt><dd>" + esc(fmtDate(J.date)) + "</dd></div>";
+    if (J.time) facts += "<div><dt>" + t("s.time") + "</dt><dd>" + esc(fmtTime(J.time)) + "</dd></div>";
+    if (L(J.place)) facts += "<div><dt>" + t("s.place") + "</dt><dd>" + esc(L(J.place)) +
+      (safeUrl(J.placeMap) ? ' <a href="' + esc(J.placeMap) + '" target="_blank" rel="noopener">↗</a>' : "") + "</dd></div>";
+    var action = st === "open" ? btn("./session.html", t("j.book"), "btn-green")
+      : '<p class="session-note">' + t(st === "full" ? "j.fullText" : st === "closed" ? "j.closedText" : "j.soonText") + "</p>" + btn(links.instagram, t("s.follow"), "btn-ghost");
+    $("meetupCard").innerHTML = '<article class="session"><div class="session-poster">' + mark + '</div><div class="session-body">' +
+      '<span class="status" data-s="' + st + '">' + t("status." + st) + "</span>" +
+      '<h3 class="session-title">' + esc(L(J.title)) + "</h3>" +
+      (L(J.topic) ? '<p class="session-topic">' + esc(L(J.topic)) + "</p>" : "") +
+      (L(J.announcement) ? '<p class="session-announce">' + esc(L(J.announcement)) + "</p>" : "") +
+      (facts ? '<dl class="facts">' + facts + "</dl>" : "") +
+      action + "</div></article>";
   }
 
   /* ---------- Render: previous, team, gallery ---------- */
@@ -672,7 +707,7 @@
   }
 
   function renderAll() {
-    renderCopy(); renderHero(); renderSession(); renderPrevious();
+    renderCopy(); renderHero(); renderSession(); renderMeetup(); renderPrevious();
     renderTeam(); renderGallery(); renderFeedback(); renderContact(); renderChat();
   }
 
