@@ -36,6 +36,7 @@
   if (J.date) f += "<div><dt>اليوم</dt><dd>" + esc(fmtDate(J.date)) + "</dd></div>";
   f += "<div><dt>الساعة</dt><dd" + (J.time ? ">" + esc(fmtTime(J.time) + (J.timeEnd ? " – " + fmtTime(J.timeEnd) : "")) : ' class="soon">تُعلن قريباً') + "</dd></div>";
   f += "<div><dt>المكان</dt><dd" + (L(J.place) ? ">" + (J.placeMap ? '<a class="c-map" href="' + esc(J.placeMap) + '" target="_blank" rel="noopener">' + esc(L(J.place)) + " ↗</a>" : esc(L(J.place))) : ' class="soon">يُعلن قريباً') + "</dd></div>";
+  if (L(J.fee)) f += "<div><dt>الرسوم</dt><dd>" + esc(L(J.fee)) + "</dd></div>";
   $("jFacts").innerHTML = f;
 
   function closed(text) {

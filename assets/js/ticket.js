@@ -5,7 +5,7 @@
   /* ?k=s = a ticket for an Aurora session (its own sheet), otherwise the competition */
   var SESS = /[?&]k=s(&|$)/.test(location.search);
   var J = A.session || {};
-  var C = SESS ? { endpoint: J.endpoint, name: J.title, date: J.date, time: J.time, timeEnd: J.timeEnd, place: J.place, placeMap: J.placeMap, topic: J.topic } : (A.competition || {});
+  var C = SESS ? { endpoint: J.endpoint, name: J.title, date: J.date, time: J.time, timeEnd: J.timeEnd, place: J.place, placeMap: J.placeMap, topic: J.topic, fee: J.fee } : (A.competition || {});
   var $ = function (id) { return document.getElementById(id); };
   var lang = "ar";
   var token = (location.search.match(/[?&]t=([a-f0-9]{32})/) || [])[1] || "";
@@ -23,6 +23,7 @@
     student:   { ar: "طالب", en: "Student" },
     teacher:   { ar: "أستاذ مرافق", en: "Accompanying teacher" },
     session:   { ar: "حضور الجلسة", en: "Session guest" },
+    fee:       { ar: "الرسوم", en: "Fee" },
     showJ:     { ar: "راوي هالـ QR على الباب يوم الجلسة. وخذ سكرين شوت حتى تبقى عندك حتى بدون نت.", en: "Show this QR at the door on the day. Take a screenshot so you have it even without internet." },
     map:       { ar: "افتح الخريطة", en: "Open the map" },
     with:      { ar: "بالتعاون مع", en: "In partnership with" },
@@ -116,6 +117,7 @@
         '<dl class="tk-facts">' +
           "<div><dt>" + esc(t("when")) + "</dt><dd>" + esc(when || t("soon")) + "</dd></div>" +
           "<div><dt>" + esc(t("where")) + "</dt><dd>" + place + "</dd></div>" +
+          (SESS && L(C.fee) ? "<div><dt>" + esc(t("fee")) + "</dt><dd>" + esc(L(C.fee)) + "</dd></div>" : "") +
         "</dl>" +
       "</article>" +
       '<p class="tk-note">' + esc(t(SESS ? "showJ" : "show")) + "</p>" +

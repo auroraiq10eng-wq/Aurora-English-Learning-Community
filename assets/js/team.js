@@ -108,6 +108,7 @@
                 "هذا رابط تذكرتك، افتحه وراوي الـ QR على الباب يوم الجلسة:", ticketUrl(x), ""];
       if (jWhen()) jl.push("📅 " + jWhen());
       if (L(J.place)) jl.push("📍 " + plain(L(J.place)) + (J.placeMap ? "\n" + J.placeMap : ""));
+      if (L(J.fee)) jl.push("💵 الرسوم: " + plain(L(J.fee)));
       jl.push("", "تذكرتك تدخّل شخص واحد بس، فلا تشاركها ويا أحد.");
       return "https://wa.me/" + n + "?text=" + encodeURIComponent(jl.join("\n"));
     }
