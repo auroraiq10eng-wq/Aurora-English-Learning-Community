@@ -95,7 +95,8 @@
       ? C.stages.map(function (st) { return L(st.name) + ": " + (L(st.when) || t("soon")); }).join("\n")
       : [L(C.date), L(C.time)].filter(Boolean).join(" · ");
     var place = esc(L(C.place) || t("soon"));
-    if (L(C.place) && C.placeMap) place += '<br><a class="tk-map" href="' + esc(C.placeMap) + '" target="_blank" rel="noopener">' + esc(t("map")) + " ↗</a>";
+    if (SESS && L(C.place) && C.placeMap) place = '<a class="tk-map" href="' + esc(C.placeMap) + '" target="_blank" rel="noopener">' + esc(L(C.place)) + " ↗</a>";
+    else if (L(C.place) && C.placeMap) place += '<br><a class="tk-map" href="' + esc(C.placeMap) + '" target="_blank" rel="noopener">' + esc(t("map")) + " ↗</a>";
     box.innerHTML =
       '<article class="tk-card tk-' + esc(data.type) + '">' +
         '<header class="tk-head">' +

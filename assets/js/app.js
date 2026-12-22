@@ -394,8 +394,8 @@
     var facts = "";
     if (J.date) facts += "<div><dt>" + t("s.date") + "</dt><dd>" + esc(fmtDate(J.date)) + "</dd></div>";
     if (J.time) facts += "<div><dt>" + t("s.time") + "</dt><dd>" + esc(fmtTime(J.time) + (J.timeEnd ? " – " + fmtTime(J.timeEnd) : "")) + "</dd></div>";
-    if (L(J.place)) facts += "<div><dt>" + t("s.place") + "</dt><dd>" + esc(L(J.place)) +
-      (safeUrl(J.placeMap) ? ' <a href="' + esc(J.placeMap) + '" target="_blank" rel="noopener">↗</a>' : "") + "</dd></div>";
+    if (L(J.place)) facts += "<div><dt>" + t("s.place") + "</dt><dd>" +
+      (safeUrl(J.placeMap) ? '<a class="map-link" href="' + esc(J.placeMap) + '" target="_blank" rel="noopener">' + esc(L(J.place)) + " ↗</a>" : esc(L(J.place))) + "</dd></div>";
     var action = st === "open" ? btn("./session.html", t("j.book"), "btn-green")
       : '<p class="session-note">' + t(st === "full" ? "j.fullText" : st === "closed" ? "j.closedText" : "j.soonText") + "</p>" + btn(links.instagram, t("s.follow"), "btn-ghost");
     $("meetupCard").innerHTML = '<article class="session"><div class="session-poster">' + mark + '</div><div class="session-body">' +
