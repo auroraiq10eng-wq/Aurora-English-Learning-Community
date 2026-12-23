@@ -298,7 +298,7 @@
       : inMaint() ? maintBtn() : btn("#sessions", t("hero.next"), "btn-primary");
     var J = D.session || {};
     var jOpen = J.status === "open" && /^https:\/\/script\.google\.com\//.test(J.endpoint || "");
-    $("heroActions").innerHTML = first + (jOpen ? btn("#meetup", t("hero.session"), "btn-green") : "") + btn("#ask", t("hero.ask"), "btn-ghost");
+    $("heroActions").innerHTML = (jOpen ? btn("#meetup", t("hero.session"), "btn-green") : "") + first + btn("#ask", t("hero.ask"), "btn-ghost");
   }
 
   /* ---------- Render: next session ---------- */
