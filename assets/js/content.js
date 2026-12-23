@@ -51,7 +51,7 @@ window.AURORA = {
     timeEnd: "18:00",            // النهاية (اختياري)
     place:    { ar: "The Zone – حي الحدباء، قرب سايدين البحرين", en: "The Zone – Al-Hadba neighbourhood, near Bahrain Sidewalks" },
     placeMap: "https://maps.app.goo.gl/t9mBb2vpp7BCXFdt5",   // رابط الخريطة (اختياري)
-    fee:      { ar: "10,000 دينار عراقي", en: "10,000 IQD" },   // الرسوم ("" = مجانية)
+    fee:      { ar: "7,000 دينار عراقي", en: "7,000 IQD" },   // الرسوم ("" = مجانية)
     announcement: { ar: "", en: "" },
     intro:    { ar: "سجّل بالجلسة وتطلعلك تذكرة QR، راويها على الباب وادخل.", en: "Register for the session and get a QR ticket to show at the door." }
   },
