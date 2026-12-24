@@ -59,7 +59,7 @@
     "j.countdown": { ar: "باقي على الجلسة", en: "Session starts in" },
     "j.soonText": { ar: "التسجيل ينفتح قريباً. تابعنا حتى توصلك أول.", en: "Registration opens soon. Follow us to hear first." },
     "j.fullText": { ar: "تم اكتمال العدد! ننتظركم بالجلسات الجاية 💜", en: "Fully booked! See you at the next sessions 💜" },
-    "j.endedText": { ar: "خلصت الجلسة، شكراً لكل اللي حضروا 💜 تابعونا حتى توصلكم الجلسة الجاية.", en: "The session is over, thanks to everyone who came 💜 Follow us for the next one." },
+    "j.endedText": { ar: "خلصت الجلسة، ننتظركم بجلسات قادمة 💜", en: "The session is over, see you at the next sessions 💜" },
     "j.closedText": { ar: "التسجيل بالجلسة مسدود.", en: "Registration for this session is closed." },
     "sec.previous": { ar: "جلسات سابقة", en: "Previous sessions" },
     "sec.activities": { ar: "أنشطة وتحديات", en: "Activities & challenges" },

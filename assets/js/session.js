@@ -46,7 +46,7 @@
   var st = J.status || "soon";
   var m0 = String(J.date || "").match(/^\d{4}-\d{2}-\d{2}$/) && String(J.time || "").match(/^(\d{1,2}):(\d{2})$/);
   var start = m0 ? Date.parse(J.date + "T" + ("0" + m0[1]).slice(-2) + ":" + m0[2] + ":00+03:00") : NaN;
-  if (!isNaN(start) && Date.now() >= start) closed("خلصت الجلسة، شكراً لكل اللي حضروا 💜 تابعونا حتى توصلكم الجلسة الجاية.");
+  if (!isNaN(start) && Date.now() >= start) closed("خلصت الجلسة، ننتظركم بجلسات قادمة 💜");
   else if (st === "full") closed("تم اكتمال العدد! ننتظركم بالجلسات الجاية 💜");
   else if (st === "closed") closed("التسجيل بالجلسة مسدود.");
   else if (st !== "open" || !LIVE) closed("التسجيل ينفتح قريباً. تابعنا حتى توصلك أول.");
