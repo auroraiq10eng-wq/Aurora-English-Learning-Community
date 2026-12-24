@@ -249,7 +249,9 @@
   if (ended) { closedBox($("joinBox"), "x.joinEnded"); $("pickJoin").classList.add("is-off"); tx(pickSub, "pick.ended"); }
   /* closed by the team: "full" shows "fully booked, see you at the next competitions" */
   function off(v) { return v === false ? (C.closedAs === "full" ? "full" : "closed") : ""; }
-  applyStatus({ p: off(C.participantsOpen), a: off(C.audienceOpen) });
+  /* private invite link (?invite=…): the speaker form stays open for whoever has it, even while registration shows as closed */
+  var INVITE = /[?&]invite=k8no4ajmee(&|$)/.test(location.search);
+  applyStatus({ p: INVITE ? "" : off(C.participantsOpen), a: off(C.audienceOpen) });
   if (!DEMO) {
     fetch(C.endpoint).then(function (r) { return r.json(); }).then(function (s) {
       if (!s || !s.ok || ended) return;
