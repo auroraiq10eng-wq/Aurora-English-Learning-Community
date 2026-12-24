@@ -42,7 +42,7 @@ window.AURORA = {
      endpoint: رابط /exec مال كود الجلسات (مو مال المسابقة)
      --------------------------------------------------------------- */
   session: {
-    status: "open",
+    status: "closed",
     endpoint: "https://script.google.com/macros/s/AKfycbz-ACTVZ5X7oaJqcNIlBDZm9KHJIXQGXZTUSis7rCz9kLLXKoQKS70j5DkQx5FwlnwX3g/exec",
     title:    { ar: "جلسة أورورا", en: "Aurora session" },
     topic:    { ar: "", en: "" },

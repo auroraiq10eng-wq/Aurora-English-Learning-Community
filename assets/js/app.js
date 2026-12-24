@@ -59,6 +59,7 @@
     "j.countdown": { ar: "باقي على الجلسة", en: "Session starts in" },
     "j.soonText": { ar: "التسجيل ينفتح قريباً. تابعنا حتى توصلك أول.", en: "Registration opens soon. Follow us to hear first." },
     "j.fullText": { ar: "تم اكتمال العدد! ننتظركم بالجلسات الجاية 💜", en: "Fully booked! See you at the next sessions 💜" },
+    "j.endedText": { ar: "خلصت الجلسة، شكراً لكل اللي حضروا 💜 تابعونا حتى توصلكم الجلسة الجاية.", en: "The session is over, thanks to everyone who came 💜 Follow us for the next one." },
     "j.closedText": { ar: "التسجيل بالجلسة مسدود.", en: "Registration for this session is closed." },
     "sec.previous": { ar: "جلسات سابقة", en: "Previous sessions" },
     "sec.activities": { ar: "أنشطة وتحديات", en: "Activities & challenges" },
@@ -297,7 +298,7 @@
       ? btn("#sessions", t(sessionOpen() ? "hero.register" : "hero.comp"), "btn-primary") /* scroll to the session card, not the form */
       : inMaint() ? maintBtn() : btn("#sessions", t("hero.next"), "btn-primary");
     var J = D.session || {};
-    var jOpen = J.status === "open" && /^https:\/\/script\.google\.com\//.test(J.endpoint || "");
+    var jOpen = J.status === "open" && /^https:\/\/script\.google\.com\//.test(J.endpoint || "") && !(jStart() !== null && Date.now() >= jStart());
     $("heroActions").innerHTML = (jOpen ? btn("#meetup", t("hero.session"), "btn-green") : "") + first + btn("#ask", t("hero.ask"), "btn-ghost");
   }
 
@@ -389,6 +390,8 @@
     if (!on) return;
     var st = J.status || "soon", live = /^https:\/\/script\.google\.com\//.test(J.endpoint || "");
     if (st === "open" && !live) st = "soon";
+    var js0 = jStart(), ended = js0 !== null && Date.now() >= js0;   /* once it starts, registration closes by itself */
+    if (ended && st !== "full") st = "closed";
     var xm = document.documentElement.classList.contains("theme-christmas");
     var mark = xm ? '<img class="placeholder mark-xmas" src="assets/img/aurora-mark-xmas.webp" alt="" width="120">'
                   : '<img class="placeholder" src="assets/img/aurora-mark.png" alt="" width="120" height="120">';
@@ -399,7 +402,7 @@
       (safeUrl(J.placeMap) ? '<a class="map-link" href="' + esc(J.placeMap) + '" target="_blank" rel="noopener">' + esc(L(J.place)) + " ↗</a>" : esc(L(J.place))) + "</dd></div>";
     if (L(J.fee)) facts += "<div><dt>" + t("j.fee") + "</dt><dd>" + esc(L(J.fee)) + "</dd></div>";
     var action = st === "open" ? btn("./session.html", t("j.book"), "btn-green")
-      : '<p class="session-note">' + t(st === "full" ? "j.fullText" : st === "closed" ? "j.closedText" : "j.soonText") + "</p>" + btn(links.instagram, t("s.follow"), "btn-ghost");
+      : '<p class="session-note">' + t(ended ? "j.endedText" : st === "full" ? "j.fullText" : st === "closed" ? "j.closedText" : "j.soonText") + "</p>" + btn(links.instagram, t("s.follow"), "btn-ghost");
     $("meetupCard").innerHTML = '<article class="session"><div class="session-poster">' + mark + '</div><div class="session-body">' +
       '<span class="status" data-s="' + st + '">' + t("status." + st) + "</span>" +
       '<h3 class="session-title">' + esc(L(J.title)) + "</h3>" +
