@@ -25,7 +25,7 @@ window.AURORA = {
     date: "",
     time: "",
     // وقت بدء الجلسة بتوقيت بغداد: يظهر عداد تنازلي، وعند الوصول يُغلق التسجيل تلقائياً
-    startsAt: "2027-01-04T10:00:00+03:00",
+    startsAt: "2027-01-06T09:00:00+03:00",   // العداد يحسب ليوم النهائي
     location:    { ar: "", en: "" },
     description: { ar: "", en: "" },
     // رسالة قصيرة تظهر في بطاقة الجلسة
@@ -149,8 +149,10 @@ window.AURORA = {
     time:     "",
     // مرحلتين: اكتب موعد كل مرحلة بـ when لما يتحدد (مثال: { ar: "الأحد \u206621/Dec\u2069 الساعة 10 الصبح", en: "Sun 21 Dec, 10 AM" })
     stages: [
-      { name: { ar: "نصف النهائي", en: "Semi-final" }, when: "" },
-      { name: { ar: "النهائي", en: "Final" }, when: "" }
+      { name: { ar: "كروب A", en: "Group A" }, when: { ar: "الاثنين 4 كانون الثاني، 9 الصبح", en: "Monday, 4 January, 9 AM" } },
+      { name: { ar: "كروب B", en: "Group B" }, when: { ar: "الثلاثاء 5 كانون الثاني، 9 الصبح", en: "Tuesday, 5 January, 9 AM" } },
+      { name: { ar: "كروب C", en: "Group C" }, when: { ar: "الأربعاء 6 كانون الثاني، 9 الصبح", en: "Wednesday, 6 January, 9 AM" } },
+      { name: { ar: "النهائي", en: "Final" }, when: { ar: "الأربعاء 6 كانون الثاني، 9 الصبح", en: "Wednesday, 6 January, 9 AM" } }
     ],
     place:    { ar: "قاعة النشاط المدرسي – مديرية تربية نينوى", en: "School Activity Hall – Nineveh Directorate of Education" },
     placeMap: "https://maps.app.goo.gl/Dpc1YeebSaUgXu4o6",   // رابط Google Maps للمسرح
@@ -284,8 +286,8 @@ window.AURORA = {
       id: "when",
       q: { ar: "إمتى المسابقة؟", en: "When is the competition?" },
       a: {
-        ar: "المسابقة على مرحلتين: نصف النهائي والنهائي، بيومين مختلفين راح نعلن عنهم قريباً.",
-        en: "The competition has two stages, a semi-final and a final, on two different days we'll announce soon."
+        ar: "قسّمنا المتسابقين على 3 كروبات: كروب A يوم الاثنين 4 كانون الثاني، وكروب B يوم الثلاثاء 5 كانون الثاني، وكروب C يوم الأربعاء 6 كانون الثاني. والنهائي يوم الأربعاء 6 كانون الثاني. وكل المواعيد الساعة 9 الصبح.",
+        en: "Speakers are split into 3 groups: Group A on Monday 4 January, Group B on Tuesday 5 January, Group C on Wednesday 6 January. The final is on Wednesday 6 January. All start at 9 AM."
       },
       keywords: ["امتى", "إمتى", "متى", "موعد", "وقت", "تاريخ", "يوم", "الجاية", "القادمة", "الجايه", "مسابقة", "مسابقه", "المسابقة", "فعالية", "مرحلة", "مراحل", "نصف النهائي", "النهائي", "when", "date", "time", "competition", "schedule", "final", "semi"]
     },

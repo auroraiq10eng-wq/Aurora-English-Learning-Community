@@ -84,7 +84,8 @@
     "ask.maint": { ar: "التسجيل متوقف مؤقتاً بسبب الصيانة، وراح يرجع قريباً. تابعونا على حسابات أورورا الرسمية حتى تعرفون أول ما يرجع.", en: "Registration is paused for maintenance and will be back soon. Follow Aurora's official accounts to know when it reopens." },
     "s.liveTitle": { ar: "انطلقت المسابقة!", en: "The competition has started!" },
     "s.liveText": { ar: "انسد التسجيل لأن المسابقة بدت. شكراً لكل اللي سجّلوا، ونشوفكم بفعالياتنا الجاية!", en: "Registration is closed because the competition has started. Thanks to everyone who signed up!" },
-    "s.countdown": { ar: "باقي على المسابقة", en: "Competition starts in" },
+    "s.countdown": { ar: "باقي على النهائي", en: "Time to the final" },
+    "s.cdNote": { ar: "العداد يحسب ليوم النهائي: الأربعاء 6 كانون الثاني، 9 الصبح", en: "The countdown is to the final: Wednesday 6 January, 9 AM" },
     "cd.d": { ar: "يوم", en: "Days" },
     "cd.h": { ar: "ساعة", en: "Hours" },
     "cd.m": { ar: "دقيقة", en: "Minutes" },
@@ -274,7 +275,7 @@
     if (st === null || started() || (!sessionOpen() && !inMaint() && S.status !== "closed")) return "";
     var c = cdParts(st - Date.now());
     var unit = function (k) { return '<div class="cd-unit"><strong id="cd_' + k + '">' + c[k] + "</strong><span>" + t("cd." + k) + "</span></div>"; };
-    return '<div class="countdown" role="timer"><p class="cd-label">' + t("s.countdown") + '</p><div class="cd-units">' + unit("h") + unit("m") + unit("s") + "</div></div>";
+    return '<div class="countdown" role="timer"><p class="cd-label">' + t("s.countdown") + '</p><div class="cd-units">' + unit("h") + unit("m") + unit("s") + '</div><p class="cd-note">' + t("s.cdNote") + "</p></div>";
   }
   function sessionHasDetails() { return !!(S.date || (L(S.title) && S.status !== "soon")); } /* a "soon" teaser with no date shows as a teaser */
 
@@ -295,7 +296,7 @@
   /* ---------- Render: hero buttons ---------- */
   function renderHero() {
     var first = (sessionOpen() || S.status === "closed")
-      ? btn("#sessions", t(sessionOpen() ? "hero.register" : "hero.comp"), "btn-primary") /* scroll to the session card, not the form */
+      ? btn("#sessions", t(sessionOpen() ? "hero.register" : "hero.comp"), "btn-primary btn-glow") /* scroll to the session card, not the form */
       : inMaint() ? maintBtn() : btn("#sessions", t("hero.next"), "btn-primary");
     var J = D.session || {};
     var jOpen = J.status === "open" && /^https:\/\/script\.google\.com\//.test(J.endpoint || "") && !(jStart() !== null && Date.now() >= jStart());

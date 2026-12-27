@@ -664,3 +664,23 @@ img.mark-xmas { height: auto; }
 .cd-units.cd-units-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 360px; }
 .cd-units-4 .cd-unit strong { font-size: 1.6rem; }
 .map-link { color: var(--green); text-decoration: none; border-bottom: 1px dashed currentColor; }
+
+/* countdown note: what the countdown counts to */
+.cd-note { margin: 10px 0 0; font-size: .9rem; color: var(--muted); }
+
+/* glowing hero button (competition) */
+.btn-glow { position: relative; isolation: isolate; animation: btnGlow 2.2s ease-in-out infinite; }
+.btn-glow::before {
+  content: ""; position: absolute; inset: -6px; z-index: -1; border-radius: inherit;
+  background: radial-gradient(closest-side, rgba(184,164,255,.75), rgba(184,164,255,0) 100%);
+  filter: blur(10px); opacity: .7; animation: btnHalo 2.2s ease-in-out infinite;
+}
+@keyframes btnGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184,164,255,.55), 0 0 14px 2px rgba(184,164,255,.45); }
+  50%      { box-shadow: 0 0 0 10px rgba(184,164,255,0), 0 0 30px 8px rgba(184,164,255,.75); }
+}
+@keyframes btnHalo { 0%, 100% { transform: scale(.96); opacity: .55; } 50% { transform: scale(1.12); opacity: .95; } }
+@media (prefers-reduced-motion: reduce) {
+  .btn-glow, .btn-glow::before { animation: none; }
+  .btn-glow { box-shadow: 0 0 22px 4px rgba(184,164,255,.6); }
+}
