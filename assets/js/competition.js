@@ -31,6 +31,8 @@
     "fact.date":   { ar: "الموعد", en: "When" },
     "fact.place":  { ar: "المكان", en: "Where" },
     "map":         { ar: "افتح الخريطة", en: "Open the map" },
+    "grp.see":     { ar: "شوف الأسماء", en: "See the names" },
+    "grp.close":   { ar: "سد", en: "Close" },
     "h.stages":    { ar: "الكروبات والمواعيد", en: "Groups and dates" },
     "stages.text": { ar: "قسّمنا المتسابقين على 3 كروبات، كل كروب إله يومه: كروب A الاثنين 4 كانون الثاني، كروب B الثلاثاء 5 كانون الثاني، كروب C الأربعاء 6 كانون الثاني. والنهائي يوم الأربعاء 6 كانون الثاني. وكل المواعيد الساعة 9 الصبح.", en: "Speakers are split into 3 groups, each on its own day: Group A on Monday 4 January, Group B on Tuesday 5 January, Group C on Wednesday 6 January. The final is on Wednesday 6 January. All start at 9 AM." },
     "h.prizes":    { ar: "الجوائز", en: "Prizes" },
@@ -154,14 +156,18 @@
     text("cJudging", L(C.judging));
     $("cRules").innerHTML = (C.rules || []).map(function (r) { return "<li>" + esc(L(r)) + "</li>"; }).join("");
     var facts = (C.stages && C.stages.length)
-      ? C.stages.map(function (st) { return [L(st.name), L(st.when)]; })
+      ? C.stages.map(function (st) { return [L(st.name), L(st.when), null, st.image, st.color]; })
       : [[t("fact.date"), [L(C.date), L(C.time)].filter(Boolean).join(" · ")]];
     facts.push([t("fact.place"), L(C.place), C.placeMap]);
     if (L(C.deadline)) facts.push([t("fact.deadline"), L(C.deadline)]);
     $("cFacts").innerHTML = facts.map(function (f) {
       var val = esc(f[1] || t("soon"));
       if (f[2] && f[1]) val = '<a class="c-map" href="' + esc(f[2]) + '" target="_blank" rel="noopener">' + val + ' <span aria-hidden="true">↗</span></a>';
-      return "<div><dt>" + esc(f[0]) + "</dt><dd" + (f[1] ? "" : ' class="soon"') + ">" + val + "</dd></div>";
+      var col = /^#[0-9a-f]{3,8}$/i.test(f[4] || "") ? ' style="--g:' + f[4] + '"' : "";
+      /* a group with a names picture: the whole tile is a button that opens it */
+      if (f[3]) return '<div class="c-grp"' + col + '><button type="button" data-img="' + esc(f[3]) + '" data-alt="' + esc(f[0]) + '">' +
+        "<dt>" + esc(f[0]) + "</dt><dd>" + val + '</dd><span class="c-grp-hint">' + esc(t("grp.see")) + "</span></button></div>";
+      return "<div" + (col ? ' class="c-grp c-grp-plain"' + col : "") + "><dt>" + esc(f[0]) + "</dt><dd" + (f[1] ? "" : ' class="soon"') + ">" + val + "</dd></div>";
     }).join("");
     text("cPrizes", L(C.prizes));
     var pt = C.partner || {}, pb = $("cPartner");
@@ -171,6 +177,28 @@
       if (pt.logo && $("cPLogo")) { $("cPLogo").src = pt.logo; $("cPLogo").alt = L(pt.name); $("cPLogo").hidden = false; $("cX").hidden = false; }
     }
   }
+  /* ---------- group names picture (lightbox) ---------- */
+  var lb = null, lbBack = null;
+  function closeLb() { if (!lb) return; lb.hidden = true; document.body.style.overflow = ""; if (lbBack) lbBack.focus(); }
+  function openLb(src, alt, from) {
+    if (!lb) {
+      lb = document.createElement("div");
+      lb.className = "c-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
+      lb.innerHTML = '<button type="button" class="c-lb-x"></button><a class="c-lb-a" target="_blank" rel="noopener"><img alt=""></a>';
+      document.body.appendChild(lb);
+      lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("c-lb-x")) closeLb(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLb(); });
+    }
+    var x = qs(".c-lb-x", lb); x.textContent = "✕"; x.setAttribute("aria-label", t("grp.close"));
+    var im = qs("img", lb); im.src = src; im.alt = alt; qs(".c-lb-a", lb).href = src;   /* tap the picture to open it full size and zoom */
+    lb.setAttribute("aria-label", alt);
+    lbBack = from; lb.hidden = false; document.body.style.overflow = "hidden"; x.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".c-grp button[data-img]");
+    if (b) openLb(b.getAttribute("data-img"), b.getAttribute("data-alt"), b);
+  });
+
   var pickSub = $("pickJoinSub");
   text("year", new Date().getFullYear());
 

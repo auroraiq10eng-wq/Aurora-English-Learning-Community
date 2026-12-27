@@ -149,9 +149,10 @@ window.AURORA = {
     time:     "",
     // مرحلتين: اكتب موعد كل مرحلة بـ when لما يتحدد (مثال: { ar: "الأحد \u206621/Dec\u2069 الساعة 10 الصبح", en: "Sun 21 Dec, 10 AM" })
     stages: [
-      { name: { ar: "كروب A", en: "Group A" }, when: { ar: "الاثنين 4 كانون الثاني، 9 الصبح", en: "Monday, 4 January, 9 AM" } },
-      { name: { ar: "كروب B", en: "Group B" }, when: { ar: "الثلاثاء 5 كانون الثاني، 9 الصبح", en: "Tuesday, 5 January, 9 AM" } },
-      { name: { ar: "كروب C", en: "Group C" }, when: { ar: "الأربعاء 6 كانون الثاني، 9 الصبح", en: "Wednesday, 6 January, 9 AM" } },
+      // color = لون مربع الكروب · image = صورة أسماء الكروب (تنفتح لما يدوسون على المربع)
+      { name: { ar: "كروب A", en: "Group A" }, color: "#7EE0BD", image: "assets/img/groups/group-a.webp?v=1", when: { ar: "الاثنين 4 كانون الثاني، 9 الصبح", en: "Monday, 4 January, 9 AM" } },
+      { name: { ar: "كروب B", en: "Group B" }, color: "#B8A4FF", image: "assets/img/groups/group-b.webp?v=1", when: { ar: "الثلاثاء 5 كانون الثاني، 9 الصبح", en: "Tuesday, 5 January, 9 AM" } },
+      { name: { ar: "كروب C", en: "Group C" }, color: "#F4C98B", image: "assets/img/groups/group-c.webp?v=1", when: { ar: "الأربعاء 6 كانون الثاني، 9 الصبح", en: "Wednesday, 6 January, 9 AM" } },
       { name: { ar: "النهائي", en: "Final" }, when: { ar: "الأربعاء 6 كانون الثاني، 9 الصبح", en: "Wednesday, 6 January, 9 AM" } }
     ],
     place:    { ar: "قاعة النشاط المدرسي – مديرية تربية نينوى", en: "School Activity Hall – Nineveh Directorate of Education" },
