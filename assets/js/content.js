@@ -157,8 +157,8 @@ window.AURORA = {
     ],
     // ملاحظة مميزة تطلع تحت المواعيد بصفحة التفاصيل ("" = ما تطلع)
     finalNote: {
-      ar: "📣 الخميس الساعة 11 الصبح، كل الكروبات لازم يكونون موجودين! بهاللحظة نعلن التوب 5، ونكرّم كل المشاركين، ونكشف منو أخذ المركز الأول وشنو جائزته 🏆 لا تفوّتها!",
-      en: "📣 Thursday at 11 AM, every group needs to be there! That's when we announce the top 5, honour every participant, and reveal who takes first place and the prize 🏆 Don't miss it!"
+      ar: "📣 الخميس الساعة 11 الصبح، كل الكروبات لازم يكونون موجودين! بهاللحظة نعلن التوب 5، ونكرّم كل المشاركين، ونكشف منو أخذ المركز الأول. لا تفوّتها!",
+      en: "📣 Thursday at 11 AM, every group needs to be there! That's when we announce the top 5, honour every participant, and reveal who takes first place. Don't miss it!"
     },
     place:    { ar: "قاعة النشاط المدرسي – مديرية تربية نينوى", en: "School Activity Hall – Nineveh Directorate of Education" },
     placeMap: "https://maps.app.goo.gl/Dpc1YeebSaUgXu4o6",   // رابط Google Maps للمسرح
