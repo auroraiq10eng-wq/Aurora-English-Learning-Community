@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>نموذج إعلان النتائج | أورورا</title>
+<link rel="icon" href="assets/img/favicon-32.png">
+<style>
+@font-face { font-family: "Readex"; font-weight: 160 700; font-display: swap; src: url("assets/fonts/readex-pro-arabic-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Readex"; font-weight: 160 700; font-display: swap; src: url("assets/fonts/readex-pro-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF; }
+:root {
+  --bg: #120E1B; --panel: #1E1829; --line: #3A3150; --text: #F5F1FF; --muted: #B7ADCB;
+  --judge: #B9A3F5; --crowd: #72D6B0; --gold: #F4C98B; --silver: #D9DEEA; --bronze: #E3A46F;
+  --A: #7EE0BD; --B: #B8A4FF; --C: #F4C98B;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: "Readex", system-ui, sans-serif; background: radial-gradient(120% 80% at 50% -10%, #2C2142 0%, var(--bg) 60%); color: var(--text); overflow: hidden; }
+.stage { position: fixed; inset: 0; display: grid; grid-template-rows: auto 1fr auto; padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: clamp(1rem, 2.2vw, 1.4rem); }
+.brand img { width: clamp(34px, 4vw, 48px); height: auto; }
+.legend { display: flex; gap: 14px; font-size: clamp(.8rem, 1.5vw, 1rem); color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-inline-end: 6px; vertical-align: -1px; }
+.demo-tag { font-size: .75rem; padding: 3px 10px; border-radius: 999px; background: #3A2C14; color: var(--gold); border: 1px solid #6B5326; }
+
+.view { position: relative; min-height: 0; display: grid; place-items: center; }
+.screen { position: absolute; inset: 0; overflow: hidden; display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+.screen.on { opacity: 1; pointer-events: auto; }
+
+/* intro */
+.intro { text-align: center; max-width: 760px; padding: 0 8px; }
+.intro h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 5vw, 3.4rem); line-height: 1.25; }
+.intro p { margin: 0 auto 8px; color: var(--muted); font-size: clamp(.95rem, 2vw, 1.2rem); line-height: 1.8; max-width: 60ch; }
+.formula { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 22px; font-weight: 700; font-size: clamp(1rem, 2.4vw, 1.4rem); }
+.formula span { padding: 6px 14px; border-radius: 12px; }
+.f-j { background: rgba(185,163,245,.16); color: var(--judge); border: 1px solid rgba(185,163,245,.5); }
+.f-c { background: rgba(114,214,176,.14); color: var(--crowd); border: 1px solid rgba(114,214,176,.5); }
+.f-t { background: #2A2238; border: 1px solid var(--line); }
+.go { font: inherit; font-weight: 700; font-size: clamp(1rem, 2.4vw, 1.3rem); padding: 14px 34px; border-radius: 999px; border: 0; background: var(--judge); color: #171321; cursor: pointer; box-shadow: 0 0 30px rgba(185,163,245,.45); }
+
+/* list of ranks (last → 6th) */
+.listwrap { width: min(980px, 100%); height: 100%; min-height: 0; overflow: hidden; display: grid; grid-template-rows: auto 1fr; gap: 10px; padding-top: 8px; }
+.list-h { display: flex; justify-content: space-between; align-items: baseline; color: var(--muted); font-size: clamp(.85rem, 1.6vw, 1.05rem); }
+.list-h b { color: var(--text); font-size: clamp(1.05rem, 2.2vw, 1.5rem); }
+.list { min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 8px; mask-image: linear-gradient(#000 82%, transparent); }
+.row { display: grid; grid-template-columns: auto 1fr minmax(90px, 32%) auto; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); animation: rowIn .7s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes rowIn { from { opacity: 0; transform: translateY(-18px) scale(.98); } to { opacity: 1; transform: none; } }
+.rank { width: 2.4em; height: 2.4em; border-radius: 50%; display: grid; place-items: center; background: #2A2238; font-weight: 700; font-size: clamp(.85rem, 1.6vw, 1.05rem); }
+.who { min-width: 0; }
+.who b { display: block; font-size: clamp(.95rem, 2vw, 1.25rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip { display: inline-block; margin-top: 2px; padding: 0 8px; border-radius: 999px; font-size: .75rem; font-weight: 700; color: #171321; }
+.bar { position: relative; height: 12px; border-radius: 999px; background: #2A2238; overflow: hidden; display: flex; direction: rtl; }
+.bar .j { background: var(--judge); width: 0; transition: width 1s ease; }
+.bar .c { background: var(--crowd); width: 0; transition: width 1s ease .15s; }
+.pct { font-weight: 700; font-variant-numeric: tabular-nums; font-size: clamp(1rem, 2.2vw, 1.35rem); min-width: 4.2em; text-align: left; direction: ltr; }
+
+/* top-5 interstitial */
+.big { text-align: center; }
+.big h2 { margin: 0; font-size: clamp(2.4rem, 9vw, 6rem); line-height: 1.1; background: linear-gradient(90deg, var(--judge), var(--gold), var(--crowd)); -webkit-background-clip: text; background-clip: text; color: transparent; animation: pop 1s cubic-bezier(.2,1.4,.4,1) both; }
+.big p { color: var(--muted); font-size: clamp(1rem, 2.4vw, 1.4rem); margin: 10px 0 0; }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* spotlight card for 5..1 */
+.spot { width: min(760px, 100%); text-align: center; padding: clamp(18px, 4vw, 40px); border-radius: 28px; background: linear-gradient(180deg, #261E35, #1B1526); border: 2px solid var(--tone, var(--line)); box-shadow: 0 0 60px color-mix(in srgb, var(--tone, #000) 35%, transparent); position: relative; overflow: hidden; }
+.spot .place { font-size: clamp(1rem, 2.4vw, 1.4rem); color: var(--tone); font-weight: 700; letter-spacing: .02em; }
+.spot .num { font-size: clamp(4rem, 16vw, 9rem); line-height: 1; font-weight: 700; color: var(--tone); text-shadow: 0 0 40px color-mix(in srgb, var(--tone) 60%, transparent); }
+.spot .name { font-size: clamp(1.6rem, 6vw, 3.4rem); font-weight: 700; margin: 8px 0 6px; }
+.spot .chip { font-size: .9rem; padding: 2px 12px; }
+.spot .bar { height: 18px; margin: 18px auto 10px; max-width: 520px; }
+.spot .pct { text-align: center; font-size: clamp(1.8rem, 6vw, 3.2rem); min-width: 0; }
+.spot .split { color: var(--muted); font-size: clamp(.85rem, 1.8vw, 1.05rem); }
+/* each of the top 5 enters in its own way */
+.in-5 { animation: in5 .9s cubic-bezier(.2,.9,.2,1) both; }
+@keyframes in5 { from { transform: translateX(-60%); opacity: 0; } to { transform: none; opacity: 1; } }
+.in-4 { animation: in4 1s cubic-bezier(.2,.9,.2,1) both; }
+@keyframes in4 { from { transform: perspective(900px) rotateX(80deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.in-3 { animation: in3 1.1s cubic-bezier(.2,1.3,.4,1) both; }
+@keyframes in3 { from { transform: scale(.3) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.in-2 { animation: in2 1.2s ease both; }
+@keyframes in2 { from { transform: translateY(40px); opacity: 0; filter: blur(10px); } to { transform: none; opacity: 1; filter: none; } }
+.in-2::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); animation: shine 1.6s ease 1s; }
+@keyframes shine { to { transform: translateX(120%); } }
+.in-1 { animation: in1 1.4s cubic-bezier(.2,1.2,.3,1) both; }
+@keyframes in1 { 0% { transform: scale(.2); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: none; } }
+
+/* first place: rays + suspense */
+.rays { position: absolute; inset: -40%; background: repeating-conic-gradient(from 0deg, rgba(244,201,139,.16) 0 8deg, transparent 8deg 20deg); animation: spin 18s linear infinite; z-index: 0; opacity: 0; transition: opacity 1s; }
+.rays.on { opacity: 1; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.suspense { text-align: center; }
+.suspense h2 { font-size: clamp(1.8rem, 6vw, 4rem); margin: 0; }
+.dots span { display: inline-block; width: 14px; height: 14px; margin: 18px 6px 0; border-radius: 50%; background: var(--gold); animation: blink 1.2s infinite; }
+.dots span:nth-child(2) { animation-delay: .2s; } .dots span:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%, 100% { opacity: .2; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } }
+.dim { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity 1.2s; z-index: 1; }
+.dim.on { opacity: .55; }
+.screen.front { z-index: 2; }
+canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+/* final podium */
+.podium { width: min(820px, 100%); display: grid; gap: 10px; }
+.podium h2 { text-align: center; margin: 0 0 6px; font-size: clamp(1.4rem, 4vw, 2.4rem); }
+.podium .row { animation-duration: .6s; }
+.podium .row:first-of-type { border-color: var(--gold); box-shadow: 0 0 30px rgba(244,201,139,.25); }
+
+/* bottom controls */
+.ctrl { position: relative; z-index: 6; display: flex; justify-content: center; align-items: center; gap: 12px; padding-top: 10px; }
+.next { font: inherit; font-weight: 700; padding: 10px 26px; border-radius: 999px; border: 1px solid var(--line); background: #241D31; color: var(--text); cursor: pointer; }
+.next[hidden] { display: none; }
+.hint { color: var(--muted); font-size: .85rem; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+@media (max-width: 560px) {
+  .row { grid-template-columns: auto 1fr auto; }
+  .row .bar { grid-column: 1 / -1; order: 5; }
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <header class="top">
+    <div class="brand"><img src="assets/img/aurora-mark.png" alt="">نتائج مسابقة أورورا للخطابة <span class="demo-tag">نموذج تجريبي</span></div>
+    <div class="legend"><span><i style="background:var(--judge)"></i>الحكام 65%</span><span><i style="background:var(--crowd)"></i>الجمهور 35%</span></div>
+  </header>
+
+  <main class="view">
+    <section class="screen on" id="sIntro">
+      <div class="intro">
+        <h1>انتهى التصويت 🎤<br>هسه نكشف النتائج</h1>
+        <p>نسبة كل متسابق تتكوّن من جزئين:</p>
+        <div class="formula"><span class="f-j">الحكام 65%</span><span>+</span><span class="f-c">الجمهور 35%</span><span>=</span><span class="f-t">المجموع من 100%</span></div>
+        <p>نبدي من آخر واحد وننطلع لفوك، وبعدين التوب 5 واحد واحد، وآخر شي المركز الأول.</p>
+        <p style="font-size:.9rem">(الأسماء والأرقام هنا وهمية، بس للتوضيح)</p>
+        <button class="go" id="start" type="button">ابدأ الإعلان</button>
+      </div>
+    </section>
+
+    <section class="screen" id="sList">
+      <div class="listwrap">
+        <div class="list-h"><b>الترتيب من الأخير ⬆</b><span id="listCount"></span></div>
+        <div class="list" id="list"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="sTop">
+      <div class="big"><h2>التوب 5 ✨</h2><p>هسه نكشف الخمسة الأوائل، واحد واحد</p></div>
+    </section>
+
+    <section class="screen" id="sSpot"><div id="spot"></div></section>
+
+    <section class="screen front" id="sSusp">
+      <div class="suspense"><h2>والمركز الأول هو…</h2><div class="dots"><span></span><span></span><span></span></div></div>
+    </section>
+
+    <section class="screen" id="sPodium"><div class="podium" id="podium"></div></section>
+  </main>
+
+  <footer class="ctrl">
+    <button class="next" id="next" type="button" hidden>التالي ⟵</button>
+    <span class="hint" id="hint"></span>
+  </footer>
+</div>
+<div class="dim" id="dim"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+(function () {
+  "use strict";
+  /* ---------- demo data (made-up names) ---------- */
+  var people = [
+    ["علي حسن محمد","A",22],["سارة أحمد يونس","B",31],["يوسف خالد عمر","C",9],["مريم سعد جاسم","A",44],
+    ["حسين علي كاظم","B",12],["نور محمد صالح","C",27],["زيد عمار فاضل","A",6],["رنا وليد حامد","B",18],
+    ["عمر فراس ناظم","C",15],["هبة ماجد سالم","A",11],["أحمد رعد يحيى","B",25],["دعاء قاسم إبراهيم","C",8],
+    ["مصطفى نبيل طه","A",14],["زينب حيدر عباس","B",20],["كرار سامي نوري","C",5],["تبارك أيمن غانم","A",17],
+    ["محمد ليث عادل","B",10],["آية بشار حازم","C",13],["سجاد مهند رياض","A",4],["لمى عماد شاكر","B",19]
+  ];
+  /* the judges agree on a top 5, in order */
+  var judgesTop = ["رنا وليد حامد", "مريم سعد جاسم", "عمر فراس ناظم", "أحمد رعد يحيى", "تبارك أيمن غانم"];
+  var JP = [65, 52, 39, 26, 13];
+  var totalVotes = people.reduce(function (s, p) { return s + p[2]; }, 0);
+  var rows = people.map(function (p) {
+    var k = judgesTop.indexOf(p[0]);
+    var j = k >= 0 ? JP[k] : 0, c = 35 * p[2] / totalVotes;
+    return { name: p[0], group: p[1], votes: p[2], j: j, c: c, t: j + c };
+  }).sort(function (a, b) { return b.t - a.t; });
+  rows.forEach(function (r, i) { r.rank = i + 1; });
+  var N = rows.length;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var GCOL = { A: "var(--A)", B: "var(--B)", C: "var(--C)" };
+  function f1(x) { return x.toFixed(1) + "%"; }
+  function show(id) { document.querySelectorAll(".screen").forEach(function (s) { s.classList.toggle("on", s.id === id); }); }
+  var FAST = /[?&]fast/.test(location.search) ? 0.05 : 1;
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms * FAST); }); }
+  var nextResolve = null;
+  function nextClick(label, hint) {
+    var b = $("next"); b.hidden = false; b.textContent = label || "التالي ⟵"; $("hint").textContent = hint || "";
+    return new Promise(function (r) { nextResolve = function () { b.hidden = true; $("hint").textContent = ""; nextResolve = null; r(); }; });
+  }
+  $("next").onclick = function () { if (nextResolve) nextResolve(); };
+  document.addEventListener("keydown", function (e) { if ((e.key === " " || e.key === "Enter" || e.key === "ArrowLeft") && nextResolve) { e.preventDefault(); nextResolve(); } });
+
+  function rowHtml(r) {
+    return '<div class="rank">' + r.rank + '</div>' +
+      '<div class="who"><b>' + r.name + '</b><span class="chip" style="background:' + GCOL[r.group] + '">كروب ' + r.group + '</span></div>' +
+      '<div class="bar"><span class="j"></span><span class="c"></span></div>' +
+      '<div class="pct">' + f1(r.t) + '</div>';
+  }
+  function fillBar(el, r) { requestAnimationFrame(function () { requestAnimationFrame(function () { el.querySelector(".j").style.width = r.j + "%"; el.querySelector(".c").style.width = r.c + "%"; }); }); }
+  function countUp(el, to, ms) {
+    var t0 = performance.now();
+    (function step(t) { var k = Math.min(1, (t - t0) / ms); el.textContent = f1(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); })(t0);
+  }
+
+  /* ---------- confetti ---------- */
+  var cv = $("confetti"), cx = cv.getContext("2d"), parts = [], running = false;
+  function confetti() {
+    var w = cv.width = innerWidth * devicePixelRatio, h = cv.height = innerHeight * devicePixelRatio;
+    var cols = ["#F4C98B", "#B9A3F5", "#72D6B0", "#FFFFFF", "#FF9FB2"];
+    for (var i = 0; i < 260; i++) parts.push({ x: Math.random() * w, y: -Math.random() * h * .6, vx: (Math.random() - .5) * 4, vy: 2 + Math.random() * 5, s: (6 + Math.random() * 8) * devicePixelRatio, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[i % cols.length] });
+    if (!running) { running = true; requestAnimationFrame(tick); }
+    function tick() {
+      cx.clearRect(0, 0, w, h);
+      parts.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.vy += .03; p.r += p.vr; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); });
+      parts = parts.filter(function (p) { return p.y < h + 40; });
+      if (parts.length) requestAnimationFrame(tick); else { running = false; cx.clearRect(0, 0, w, h); }
+    }
+  }
+
+  var PLACE = { 5: ["المركز الخامس", "#B9A3F5"], 4: ["المركز الرابع", "#72D6B0"], 3: ["المركز الثالث", "var(--bronze)"], 2: ["المركز الثاني", "var(--silver)"], 1: ["المركز الأول 🏆", "var(--gold)"] };
+  function spotlight(r) {
+    var p = PLACE[r.rank];
+    $("spot").innerHTML = '<div class="spot in-' + r.rank + '" style="--tone:' + p[1] + '">' +
+      (r.rank === 1 ? '<div class="rays" id="rays"></div>' : "") +
+      '<div style="position:relative;z-index:1">' +
+      '<div class="place">' + p[0] + '</div><div class="num">' + r.rank + '</div>' +
+      '<div class="name">' + r.name + '</div><span class="chip" style="background:' + GCOL[r.group] + '">كروب ' + r.group + '</span>' +
+      '<div class="bar"><span class="j"></span><span class="c"></span></div>' +
+      '<div class="pct" id="spotPct">0.0%</div>' + '</div></div>';
+    show("sSpot");
+    setTimeout(function () { fillBar($("spot"), r); countUp($("spotPct"), r.t, 1600); }, r.rank === 1 ? 900 : 600);
+  }
+
+  async function run() {
+    /* 1) last → 6th, one by one */
+    show("sList");
+    var list = $("list"), rest = rows.slice(5).reverse();
+    for (var i = 0; i < rest.length; i++) {
+      var r = rest[i], el = document.createElement("div");
+      el.className = "row"; el.innerHTML = rowHtml(r);
+      list.insertBefore(el, list.firstChild); fillBar(el, r);
+      $("listCount").textContent = "المركز " + r.rank + " من " + N;
+      await wait(rest.length - i <= 3 ? 2200 : 1300);   /* slower as we get close to the top 5 */
+    }
+    await nextClick("كمّل للتوب 5 ⟵", "اضغط لما تكونون جاهزين");
+    /* 2) top 5 */
+    show("sTop"); await wait(2600);
+    for (var k = 5; k >= 2; k--) { spotlight(rows[k - 1]); await nextClick(k === 2 ? "والمركز الأول… ⟵" : "التالي ⟵"); }
+    /* 3) first place */
+    $("dim").classList.add("on"); show("sSusp"); await wait(3500);
+    $("dim").classList.remove("on");
+    spotlight(rows[0]);
+    setTimeout(function () { var rays = $("rays"); if (rays) rays.classList.add("on"); confetti(); setTimeout(confetti, 1200); }, 900);
+    await nextClick("شوف التوب 5 ⟵");
+    /* 4) podium */
+    var pod = $("podium"); pod.innerHTML = "<h2>🏆 التوب 5</h2>";
+    show("sPodium");
+    for (var m = 0; m < 5; m++) { var e2 = document.createElement("div"); e2.className = "row"; e2.style.animationDelay = (m * .25) + "s"; e2.innerHTML = rowHtml(rows[m]); pod.appendChild(e2); fillBar(e2, rows[m]); }
+    await nextClick("عيد النموذج ↻");
+    location.reload();
+  }
+  $("start").onclick = function () { run(); };
+})();
+</script>
+</body>
+</html>
