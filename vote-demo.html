@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>نموذج التصويت | أورورا</title>
+<link rel="icon" href="assets/img/favicon-32.png">
+<style>
+@font-face { font-family: "Readex"; font-weight: 160 700; font-display: swap; src: url("assets/fonts/readex-pro-arabic-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Readex"; font-weight: 160 700; font-display: swap; src: url("assets/fonts/readex-pro-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF; }
+:root { --bg: #151020; --panel: #1F1929; --panel2: #271F34; --line: #3A3150; --text: #F5F1FF; --muted: #B7ADCB; --purple: #B9A3F5; --green: #72D6B0; --gold: #F4C98B; --A: #7EE0BD; --B: #B8A4FF; --C: #F4C98B; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "Readex", system-ui, sans-serif; background: radial-gradient(120% 60% at 50% -10%, #2C2142, var(--bg) 60%) fixed; color: var(--text); min-height: 100vh; }
+.wrap { max-width: 640px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 120px max(16px, env(safe-area-inset-left)); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.brand img { width: 36px; }
+.tag { font-size: .72rem; padding: 3px 10px; border-radius: 999px; background: #3A2C14; color: var(--gold); border: 1px solid #6B5326; }
+h1 { margin: 18px 0 4px; font-size: clamp(1.5rem, 6vw, 2.1rem); line-height: 1.3; }
+.lead { margin: 0 0 6px; color: var(--muted); line-height: 1.8; }
+.open { display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 14px; padding: 5px 12px; border-radius: 999px; background: rgba(114,214,176,.12); color: var(--green); font-weight: 600; font-size: .9rem; }
+.open::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(114,214,176,.6); animation: pulse 1.6s infinite; }
+@keyframes pulse { to { box-shadow: 0 0 0 10px rgba(114,214,176,0); } }
+.tools { position: sticky; top: 0; z-index: 5; padding: 10px 0; background: linear-gradient(var(--bg) 75%, transparent); }
+.search { width: 100%; font: inherit; font-size: 1rem; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+.search:focus { outline: 2px solid var(--purple); outline-offset: 1px; }
+.chips { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; }
+.chips button { font: inherit; font-weight: 600; font-size: .9rem; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; white-space: nowrap; }
+.chips button[aria-pressed="true"] { background: var(--c, var(--purple)); color: #171321; border-color: transparent; }
+.list { display: grid; gap: 8px; margin-top: 4px; }
+.card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--panel); color: inherit; font: inherit; text-align: inherit; cursor: pointer; transition: border-color .2s, background .2s, transform .15s; }
+.card:active { transform: scale(.99); }
+.card .av { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #171321; background: var(--g); }
+.card b { display: block; font-size: 1.05rem; }
+.card small { color: var(--muted); }
+.card .tick { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: .9rem; color: transparent; }
+.card[aria-pressed="true"] { border-color: var(--purple); background: var(--panel2); box-shadow: 0 0 0 3px rgba(185,163,245,.18); }
+.card[aria-pressed="true"] .tick { background: var(--purple); border-color: var(--purple); color: #171321; }
+.empty { text-align: center; color: var(--muted); padding: 30px 0; }
+.bar { position: fixed; inset: auto 0 0; z-index: 10; padding: 12px max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); background: linear-gradient(transparent, var(--bg) 30%); }
+.bar .in { max-width: 640px; margin: 0 auto; }
+.vote { width: 100%; font: inherit; font-weight: 700; font-size: 1.1rem; padding: 15px; border-radius: 999px; border: 0; background: var(--purple); color: #171321; cursor: pointer; box-shadow: 0 8px 30px rgba(185,163,245,.35); }
+.vote:disabled { background: #3A3150; color: var(--muted); box-shadow: none; cursor: default; }
+/* confirm sheet */
+.sheet { position: fixed; inset: 0; z-index: 20; display: grid; align-items: end; background: rgba(8,6,12,.7); }
+.sheet[hidden] { display: none; }
+.sheet .box { max-width: 640px; width: 100%; margin: 0 auto; padding: 22px 20px max(20px, env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; background: var(--panel); border: 1px solid var(--line); animation: up .3s ease both; }
+@keyframes up { from { transform: translateY(40px); opacity: 0; } }
+.box h2 { margin: 0 0 6px; font-size: 1.3rem; }
+.box p { margin: 0 0 16px; color: var(--muted); line-height: 1.8; }
+.box .who { color: var(--text); font-weight: 700; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ghost { font: inherit; font-weight: 600; padding: 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; }
+/* done */
+.done { text-align: center; padding: 40px 10px; }
+.done .ok { width: 90px; height: 90px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; font-size: 2.6rem; background: var(--green); color: #171321; animation: pop .6s cubic-bezier(.2,1.4,.4,1) both; box-shadow: 0 0 40px rgba(114,214,176,.4); }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } }
+.done h2 { margin: 0 0 8px; font-size: 1.6rem; }
+.done p { color: var(--muted); line-height: 1.8; margin: 0 0 6px; }
+.done .who { color: var(--text); font-weight: 700; font-size: 1.2rem; }
+.reset { margin-top: 26px; font: inherit; font-size: .85rem; padding: 8px 16px; border-radius: 999px; border: 1px dashed #6B5326; background: transparent; color: var(--gold); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><img src="assets/img/aurora-mark.png" alt="">أورورا</div>
+    <span class="tag">نموذج تجريبي</span>
+  </header>
+
+  <div id="app">
+    <h1>صوّت لمتسابقك المفضّل 🎤</h1>
+    <p class="lead">اختار متسابق واحد بس. صوتك يدخل بـ 35% من النتيجة، والـ 65% للحكام.</p>
+    <span class="open">التصويت مفتوح لحد يوم النهائي</span>
+
+    <div class="tools">
+      <input class="search" id="q" type="search" placeholder="دوّر باسم المتسابق" autocomplete="off">
+      <div class="chips" id="chips">
+        <button type="button" data-g="" aria-pressed="true">الكل</button>
+        <button type="button" data-g="A" style="--c:var(--A)" aria-pressed="false">كروب A</button>
+        <button type="button" data-g="B" style="--c:var(--B)" aria-pressed="false">كروب B</button>
+        <button type="button" data-g="C" style="--c:var(--C)" aria-pressed="false">كروب C</button>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+
+<div class="bar" id="bar"><div class="in"><button class="vote" id="vote" type="button" disabled>اختار متسابق</button></div></div>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh">
+  <div class="box">
+    <h2 id="sh">متأكد؟</h2>
+    <p>راح تصوّت لـ <span class="who" id="shName"></span>. تكدر تصوّت <b>مرة وحدة بس</b>، وما تكدر تغيّر بعدين.</p>
+    <div class="row2"><button class="vote" id="yes" type="button">إي، صوّت</button><button class="ghost" id="no" type="button">رجوع</button></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  /* made-up names, same as the results demo */
+  var P = [
+    ["علي حسن محمد","A"],["سارة أحمد يونس","B"],["يوسف خالد عمر","C"],["مريم سعد جاسم","A"],
+    ["حسين علي كاظم","B"],["نور محمد صالح","C"],["زيد عمار فاضل","A"],["رنا وليد حامد","B"],
+    ["عمر فراس ناظم","C"],["هبة ماجد سالم","A"],["أحمد رعد يحيى","B"],["دعاء قاسم إبراهيم","C"],
+    ["مصطفى نبيل طه","A"],["زينب حيدر عباس","B"],["كرار سامي نوري","C"],["تبارك أيمن غانم","A"],
+    ["محمد ليث عادل","B"],["آية بشار حازم","C"],["سجاد مهند رياض","A"],["لمى عماد شاكر","B"]
+  ];
+  var KEY = "aurora-vote-demo";
+  var $ = function (id) { return document.getElementById(id); };
+  var pick = null, group = "", q = "";
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) {} }
+  function norm(s) { return String(s).replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").trim(); }
+
+  function render() {
+    var items = P.filter(function (p) { return (!group || p[1] === group) && (!q || norm(p[0]).indexOf(norm(q)) >= 0); });
+    $("list").innerHTML = items.length ? items.map(function (p) {
+      return '<button type="button" class="card" style="--g:var(--' + p[1] + ')" data-n="' + p[0] + '" aria-pressed="' + (pick === p[0]) + '">' +
+        '<span class="av">' + p[0].charAt(0) + '</span><span><b>' + p[0] + '</b><small>كروب ' + p[1] + '</small></span><span class="tick">✓</span></button>';
+    }).join("") : '<p class="empty">ماكو اسم هيج. جرّب تكتب جزء من الاسم.</p>';
+    var v = $("vote"); v.disabled = !pick; v.textContent = pick ? "صوّت لـ " + pick : "اختار متسابق";
+  }
+  $("list").addEventListener("click", function (e) {
+    var c = e.target.closest(".card"); if (!c) return;
+    pick = pick === c.dataset.n ? null : c.dataset.n; render();
+  });
+  $("q").addEventListener("input", function () { q = this.value; render(); });
+  $("chips").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    group = b.dataset.g;
+    Array.prototype.forEach.call(this.children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    render();
+  });
+  $("vote").onclick = function () { if (!pick) return; $("shName").textContent = pick; $("sheet").hidden = false; $("yes").focus(); };
+  $("no").onclick = function () { $("sheet").hidden = true; };
+  $("sheet").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
+  $("yes").onclick = function () { set(pick); $("sheet").hidden = true; done(pick); };
+
+  function done(name) {
+    $("bar").hidden = true;
+    $("app").innerHTML = '<div class="done"><div class="ok">✓</div><h2>انحسب صوتك!</h2>' +
+      '<p>صوّتت لـ</p><p class="who">' + name + '</p>' +
+      '<p>شكراً إلك 💜 النتيجة تنعلن يوم النهائي، الخميس 7 كانون الثاني الساعة 11 الصبح.</p>' +
+      '<button class="reset" id="reset" type="button">↻ صفّر التجربة (موجود بالنموذج بس)</button></div>';
+    $("reset").onclick = function () { set(null); location.reload(); };
+  }
+
+  var prev = get();
+  if (prev) done(prev); else render();
+})();
+</script>
+</body>
+</html>
