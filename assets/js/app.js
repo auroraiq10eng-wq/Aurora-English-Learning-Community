@@ -85,7 +85,7 @@
     "s.liveTitle": { ar: "انطلقت المسابقة!", en: "The competition has started!" },
     "s.liveText": { ar: "انسد التسجيل لأن المسابقة بدت. شكراً لكل اللي سجّلوا، ونشوفكم بفعالياتنا الجاية!", en: "Registration is closed because the competition has started. Thanks to everyone who signed up!" },
     "s.countdown": { ar: "باقي على النهائي", en: "Time to the final" },
-    "s.cdNote": { ar: "العداد يحسب ليوم النهائي: الأربعاء 6 كانون الثاني، 9 الصبح", en: "The countdown is to the final: Wednesday 6 January, 9 AM" },
+    "s.cdNote": { ar: "العداد يحسب ليوم النهائي: الخميس 7 كانون الثاني، 11 الصبح", en: "The countdown is to the final: Thursday 7 January, 11 AM" },
     "cd.d": { ar: "يوم", en: "Days" },
     "cd.h": { ar: "ساعة", en: "Hours" },
     "cd.m": { ar: "دقيقة", en: "Minutes" },

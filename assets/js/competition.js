@@ -34,7 +34,7 @@
     "grp.see":     { ar: "شوف الأسماء", en: "See the names" },
     "grp.close":   { ar: "سد", en: "Close" },
     "h.stages":    { ar: "الكروبات والمواعيد", en: "Groups and dates" },
-    "stages.text": { ar: "قسّمنا المتسابقين على 3 كروبات، كل كروب إله يومه: كروب A الاثنين 4 كانون الثاني، كروب B الثلاثاء 5 كانون الثاني، كروب C الأربعاء 6 كانون الثاني. والنهائي يوم الأربعاء 6 كانون الثاني. وكل المواعيد الساعة 9 الصبح.", en: "Speakers are split into 3 groups, each on its own day: Group A on Monday 4 January, Group B on Tuesday 5 January, Group C on Wednesday 6 January. The final is on Wednesday 6 January. All start at 9 AM." },
+    "stages.text": { ar: "قسّمنا المتسابقين على 3 كروبات، كل كروب إله يومه: كروب A الاثنين 4 كانون الثاني، كروب B الثلاثاء 5 كانون الثاني، كروب C الخميس 7 كانون الثاني، كلهم الساعة 9 الصبح. والنهائي يوم الخميس 7 كانون الثاني الساعة 11 الصبح.", en: "Speakers are split into 3 groups, each on its own day: Group A on Monday 4 January, Group B on Tuesday 5 January, Group C on Thursday 7 January, all at 9 AM. The final is on Thursday 7 January at 11 AM." },
     "h.prizes":    { ar: "الجوائز", en: "Prizes" },
     "fact.deadline": { ar: "آخر يوم للتسجيل", en: "Register by" },
     "soon":        { ar: "يُعلن قريباً", en: "To be announced" },
@@ -160,6 +160,9 @@
       : [[t("fact.date"), [L(C.date), L(C.time)].filter(Boolean).join(" · ")]];
     facts.push([t("fact.place"), L(C.place), C.placeMap]);
     if (L(C.deadline)) facts.push([t("fact.deadline"), L(C.deadline)]);
+    var fn = $("cFinalNote");
+    if (!fn) { fn = document.createElement("p"); fn.id = "cFinalNote"; fn.className = "c-final-note"; $("cFacts").insertAdjacentElement("afterend", fn); }
+    fn.textContent = L(C.finalNote); fn.hidden = !L(C.finalNote);
     $("cFacts").innerHTML = facts.map(function (f) {
       var val = esc(f[1] || t("soon"));
       if (f[2] && f[1]) val = '<a class="c-map" href="' + esc(f[2]) + '" target="_blank" rel="noopener">' + val + ' <span aria-hidden="true">↗</span></a>';

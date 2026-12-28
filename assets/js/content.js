@@ -25,7 +25,7 @@ window.AURORA = {
     date: "",
     time: "",
     // وقت بدء الجلسة بتوقيت بغداد: يظهر عداد تنازلي، وعند الوصول يُغلق التسجيل تلقائياً
-    startsAt: "2027-01-06T09:00:00+03:00",   // العداد يحسب ليوم النهائي
+    startsAt: "2027-01-07T11:00:00+03:00",   // العداد يحسب ليوم النهائي
     location:    { ar: "", en: "" },
     description: { ar: "", en: "" },
     // رسالة قصيرة تظهر في بطاقة الجلسة
@@ -152,9 +152,14 @@ window.AURORA = {
       // color = لون مربع الكروب · image = صورة أسماء الكروب (تنفتح لما يدوسون على المربع)
       { name: { ar: "كروب A", en: "Group A" }, color: "#7EE0BD", image: "assets/img/groups/group-a.webp?v=1", when: { ar: "الاثنين 4 كانون الثاني، 9 الصبح", en: "Monday, 4 January, 9 AM" } },
       { name: { ar: "كروب B", en: "Group B" }, color: "#B8A4FF", image: "assets/img/groups/group-b.webp?v=1", when: { ar: "الثلاثاء 5 كانون الثاني، 9 الصبح", en: "Tuesday, 5 January, 9 AM" } },
-      { name: { ar: "كروب C", en: "Group C" }, color: "#F4C98B", image: "assets/img/groups/group-c.webp?v=1", when: { ar: "الأربعاء 6 كانون الثاني، 9 الصبح", en: "Wednesday, 6 January, 9 AM" } },
-      { name: { ar: "النهائي", en: "Final" }, when: { ar: "الأربعاء 6 كانون الثاني، 9 الصبح", en: "Wednesday, 6 January, 9 AM" } }
+      { name: { ar: "كروب C", en: "Group C" }, color: "#F4C98B", image: "assets/img/groups/group-c.webp?v=1", when: { ar: "الخميس 7 كانون الثاني، 9 الصبح", en: "Thursday, 7 January, 9 AM" } },
+      { name: { ar: "النهائي", en: "Final" }, when: { ar: "الخميس 7 كانون الثاني، 11 الصبح", en: "Thursday, 7 January, 11 AM" } }
     ],
+    // ملاحظة مميزة تطلع تحت المواعيد بصفحة التفاصيل ("" = ما تطلع)
+    finalNote: {
+      ar: "📣 الخميس الساعة 11 الصبح، كل الكروبات لازم يكونون موجودين! بهاللحظة نعلن التوب 5، ونكرّم كل المشاركين، ونكشف منو أخذ المركز الأول وشنو جائزته 🏆 لا تفوّتها!",
+      en: "📣 Thursday at 11 AM, every group needs to be there! That's when we announce the top 5, honour every participant, and reveal who takes first place and the prize 🏆 Don't miss it!"
+    },
     place:    { ar: "قاعة النشاط المدرسي – مديرية تربية نينوى", en: "School Activity Hall – Nineveh Directorate of Education" },
     placeMap: "https://maps.app.goo.gl/Dpc1YeebSaUgXu4o6",   // رابط Google Maps للمسرح
     prizes:   { ar: "تكريم للمراكز الخمسة الأولى، والمركز الأول إله جائزة خاصة نعلن عنها قريباً.",
@@ -287,8 +292,8 @@ window.AURORA = {
       id: "when",
       q: { ar: "إمتى المسابقة؟", en: "When is the competition?" },
       a: {
-        ar: "قسّمنا المتسابقين على 3 كروبات: كروب A يوم الاثنين 4 كانون الثاني، وكروب B يوم الثلاثاء 5 كانون الثاني، وكروب C يوم الأربعاء 6 كانون الثاني. والنهائي يوم الأربعاء 6 كانون الثاني. وكل المواعيد الساعة 9 الصبح.",
-        en: "Speakers are split into 3 groups: Group A on Monday 4 January, Group B on Tuesday 5 January, Group C on Wednesday 6 January. The final is on Wednesday 6 January. All start at 9 AM."
+        ar: "قسّمنا المتسابقين على 3 كروبات: كروب A يوم الاثنين 4 كانون الثاني، وكروب B يوم الثلاثاء 5 كانون الثاني، وكروب C يوم الخميس 7 كانون الثاني، كلهم الساعة 9 الصبح. والنهائي يوم الخميس 7 كانون الثاني الساعة 11 الصبح، وبي نعلن التوب 5 ونكرّم المشاركين، فلازم كل الكروبات يحضرون.",
+        en: "Speakers are split into 3 groups: Group A on Monday 4 January, Group B on Tuesday 5 January, Group C on Thursday 7 January, all at 9 AM. The final is on Thursday 7 January at 11 AM, where we announce the top 5 and honour the participants, so every group should be there."
       },
       keywords: ["امتى", "إمتى", "متى", "موعد", "وقت", "تاريخ", "يوم", "الجاية", "القادمة", "الجايه", "مسابقة", "مسابقه", "المسابقة", "فعالية", "مرحلة", "مراحل", "نصف النهائي", "النهائي", "when", "date", "time", "competition", "schedule", "final", "semi"]
     },
