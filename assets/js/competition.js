@@ -34,7 +34,7 @@
     "grp.see":     { ar: "شوف الأسماء", en: "See the names" },
     "grp.close":   { ar: "سد", en: "Close" },
     "h.stages":    { ar: "الكروبات والمواعيد", en: "Groups and dates" },
-    "stages.text": { ar: "قسّمنا المتسابقين على 3 كروبات، كل كروب إله يومه: كروب A الاثنين 4 كانون الثاني، كروب B الثلاثاء 5 كانون الثاني، كروب C الخميس 7 كانون الثاني، كلهم الساعة 9 الصبح. والنهائي يوم الخميس 7 كانون الثاني الساعة 11 الصبح.", en: "Speakers are split into 3 groups, each on its own day: Group A on Monday 4 January, Group B on Tuesday 5 January, Group C on Thursday 7 January, all at 9 AM. The final is on Thursday 7 January at 11 AM." },
+    "stages.text": { ar: "قسّمنا المتسابقين على 3 كروبات، كل كروب إله يومه: كروب A الثلاثاء 5 كانون الثاني، كروب B الأربعاء 6 كانون الثاني، كروب C الخميس 7 كانون الثاني، كلهم الساعة 9 الصبح. والنهائي يوم الخميس 7 كانون الثاني الساعة 11 الصبح.", en: "Speakers are split into 3 groups, each on its own day: Group A on Tuesday 5 January, Group B on Wednesday 6 January, Group C on Thursday 7 January, all at 9 AM. The final is on Thursday 7 January at 11 AM." },
     "h.prizes":    { ar: "الجوائز", en: "Prizes" },
     "fact.deadline": { ar: "آخر يوم للتسجيل", en: "Register by" },
     "soon":        { ar: "يُعلن قريباً", en: "To be announced" },
