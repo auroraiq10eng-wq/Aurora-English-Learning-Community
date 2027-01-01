@@ -40,7 +40,7 @@ window.AURORA = {
      1-ج) تصويت المسابقة  —  endpoint = رابط /exec مال كود التصويت
      --------------------------------------------------------------- */
   vote: {
-    endpoint: ""
+    endpoint: "https://script.google.com/macros/s/AKfycbxaSFIkqtYbnnn2oMVEADwiPH08fmO9-TfSxhA_5wX4KUiHwo3rwsLCnUrmUxpdJ7DY3g/exec"
   },
 
   /* ---------------------------------------------------------------
