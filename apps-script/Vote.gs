@@ -1,5 +1,5 @@
 /**
- * أورورا – نظام تصويت المسابقة (النسخة 1.0)
+ * أورورا – نظام تصويت المسابقة (النسخة 1.1: يشتغل حتى لو الكود مو مفتوح من داخل الشيت)
  * الجمهور يصوّت من موبايله (صوت واحد لكل موبايل)، الحكام يدخلون التوب 5،
  * والشاشة الكبيرة تفتح التصويت وتسدّه وتعلن النتائج.
  * النتيجة = 65% ترتيب الحكام + 35% نسبة أصوات الجمهور.
@@ -24,18 +24,31 @@ var DEMO = [
   ["محمد ليث عادل","B"],["آية بشار حازم","C"],["سجاد مهند رياض","A"],["لمى عماد شاكر","B"]
 ];
 
+/* the spreadsheet: the one this code is attached to, or (if the code was made from script.google.com)
+   a sheet called "تصويت أورورا" that setup makes in your Drive and remembers */
+function ss_() {
+  var a = SpreadsheetApp.getActive();
+  if (a) return a;
+  var p = PropertiesService.getScriptProperties(), id = p.getProperty("sheetId");
+  if (id) { try { return SpreadsheetApp.openById(id); } catch (e) {} }
+  var n = SpreadsheetApp.create("تصويت أورورا");
+  p.setProperty("sheetId", n.getId());
+  return n;
+}
+
 function setup() {
-  var ss = SpreadsheetApp.getActive();
+  var ss = ss_();
   var c = sheet_("المتسابقين", ["الرقم", "الاسم", "الكروب"]);
   if (c.getLastRow() < 2) DEMO.forEach(function (p, i) { c.appendRow([i + 1, p[0], p[1]]); });
   sheet_("الأصوات", ["الوقت", "رمز الموبايل", "رقم المتسابق"]);
   sheet_("الحكام", ["المركز", "رقم المتسابق", "الاسم", "آخر تعديل"]);
-  var d = ss.getSheetByName("Sheet1") || ss.getSheetByName("الورقة1");
+  var d = ss.getSheetByName("Sheet1") || ss.getSheetByName("الورقة1") || ss.getSheetByName("ورقة1");
   if (d && ss.getSheets().length > 1 && d.getLastRow() === 0) ss.deleteSheet(d);
+  Logger.log("الشيت جاهز: " + ss.getName() + "  " + ss.getUrl());
 }
 
 function sheet_(name, head) {
-  var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName(name) || ss.insertSheet(name);
+  var ss = ss_(), sh = ss.getSheetByName(name) || ss.insertSheet(name);
   if (sh.getLastRow() === 0) {
     sh.appendRow(head);
     sh.getRange(1, 1, 1, head.length).setFontWeight("bold").setBackground("#30283F").setFontColor("#F5F1FF");
