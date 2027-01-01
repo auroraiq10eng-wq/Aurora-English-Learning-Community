@@ -74,7 +74,7 @@ h1 { margin: 18px 0 4px; font-size: clamp(1.5rem, 6vw, 2.1rem); line-height: 1.3
   <div id="app">
     <h1>صوّت لمتسابقك المفضّل 🎤</h1>
     <p class="lead">اختار متسابق واحد بس. صوتك يدخل بـ 35% من النتيجة، والـ 65% للحكام.</p>
-    <span class="open">التصويت مفتوح لحد يوم النهائي</span>
+    <span class="open" id="openTag">التصويت مفتوح</span>
 
     <div class="tools">
       <input class="search" id="q" type="search" placeholder="دوّر باسم المتسابق" autocomplete="off">
@@ -150,8 +150,25 @@ h1 { margin: 18px 0 4px; font-size: clamp(1.5rem, 6vw, 2.1rem); line-height: 1.3
     $("reset").onclick = function () { set(null); location.reload(); };
   }
 
+  /* end time comes from the QR on the big screen: the page closes at the same moment */
+  var END = +((location.search.match(/[?&]end=(\d+)/) || [])[1] || 0);
+  function closedScreen() {
+    $("bar").hidden = true; $("sheet").hidden = true;
+    var mine = get();
+    $("app").innerHTML = '<div class="done"><div class="ok" style="background:#F4C98B">⏰</div><h2>انتهى التصويت!</h2>' +
+      (mine ? '<p>صوتك لـ <b class="who">' + mine + '</b> انحسب 💜</p>' : "<p>خلص الوقت قبل لا تصوّت.</p>") +
+      '<p>النتائج هسه تنعلن على الشاشة الكبيرة 👀</p></div>';
+  }
+  if (END) {
+    var t = setInterval(function () {
+      var left = END - Date.now();
+      if (left <= 0) { clearInterval(t); closedScreen(); return; }
+      var s2 = Math.ceil(left / 1000), tag = $("openTag");
+      if (tag) tag.textContent = "التصويت مفتوح، باقي " + ("0" + Math.floor(s2 / 60)).slice(-2) + ":" + ("0" + s2 % 60).slice(-2);
+    }, 500);
+  }
   var prev = get();
-  if (prev) done(prev); else render();
+  if (END && Date.now() >= END) closedScreen(); else if (prev) done(prev); else render();
 })();
 </script>
 </body>

@@ -110,6 +110,34 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
 .next { font: inherit; font-weight: 700; padding: 10px 26px; border-radius: 999px; border: 1px solid var(--line); background: #241D31; color: var(--text); cursor: pointer; }
 .next[hidden] { display: none; }
 .hint { color: var(--muted); font-size: .85rem; }
+/* setup + live voting */
+.setup { text-align: center; max-width: 720px; }
+.setup h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 5vw, 3.2rem); }
+.setup p { color: var(--muted); margin: 0 0 16px; font-size: clamp(.95rem, 2vw, 1.15rem); line-height: 1.8; }
+.durs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 0 0 20px; }
+.durs button { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: #241D31; color: var(--muted); cursor: pointer; }
+.durs button[aria-pressed="true"] { background: var(--crowd); color: #171321; border-color: transparent; }
+.skip { display: block; margin: 14px auto 0; font: inherit; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.live { width: min(1100px, 100%); display: grid; grid-template-columns: auto 1fr; gap: clamp(18px, 4vw, 56px); align-items: center; }
+.qrbox { background: #fff; padding: clamp(10px, 1.5vw, 18px); border-radius: 22px; box-shadow: 0 0 50px rgba(114,214,176,.35); }
+.qrbox svg { display: block; width: clamp(180px, 30vmin, 340px); height: auto; }
+.live-info h2 { margin: 0 0 6px; font-size: clamp(1.6rem, 4.6vw, 3rem); }
+.live-info p { margin: 0 0 18px; color: var(--muted); font-size: clamp(.95rem, 2vw, 1.2rem); line-height: 1.7; }
+.clock { font-size: clamp(3.4rem, 13vw, 8.5rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; direction: ltr; text-align: right; color: var(--crowd); text-shadow: 0 0 40px rgba(114,214,176,.35); }
+.clock.last { color: #FF9C9C; text-shadow: 0 0 40px rgba(255,120,120,.45); animation: beat 1s ease-in-out infinite; }
+@keyframes beat { 50% { transform: scale(1.06); } }
+.tbar { height: 10px; border-radius: 999px; background: #2A2238; overflow: hidden; margin: 16px 0 14px; }
+.tbar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--crowd), var(--judge)); transform-origin: right; transition: transform 1s linear; }
+.votes { color: var(--muted); font-size: clamp(.95rem, 2vw, 1.2rem); }
+.votes b { color: var(--text); font-size: 1.3em; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .live { grid-template-columns: 1fr; justify-items: center; text-align: center; } .clock { text-align: center; } }
+/* voting closed → computing */
+.closed-fx { text-align: center; }
+.closed-fx .lock { font-size: clamp(4rem, 14vw, 8rem); animation: lockIn .9s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes lockIn { from { transform: scale(.2) rotate(-20deg); opacity: 0; } }
+.closed-fx h2 { margin: 6px 0 4px; font-size: clamp(2rem, 7vw, 4.4rem); }
+.closed-fx p { color: var(--muted); font-size: clamp(1rem, 2.4vw, 1.4rem); margin: 0; }
+.spin { width: 54px; height: 54px; margin: 24px auto 0; border-radius: 50%; border: 5px solid #2A2238; border-top-color: var(--judge); animation: spin 1s linear infinite; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 @media (max-width: 560px) {
   .row { grid-template-columns: auto 1fr auto; }
@@ -125,7 +153,39 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
   </header>
 
   <main class="view">
-    <section class="screen on" id="sIntro">
+    <section class="screen on" id="sSetup">
+      <div class="setup">
+        <h1>التصويت 🗳️</h1>
+        <p>اختار مدة التصويت واضغط "ابدأ التصويت". تطلع على الشاشة QR يمسحه الجمهور، وعداد تنازلي. أول ما يخلص الوقت، التصويت يتسد وننتقل وحدنا لإعلان النتائج.</p>
+        <div class="durs" id="durs">
+          <button type="button" data-m="1" aria-pressed="false">دقيقة</button>
+          <button type="button" data-m="3" aria-pressed="false">3 دقايق</button>
+          <button type="button" data-m="5" aria-pressed="true">5 دقايق</button>
+          <button type="button" data-m="10" aria-pressed="false">10 دقايق</button>
+        </div>
+        <button class="go" id="startVote" type="button" style="background:var(--crowd)">ابدأ التصويت</button>
+        <button class="skip" id="skipVote" type="button">تخطّى التصويت وروح للنتائج (للتجربة)</button>
+      </div>
+    </section>
+
+    <section class="screen" id="sLive">
+      <div class="live">
+        <div class="qrbox" id="qr" aria-label="QR للتصويت"></div>
+        <div class="live-info">
+          <h2>امسح الـ QR وصوّت 📱</h2>
+          <p>اختار متسابقك المفضّل. صوت واحد لكل موبايل.</p>
+          <div class="clock" id="clock">05:00</div>
+          <div class="tbar"><i id="tbar"></i></div>
+          <div class="votes">الأصوات لحد هسه: <b id="vcount">0</b> <span style="font-size:.8em">(بالنموذج العدد وهمي)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen front" id="sClosed">
+      <div class="closed-fx"><div class="lock">🔒</div><h2>انتهى التصويت!</h2><p id="closedMsg">نحسب النتائج…</p><div class="spin"></div></div>
+    </section>
+
+    <section class="screen" id="sIntro">
       <div class="intro">
         <h1>انتهى التصويت 🎤<br>هسه نكشف النتائج</h1>
         <p>نسبة كل متسابق تتكوّن من جزئين:</p>
@@ -163,6 +223,7 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
 </div>
 <div class="dim" id="dim"></div>
 <canvas id="confetti"></canvas>
+<script src="assets/vendor/qrcode.min.js"></script>
 
 <script>
 (function () {
@@ -271,6 +332,38 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
     location.reload();
   }
   $("start").onclick = function () { run(); };
+
+  /* ---------- live voting: QR + countdown, then straight to the results ---------- */
+  var mins = 5;
+  $("durs").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    mins = +b.dataset.m;
+    Array.prototype.forEach.call(this.children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+  });
+  function mmss(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return ("0" + Math.floor(s / 60)).slice(-2) + ":" + ("0" + s % 60).slice(-2); }
+  $("startVote").onclick = function () {
+    var dur = mins * 60000 * FAST, end = Date.now() + dur;
+    /* the QR carries the end time, so every phone closes at the same moment as this screen */
+    var url = new URL("vote-demo.html?end=" + end, location.href).href;
+    try { var qr = qrcode(0, "M"); qr.addData(url); qr.make(); $("qr").innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); }
+    catch (e) { $("qr").textContent = url; }
+    show("sLive");
+    var votes = 0;
+    var tick = setInterval(function () {
+      var left = end - Date.now();
+      $("clock").textContent = mmss(left);
+      $("clock").classList.toggle("last", left <= 10000);
+      $("tbar").style.transform = "scaleX(" + Math.max(0, left / dur) + ")";
+      if (Math.random() < .55) { votes += 1 + Math.floor(Math.random() * 3); $("vcount").textContent = votes; }
+      if (left <= 0) { clearInterval(tick); closeVoting(); }
+    }, 1000 * Math.min(1, FAST * 4));
+  };
+  async function closeVoting() {
+    $("dim").classList.add("on"); show("sClosed");
+    await wait(2800); $("closedMsg").textContent = "النتائج جاهزة ✨";
+    await wait(1400); $("dim").classList.remove("on"); show("sIntro");
+  }
+  $("skipVote").onclick = function () { show("sIntro"); };
 })();
 </script>
 </body>
